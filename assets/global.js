@@ -800,7 +800,47 @@
     const slotBank = new Map();
     const assetPromises = new Map();
 
-    // Capture pristine SSR markup BEFORE deferred section custom elements upgrade
+    const cleanSlotHtml = (el) => {
+      const clone = el.cloneNode(true);
+      const stripAc = (node) => {
+        if (node.hasAttribute?.('data-poise-ac')) node.removeAttribute('data-poise-ac');
+      };
+      stripAc(clone);
+      clone.querySelectorAll('[data-poise-ac]').forEach(stripAc);
+
+      const stripChoreo = (node) => {
+        if (!node.classList) return;
+        node.removeAttribute('data-vq-choreo');
+        node.classList.remove(
+          'vq-reveal', 'vq-reveal--card', 'vq-reveal--grid', 'vq-reveal--plate',
+          'vq-reveal--panel', 'vq-reveal--stage', 'vq-reveal--kicker',
+          'is-inview', 'is-settled'
+        );
+        node.style?.removeProperty('--vq-stagger');
+      };
+      stripChoreo(clone);
+      clone.querySelectorAll('[data-vq-choreo], .vq-reveal').forEach(stripChoreo);
+
+      const unwrapHeading = (node) => {
+        const words = Array.from(node.querySelectorAll('.vq-word')).map((w) => w.textContent);
+        if (words.length) node.textContent = words.join(' ');
+        node.removeAttribute('data-vq-split');
+        node.removeAttribute('data-vq-words');
+        node.classList.remove('vq-kinetic-heading', 'is-revealed', 'is-settled');
+      };
+      if (clone.matches?.('[data-vq-split], .vq-kinetic-heading')) unwrapHeading(clone);
+      clone.querySelectorAll('[data-vq-split], .vq-kinetic-heading').forEach(unwrapHeading);
+
+      if (clone.hasAttribute?.('data-vq-revealed')) clone.removeAttribute('data-vq-revealed');
+      clone.querySelectorAll('[data-vq-revealed]').forEach((n) => n.removeAttribute('data-vq-revealed'));
+      if (clone.hasAttribute?.('data-rail-ready')) clone.removeAttribute('data-rail-ready');
+      clone.querySelectorAll('[data-rail-ready]').forEach((n) => n.removeAttribute('data-rail-ready'));
+      clone.querySelectorAll('[data-rw-clone]').forEach((n) => n.remove());
+
+      return clone.outerHTML;
+    };
+
+    // Capture pristine SSR markup (stripped of already-applied entrance/choreography state)
     document.querySelectorAll('[data-vq-slot]').forEach((el) => {
       const slot = el.dataset.vqSlot;
       if (!slot || anchors.has(slot)) return;
@@ -812,7 +852,7 @@
         const initialMode = el.dataset.vqEdition === 'classic' ? 'classic' : 'atelier';
         slotBank.set(slot, {
           defaultMode: initialMode,
-          html: { [initialMode]: el.outerHTML },
+          html: { [initialMode]: cleanSlotHtml(el) },
           assets: {}
         });
       }
@@ -960,7 +1000,12 @@
     };
 
     const syncDrawerButtons = () => {
+      const activeDualSlots = DUAL_SLOTS.filter((slot) => slotBank.has(slot));
+      const activeToggleSlots = TOGGLE_SLOTS.filter((slot) => !!document.querySelector(`[data-vq-slot="${slot}"]`));
+
       DUAL_SLOTS.forEach((slot) => {
+        const row = studioDrawer.querySelector(`[data-vq-studio-slot-row="${slot}"]`);
+        if (row) row.hidden = !slotBank.has(slot);
         const cur = state.slots[slot];
         studioDrawer.querySelectorAll(`[data-vq-slot-set="${slot}"]`).forEach((btn) => {
           const active = btn.dataset.vqMode === cur;
@@ -970,6 +1015,9 @@
       });
 
       TOGGLE_SLOTS.forEach((slot) => {
+        const exists = activeToggleSlots.includes(slot);
+        const row = studioDrawer.querySelector(`[data-vq-studio-toggle-row="${slot}"]`);
+        if (row) row.hidden = !exists;
         const cur = state.toggles[slot];
         studioDrawer.querySelectorAll(`[data-vq-slot-toggle="${slot}"]`).forEach((btn) => {
           const active = btn.dataset.vqVal === cur;
@@ -994,13 +1042,14 @@
       });
 
       const isAllAtelier =
-        DUAL_SLOTS.every((k) => state.slots[k] === 'atelier') &&
-        TOGGLE_SLOTS.every((k) => state.toggles[k] === 'on') &&
+        activeDualSlots.every((k) => state.slots[k] === 'atelier') &&
+        activeToggleSlots.every((k) => state.toggles[k] === 'on') &&
         state.mods.mega === 'on' &&
         FX_KEYS.every((k) => state.fx[k] === 'on');
 
       const isAllClassic =
-        DUAL_SLOTS.every((k) => state.slots[k] === 'classic');
+        activeDualSlots.length > 0 &&
+        activeDualSlots.every((k) => state.slots[k] === 'classic');
 
       studioDrawer.querySelectorAll('[data-vq-studio-preset]').forEach((btn) => {
         const p = btn.dataset.vqStudioPreset;
@@ -1027,9 +1076,19 @@
       const el = document.querySelector(`[data-vq-slot="${slot}"]`);
       if (!el) return;
       const off = state.toggles[slot] === 'off';
-      el.hidden = off;
       const wrapper = el.closest('.shopify-section');
+      const wasHidden = el.hidden || Boolean(wrapper?.hidden);
+      el.hidden = off;
       if (wrapper) wrapper.hidden = off;
+      if (!off && wasHidden) {
+        el.querySelectorAll('[data-poise-ac="waiting"]').forEach((n) => { n.dataset.poiseAc = 'done'; });
+        el.querySelectorAll('.vq-reveal:not(.is-inview)').forEach((n) => {
+          n.classList.add('is-inview', 'is-settled');
+        });
+        el.querySelectorAll('.vq-kinetic-heading:not(.is-revealed)').forEach((n) => {
+          n.classList.add('is-revealed', 'is-settled');
+        });
+      }
     };
 
     let swapChain = Promise.resolve();
@@ -1075,6 +1134,8 @@
         tmp.innerHTML = htmlStr;
         const nextEl = tmp.content.firstElementChild;
         if (!nextEl) return;
+        if (nextEl.hasAttribute('data-poise-ac')) nextEl.removeAttribute('data-poise-ac');
+        nextEl.querySelectorAll('[data-poise-ac]').forEach((n) => n.removeAttribute('data-poise-ac'));
 
         anchor.after(nextEl);
         if (targetMode === 'atelier') {
@@ -1187,7 +1248,7 @@
         slotEl.parentNode?.insertBefore(anchor, slotEl);
         anchors.set(slot, anchor);
         const mode = slotEl.dataset.vqEdition === 'classic' ? 'classic' : 'atelier';
-        const bank = { defaultMode: mode, html: { [mode]: slotEl.outerHTML }, assets: {} };
+        const bank = { defaultMode: mode, html: { [mode]: cleanSlotHtml(slotEl) }, assets: {} };
         root.querySelectorAll('template[data-vq-tpl]').forEach((tpl) => {
           const ed = tpl.dataset.vqTplEdition;
           if (ed) {
@@ -1199,6 +1260,8 @@
         slotBank.set(slot, bank);
         state.slots[slot] = mode;
         persistState();
+        syncDrawerButtons();
+      } else if (slot && TOGGLE_SLOTS.includes(slot)) {
         syncDrawerButtons();
       }
     });

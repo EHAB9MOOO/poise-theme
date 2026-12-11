@@ -2968,6 +2968,10 @@ body:has(.vq-search-modal:not([hidden])) .vq-studio-fab {
   gap: 0.45rem;
 }
 
+.vq-studio__row[hidden] {
+  display: none;
+}
+
 .vq-studio__row--inline {
   flex-direction: row;
   align-items: center;

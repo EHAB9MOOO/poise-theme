@@ -264,9 +264,9 @@
         const layout = (node) => node.getBoundingClientRect();
         const setDone = (node) => {
           const record = states.get(node);
+          node.dataset.poiseAc = 'done';
           if (!record) return;
           observer.unobserve(node);
-          node.dataset.poiseAc = 'done';
           states.delete(node);
           if (record.animation) record.animation.cancel();
           for (const animation of record.bounce || []) animation.cancel();
@@ -371,7 +371,12 @@
             grid?.querySelectorAll('[data-poise-ac]').forEach(setDone);
           } else setDone(node);
         };
-        const syncPreference = () => { if (disabled()) for (const node of states.keys()) setDone(node); };
+        const syncPreference = () => {
+          if (disabled()) {
+            for (const node of states.keys()) setDone(node);
+            document.querySelectorAll('[data-poise-ac="waiting"]').forEach((n) => { n.dataset.poiseAc = 'done'; });
+          }
+        };
         reduce.addEventListener?.('change', syncPreference);
         new MutationObserver(syncPreference).observe(document.documentElement, { attributes: true, attributeFilter: ['data-vq-kinetic'] });
         document.addEventListener('focusin', instant);
