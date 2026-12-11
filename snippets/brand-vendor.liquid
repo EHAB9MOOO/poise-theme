@@ -1,7 +1,7 @@
 {%- comment -%}
   Resolves clean display vendor name for products.
-  When settings.brand_name is set and product_vendor matches shop.name (default Shopify vendor)
-  or legacy demo placeholders, outputs settings.brand_name. Preserves third-party guest brands.
+  When settings.unify_store_vendor is enabled and settings.brand_name is set,
+  replaces blank or store-default vendor values with settings.brand_name while preserving third-party guest brands.
   Parameters:
     - vendor: Raw product.vendor string
 {%- endcomment -%}
@@ -11,12 +11,10 @@
   assign shop_lc = shop.name | strip | downcase
   assign raw_lc = raw_v | downcase
   assign out_vendor = raw_v
-  if custom_b != blank
-    if raw_v == blank or raw_lc == shop_lc or raw_lc == 'elkordy dev'
+  if custom_b != blank and settings.unify_store_vendor != false
+    if raw_v == blank or raw_lc == shop_lc
       assign out_vendor = custom_b
     endif
-  elsif raw_lc == 'elkordy dev'
-    assign out_vendor = shop.name
   endif
 -%}
 {{- out_vendor | escape -}}

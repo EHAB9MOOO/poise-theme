@@ -24,10 +24,6 @@
           {% if lab_product != blank %}
             {% assign lab_variant = lab_product.selected_or_first_available_variant %}
             {% assign lab_title = lab_product.title %}
-            {% if settings.brand_name != blank %}
-              {% assign lab_brand_prefix = settings.brand_name | append: ' ' %}
-              {% assign lab_title = lab_title | replace: 'VELTRIQ ', lab_brand_prefix %}
-            {% endif %}
             <div class="prl-row" data-piece style="--step:{{ forloop.index0 }}">
               <label class="prl-check"><input type="checkbox" data-include {% if lab_product.available %}checked{% else %}disabled{% endif %}><span class="prl-sr">{% if lab_lang == 'ar' %}إضافة{% else %}Include{% endif %} {{ lab_title | escape }}</span></label>
               {% if lab_product.featured_image %}{{ lab_product.featured_image | image_url: width: 144 | image_tag: widths: '72, 144', sizes: '56px', loading: 'lazy', alt: '' }}{% else %}<span class="prl-image-spacer" aria-hidden="true"></span>{% endif %}
@@ -129,10 +125,6 @@
   if total_looks_padded < 10
     assign total_looks_padded = '0' | append: total_looks_padded
   endif
-  assign rw_brand_prefix = ''
-  if settings.brand_name != blank
-    assign rw_brand_prefix = settings.brand_name | append: ' '
-  endif
 -%}
 
 {%- capture runway_actors_markup -%}
@@ -173,6 +165,7 @@
   </div>
 {%- endcapture -%}
 
+{%- if runway_edition != 'classic' or request.design_mode -%}
 {%- capture runway_atelier_markup -%}
 <section id="looks" data-vq-slot="runway" data-vq-edition="atelier" aria-label="{{ rw_heading | escape }}">
   <runway-section
@@ -326,9 +319,6 @@
                             {%- assign rw_ed_label = editorial_labels[rw_pin_index] | strip -%}
                             {%- if p != blank or rw_ed_label != blank -%}
                               {%- assign pin_title = p.title | default: rw_ed_label -%}
-                              {%- if rw_brand_prefix != '' -%}
-                                {%- assign pin_title = pin_title | replace: 'VELTRIQ ', rw_brand_prefix -%}
-                              {%- endif -%}
                               <button
                                 type="button"
                                 class="rw__pin"
@@ -353,10 +343,6 @@
                         assign base_sw_label = block.settings.product_1.title | default: look_title
                       endif
                       assign base_piece_title = block.settings.product_1.title | default: ''
-                      if rw_brand_prefix != ''
-                        assign base_sw_label = base_sw_label | replace: 'VELTRIQ ', rw_brand_prefix
-                        assign base_piece_title = base_piece_title | replace: 'VELTRIQ ', rw_brand_prefix
-                      endif
                       assign base_sw_color = block.settings.swatch_1_color | default: '#48627a'
                       assign base_src = ''
                       assign base_probe = ''
@@ -389,10 +375,6 @@
                             {%- endif -%}
                             {%- assign a_col = block.settings[a_col_key] | default: '#1f4a36' -%}
                             {%- assign a_piece_title = a_prd.title | default: block.settings.product_1.title | default: '' -%}
-                            {%- if rw_brand_prefix != '' -%}
-                              {%- assign a_lbl = a_lbl | replace: 'VELTRIQ ', rw_brand_prefix -%}
-                              {%- assign a_piece_title = a_piece_title | replace: 'VELTRIQ ', rw_brand_prefix -%}
-                            {%- endif -%}
                             ,{
                               "idx": {{ alt_n | minus: 1 }},
                               "color": {{ a_col | json }},
@@ -645,7 +627,9 @@
   </runway-section>
 </section>
 {%- endcapture -%}
+{%- endif -%}
 
+{%- if runway_edition == 'classic' or request.design_mode -%}
 {%- capture runway_classic_markup -%}
 <section id="looks" data-vq-slot="runway" data-vq-edition="classic" aria-label="{{ rw_heading | escape }}">
   <runway-section-classic
@@ -753,9 +737,6 @@
                             {%- assign rw_ed_label = editorial_labels[rw_pin_index] | strip -%}
                             {%- if p != blank or rw_ed_label != blank -%}
                               {%- assign pin_title = p.title | default: rw_ed_label -%}
-                              {%- if rw_brand_prefix != '' -%}
-                                {%- assign pin_title = pin_title | replace: 'VELTRIQ ', rw_brand_prefix -%}
-                              {%- endif -%}
                               <button
                                 type="button"
                                 class="rw__pin"
@@ -1090,6 +1071,7 @@
   </runway-section-classic>
 </section>
 {%- endcapture -%}
+{%- endif -%}
 
 {%- if runway_edition == 'classic' -%}
   {{ 'section-runway-looks-classic.css' | asset_url | stylesheet_tag }}

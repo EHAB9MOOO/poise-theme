@@ -326,7 +326,12 @@
       "default_kicker_extra": "ATELIER CÁPSULA",
       "default_heading": "Hecha para moverse.",
       "default_subheading": "Capas cotidianas, en movimiento.",
-      "default_intro": ""
+      "default_intro": "",
+      "category_setup_notice": "Activa la categoria correspondiente y elige sus productos en el bloque. Se mostrara el Riel Atelier hasta que este lista.",
+      "new_piece_default": "Nueva prenda",
+      "price_unavailable": "Precio no disponible",
+      "new_pieces_heading": "Nuevas piezas",
+      "new_pieces_subheading": "Selecciona una prenda para ver su foto y precio."
     },
     "runway": {
       "aria_label": "Ajustes de Silueta Atelier",
@@ -476,7 +481,37 @@
       "col_footwear": "Calzado Orbit",
       "col_departments": "Departamentos",
       "col_lookbook": "Lookbook",
-      "col_care": "Cuidado y Envios"
+      "col_care": "Cuidado y Envios",
+      "client_service_shortcuts": "Accesos directos de atencion al cliente",
+      "shipping_link": "Envios",
+      "returns_link": "Devoluciones",
+      "col_heading_collections": "Colecciones",
+      "col_heading_client_desk": "Atencion al cliente",
+      "col_heading_policies": "Politicas"
+    },
+    "main_collection_banner": {
+      "catalog_title": "Archivo del Atelier",
+      "catalog_label": "Catalogo",
+      "catalog_note": "Pret-a-porter, abrigos de sastreria, calzado y marroquineria."
+    },
+    "receipt_printer": {
+      "aria_label": "Impresora de recibos",
+      "processing": "Procesando tu pedido",
+      "printing": "Imprimiendo tu recibo",
+      "complete": "Pedido completado",
+      "order": "Pedido",
+      "date": "Fecha",
+      "total": "Total",
+      "thanks": "Gracias por comprar en {{ brand }}",
+      "replay": "Volver a imprimir",
+      "start": "Imprimir recibo",
+      "empty": "Tu bolsa esta vacia. Anade una prenda para ver tu recibo aqui.",
+      "browse": "Explorar la tienda",
+      "mute": "Silenciar sonido",
+      "screen_sub": "Impresora de recibos Atelier",
+      "sample_item_1": "Sudadera pesada Obsidian",
+      "sample_item_2": "Camiseta amplia Noir",
+      "sample_item_3": "Zapatilla de piel esculpida"
     }
   },
   "templates": {
@@ -556,5 +591,40 @@
       "max_characters": "Máximo {{ max_chars }} caracteres",
       "send_on_label": "Enviar el (opcional)"
     }
+  },
+  "try_me": {
+    "open": "Probar",
+    "title": "Prueba virtual",
+    "products": "Productos",
+    "garment": "Prenda en vista previa",
+    "key_hint": "Usa las flechas para mover la prenda. Manten Shift para un paso mayor.",
+    "start_camera": "Iniciar camara",
+    "stop_camera": "Detener camara",
+    "upload": "Subir foto",
+    "snapshot": "Capturar imagen",
+    "reset": "Restablecer",
+    "size": "Tamano",
+    "opacity": "Opacidad",
+    "blend": "Ocultar fondo blanco",
+    "item": "Prenda",
+    "demo_top": "Camiseta",
+    "demo_dress": "Vestido",
+    "demo_bottom": "Pantalon",
+    "ready": "Listo",
+    "tracking_on": "Seguimiento: activo",
+    "tracking_man": "Seguimiento: manual",
+    "cam_denied": "Camara no disponible. Sube una foto para colocar la prenda manualmente.",
+    "cam_insecure": "La camara requiere conexion HTTPS segura. Sube una foto en su lugar.",
+    "pose_failed": "Seguimiento no disponible. Sube una foto para colocar la prenda manualmente.",
+    "pose_timeout": "El modelo tardo demasiado en cargar. Sube una foto para colocar la prenda.",
+    "manual_mode": "Arrastra la prenda sobre la foto y ajusta su tamano con los controles.",
+    "no_person": "Situate dentro del contorno punteado",
+    "products_fallback": "No se pudieron cargar los productos. Mostrando prendas de muestra.",
+    "photo_failed": "No se pudo abrir la foto. Elige otro archivo de imagen.",
+    "photo_too_large": "La foto es demasiado grande (max. 15 MB). Elige una imagen menor.",
+    "snap_ok": "Captura guardada como try-me.png",
+    "snap_taint": "El navegador no puede descargar una captura con esta imagen.",
+    "snap_no_frame": "Aun no hay foto ni imagen de camara para capturar.",
+    "loading_model": "Cargando modelo de seguimiento..."
   }
 }

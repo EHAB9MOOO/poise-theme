@@ -145,6 +145,15 @@
         <button type="submit" aria-label="{{ ppas_send }}"><span class="ppas-send-icon" aria-hidden="true">➤</span></button>
       </form>
     </div>
+    {%- liquid
+      assign ppas_page_material = ''
+      if request.page_type == 'product' and product != blank
+        assign ppas_page_material = product.metafields.custom.material.value | default: product.metafields.custom.fabric.value | default: product.metafields.custom.composition.value | default: product.metafields.shopify.fabric.value
+        if ppas_page_material != blank
+          assign ppas_page_material = ppas_page_material | join: ', ' | default: ppas_page_material
+        endif
+      endif
+    -%}
     <script type="application/json" data-ppas-config>
       {
         "name": {{ section.settings.assistant_name | json }},
@@ -158,12 +167,53 @@
         "whatsapp": {{ section.settings.whatsapp_number | json }},
         "showEmail": {{ section.settings.show_email | json }},
         "showWhatsapp": {{ section.settings.show_whatsapp | json }},
-        "contactUrl": {{ '/pages/contact' | json }}
+        "contactUrl": {{ '/pages/contact' | json }},
+        "pageMaterial": {% if request.page_type == 'product' and product != blank and ppas_page_material != blank %}{ "handle": {{ product.handle | json }}, "material": {{ ppas_page_material | strip | json }} }{% else %}null{% endif %}
       }
     </script>
   </div>
   <link rel="stylesheet" href="{{ 'poise-assistant.css' | asset_url }}" media="print" onload="this.media='all'">
-  <script src="{{ 'poise-assistant.js' | asset_url }}" defer></script>
+  <noscript><link rel="stylesheet" href="{{ 'poise-assistant.css' | asset_url }}"></noscript>
+  <script>
+    (function () {
+      var src = {{ 'poise-assistant.js' | asset_url | json }};
+      var host = document.currentScript && document.currentScript.parentNode;
+      var root = host && host.querySelector('[data-ppas-root]');
+      if (!root || window.__poiseAssistantInit) return;
+      var loading = false, pendingClick = false;
+      function load(fromClick) {
+        if (fromClick) pendingClick = true;
+        if (loading || window.__poiseAssistantInit) return;
+        loading = true;
+        var s = document.createElement('script');
+        s.src = src;
+        s.defer = true;
+        s.onload = function () {
+          if (pendingClick) {
+            var b = root.querySelector('.ppas-launcher');
+            if (b && !root.classList.contains('ppas-root--open')) b.click();
+          }
+        };
+        document.head.appendChild(s);
+      }
+      if (window.Shopify && window.Shopify.designMode) { load(false); return; }
+      ['pointerenter', 'focusin', 'touchstart'].forEach(function (ev) {
+        root.addEventListener(ev, function () { load(false); }, { once: true, passive: true });
+      });
+      var btn = root.querySelector('.ppas-launcher');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          if (!window.__poiseAssistantInit) load(true);
+        }, { once: true });
+      }
+      function scheduleIdle() {
+        if (typeof requestIdleCallback === 'function') requestIdleCallback(function () { load(false); }, { timeout: 2500 });
+        else setTimeout(function () { load(false); }, 1800);
+      }
+      if (document.readyState === 'complete') scheduleIdle();
+      else window.addEventListener('load', scheduleIdle, { once: true });
+    })();
+  </script>
 {%- endif -%}
 
 {% schema %}

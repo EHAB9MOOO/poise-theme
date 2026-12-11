@@ -160,7 +160,7 @@
     };
   }
 
-  function createSources() {
+  function createSources(cfg) {
     var data = { products: [], shipping: '', returns: '', faq: '' };
     var ready = new Set();
     var pending = new Map();
@@ -172,7 +172,13 @@
           return response.json();
         }, signal);
         if (signal?.aborted || !Array.isArray(page.products)) throw new Error('Invalid catalog page');
-        data.products.push(...page.products.filter(function (p) { return p && typeof p === 'object'; }).map(mapProduct));
+        data.products.push(...page.products.filter(function (p) { return p && typeof p === 'object'; }).map(function (raw) {
+          var mapped = mapProduct(raw);
+          if (!mapped.material && cfg && cfg.pageMaterial && cfg.pageMaterial.handle === mapped.handle) {
+            mapped.material = cfg.pageMaterial.material;
+          }
+          return mapped;
+        }));
         nextPage++;
         if (page.products.length < 250) break;
       }
@@ -209,7 +215,7 @@
   function isArabic(s) { return /[\u0600-\u06FF]/.test(s || ''); }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function words(s) {
     return norm(s).split(' ').filter(function (w) { return w.length > 2; });
@@ -394,12 +400,20 @@
     var doc = new DOMParser();
     var declared = typeof p.material === 'string' ? contentText(doc.parseFromString(p.material, 'text/html').body) : '';
     var description = typeof p.description === 'string' ? contentText(doc.parseFromString(p.description, 'text/html').body) : '';
+    var careOrAccessory = /\b(?:sold\s+separately|do\s+not\s+(?:wash|iron|bleach|tumble)|dry\s+clean\s+only|tote|dust\s+bag|garment\s+bag)\b|(?:يباع\s+منفرد|لا\s+تقم|تنظيف\s+جاف\s+فقط|شنطة|حقيبة\s+قماش)/i;
+    var pctOrConstruct = /(?:[0-9٠-٩۰-۹]+\s*%|\b(?:crafted|cut|woven|knit|knitted|made|tailored|spun|organic|heavyweight|full[- ]grain|virgin|merino|combed|brushed)\b|(?:مصنوع|مصنوعة|منسوج|محبوك|عضوي|ثقيل|طبيعي|خالص))/i;
     var evidence = declared || sentences(description).find(function (line) {
       var plain = arabicForms(line.normalize('NFKC'));
       var label = /(?:^(?:materials?|fabric|composition)|^(?:الخامة|خامة|التركيب))\s*[:：]\s*\S/i;
+      if (label.test(plain)) return true;
+      if (careOrAccessory.test(plain)) return false;
       var weight = /[0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?\s*(?:gsm\b|g\s*\/\s*m\s*2\b|(?:جرام|غرام|جم|غ)\s*(?:\/|لكل)\s*(?:متر\s+مربع|م\s*2))/i;
+      if (weight.test(plain)) return true;
       var fabric = /^(?:cotton|fleece|polyester|wool|linen|denim|silk|jersey|nylon|elastane|viscose|rayon|bamboo|leather|suede|nubuck|calfskin|ripstop|قطن(?:ي|ية)?|فليس|صوف(?:ي|ية)?|كتان|دنيم|جينز|حرير|بوليستر|بوليستير|جيرسي|نايلون|ليكرا|فيسكوز|جلد|شمواه)$/i;
-      return label.test(plain) || weight.test(plain) || tokens(plain).some(function (word) { return fabric.test(word); });
+      var lineTokens = tokens(plain);
+      var leadMatch = lineTokens.slice(0, 6).some(function (word) { return fabric.test(word); });
+      var anyMatch = lineTokens.some(function (word) { return fabric.test(word); });
+      return leadMatch || (anyMatch && pctOrConstruct.test(plain));
     });
     var text = evidence
       ? (ar ? 'الخامة: ' : 'Material: ') + evidence
@@ -557,6 +571,18 @@
     if (intent) {
       var a = answerIntent(intent, q, cfg, data);
       if (a) return { html: esc(a) };
+      if (intent === 'price' && needsMarketPrice(cfg) && data.products.length) {
+        var sample = await Promise.all(data.products.slice(0, 8).map(function (item) {
+          return marketProduct(item, cfg, signal);
+        }));
+        var mPrices = sample.map(function (x) { return x.price; }).filter(function (x) { return x != null; });
+        if (mPrices.length) {
+          var mMin = Math.min.apply(null, mPrices), mMax = Math.max.apply(null, mPrices);
+          var rangeMsg = (ar ? 'أسعار المنتجات من ' : 'Product prices range from ') + money(mMin, cfg) +
+            (ar ? ' لـ ' : ' to ') + money(mMax, cfg) + '.';
+          return { html: esc(rangeMsg) };
+        }
+      }
     }
     if (product) return { html: productLine(await marketProduct(product, cfg, signal), cfg, ar) };
     await (faqLoad || sources.load('faq', signal));
@@ -675,21 +701,47 @@
     function startMotion() {
       if (!faceStates.length) return;
       var pointer = { x: 0, y: 0, inside: false };
+      var wakeUntil = 0;
+      var launcherEl = root.querySelector('.ppas-launcher');
+      function isOpen() { return root.classList.contains('ppas-root--open'); }
+      function requestTick() {
+        if (!frame && !reduced.matches && !document.hidden && (isOpen() || Date.now() < wakeUntil)) {
+          frame = requestAnimationFrame(tick);
+        }
+      }
       listen(window, 'pointermove', function (e) {
         pointer.x = (e.clientX / window.innerWidth) * 2 - 1;
         pointer.y = (e.clientY / window.innerHeight) * 2 - 1;
         pointer.inside = true;
+        if (isOpen()) {
+          requestTick();
+        } else if (launcherEl) {
+          var r = launcherEl.getBoundingClientRect();
+          if (r.width && Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)) < 160) {
+            wakeUntil = Date.now() + 1800;
+            requestTick();
+          }
+        }
       }, { passive: true });
+      if (launcherEl) {
+        listen(launcherEl, 'focus', function () {
+          wakeUntil = Date.now() + 1800;
+          requestTick();
+        });
+      }
       function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
       function tick() {
         frame = 0;
-        if (reduced.matches) return;
+        if (reduced.matches || document.hidden) return;
         var now = Date.now();
+        var openNow = isOpen();
+        if (!openNow && now >= wakeUntil) return;
         var tx = pointer.inside ? pointer.x : Math.sin(now / 2600) * 0.35;
         var ty = pointer.inside ? pointer.y : Math.cos(now / 3200) * 0.25;
         var gazeY = faceMoodNow === 'thinking' ? -8 : 0;
         var leanX = faceMoodNow === 'listening' ? 6 : 0;
-        faceStates.forEach(function (s) {
+        var activeFaces = openNow ? faceStates : faceStates.slice(0, 1);
+        activeFaces.forEach(function (s) {
           s.x += (tx - s.x) * 0.1;
           s.y += (ty - s.y) * 0.1;
           var px = clamp(s.x * 11, -13, 13).toFixed(2);
@@ -715,17 +767,26 @@
             s.blinkAt = now + 2600 + Math.random() * 3200;
           }
         });
-        frame = requestAnimationFrame(tick);
+        if (openNow || Date.now() < wakeUntil) {
+          frame = requestAnimationFrame(tick);
+        }
       }
 
       function syncMotion() {
-        if (reduced.matches) stopMotion();
-        else if (!frame) {
+        if (reduced.matches || document.hidden) {
+          cancelAnimationFrame(frame);
+          frame = 0;
+        } else if (!frame && (isOpen() || Date.now() < wakeUntil)) {
           faceMood('neutral');
           frame = requestAnimationFrame(tick);
         }
       }
       listen(reduced, 'change', syncMotion);
+      listen(document, 'visibilitychange', syncMotion);
+      faceMood._wake = function (ms) {
+        wakeUntil = Math.max(wakeUntil, Date.now() + (ms || 1800));
+        requestTick();
+      };
       syncMotion();
     }
 
@@ -762,7 +823,7 @@
     var faceMood = initFaces(root, lifetime.signal, listen);
     initCelestial(root, lifetime.signal, listen);
     var opened = false, greeted = false;
-    var sources = createSources();
+    var sources = createSources(cfg);
     var conversation = null;
     var pendingReplies = new Set();
     var openLabel = launcher.getAttribute('aria-label');
@@ -1084,6 +1145,7 @@
         keepInViewport();
       }
       faceMood(open ? 'happy' : 'neutral', open ? 1600 : 0);
+      if (open && faceMood._wake) faceMood._wake(2500);
       if (open) {
         if (!greeted) {
           greeted = true;
@@ -1242,7 +1304,11 @@
     }).filter(Boolean);
     if (!faces.length) return;
 
-    function queue() { if (!frame && !reduced.matches) frame = requestAnimationFrame(draw); }
+    function queue() {
+      if (!frame && !reduced.matches && !document.hidden && root.classList.contains('ppas-root--open')) {
+        frame = requestAnimationFrame(draw);
+      }
+    }
     function stopMotion() {
       cancelAnimationFrame(frame);
       frame = previous = 0;

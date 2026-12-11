@@ -16,6 +16,10 @@
           "label": "Nom de marque affiche",
           "info": "Met a jour l'en-tete, le pied de page et les comptes. Utilise le nom Shopify si vide."
         },
+        "unify_store_vendor": {
+          "label": "Remplacer le vendeur par defaut de la boutique par le nom de marque",
+          "info": "Desactivez pour les boutiques multimarques afin de conserver le vendeur d'origine."
+        },
         "logo_image": {
           "label": "Logo principal (en-tete et fonds clairs)",
           "info": "Format PNG ou SVG sur fond transparent recommande."
@@ -241,6 +245,82 @@
     }
   },
   "sections": {
+    "poise_popup": {
+      "name": "Fenetre d'accueil",
+      "settings": {
+        "show_popup": {
+          "label": "Afficher la fenetre",
+          "info": "Desactivee par defaut. Activez-la lorsqu'elle est prete."
+        },
+        "brand_name": {
+          "label": "Nom de marque",
+          "info": "Nom affiche au-dessus du titre."
+        },
+        "popup_heading": {
+          "label": "Titre (arabe)"
+        },
+        "popup_heading_en": {
+          "label": "Titre (anglais / par defaut)"
+        },
+        "popup_subheading": {
+          "label": "Message (arabe)"
+        },
+        "popup_subheading_en": {
+          "label": "Message (anglais / par defaut)"
+        },
+        "popup_image": {
+          "label": "Image ordinateur",
+          "info": "Utilisez 840 x 560 en paysage ou 840 x 1050 en portrait et mise en page divisee."
+        },
+        "popup_image_mobile": {
+          "label": "Image mobile",
+          "info": "Laissez vide pour utiliser l'image ordinateur."
+        },
+        "image_layout": {
+          "label": "Disposition de l'image",
+          "info": "Choisissez l'emplacement et le cadrage de l'image.",
+          "options": {
+            "landscape": "Paysage au-dessus du contenu (3:2)",
+            "portrait": "Portrait au-dessus du contenu (4:5)",
+            "split": "Image a cote du contenu"
+          }
+        },
+        "show_email": {
+          "label": "Afficher l'inscription par e-mail"
+        },
+        "email_placeholder": {
+          "label": "Texte indicatif e-mail (arabe)"
+        },
+        "email_placeholder_en": {
+          "label": "Texte indicatif e-mail (anglais / par defaut)"
+        },
+        "button_label": {
+          "label": "Texte du bouton (arabe)"
+        },
+        "button_label_en": {
+          "label": "Texte du bouton (anglais / par defaut)"
+        },
+        "button_link": {
+          "label": "Lien du bouton",
+          "info": "Utilise lorsque l'inscription e-mail est masquee."
+        },
+        "discount_code": {
+          "label": "Code de reduction",
+          "info": "Laissez vide pour masquer le code copiable."
+        },
+        "delay_seconds": {
+          "label": "Delai avant affichage (secondes)"
+        },
+        "show_every_days": {
+          "label": "Afficher a nouveau apres (jours)",
+          "info": "Ignore lorsque Afficher a chaque visite est active."
+        },
+        "show_every_visit": {
+          "label": "Afficher a chaque visite",
+          "info": "Afficher apres le delai configure a chaque visite."
+        }
+      }
+    },
     "all": {
       "enable_section": {
         "label": "Afficher cette section"

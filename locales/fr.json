@@ -326,7 +326,12 @@
       "default_kicker_extra": "ATELIER CAPSULE",
       "default_heading": "Conçue pour le mouvement.",
       "default_subheading": "Des couches du quotidien, en mouvement.",
-      "default_intro": ""
+      "default_intro": "",
+      "category_setup_notice": "Activez la categorie correspondante et choisissez ses produits dans le bloc. Le Portant Atelier s'affiche en attendant.",
+      "new_piece_default": "Nouvelle piece",
+      "price_unavailable": "Prix non disponible",
+      "new_pieces_heading": "Nouvelles pieces",
+      "new_pieces_subheading": "Selectionnez un vetement pour voir sa photo et son prix."
     },
     "runway": {
       "aria_label": "Essayages Silhouettes Atelier",
@@ -476,7 +481,37 @@
       "col_footwear": "Souliers Orbit",
       "col_departments": "Departements",
       "col_lookbook": "Lookbook",
-      "col_care": "Entretien et Envoi"
+      "col_care": "Entretien et Envoi",
+      "client_service_shortcuts": "Acces rapides service client",
+      "shipping_link": "Livraison",
+      "returns_link": "Retours",
+      "col_heading_collections": "Collections",
+      "col_heading_client_desk": "Service Client",
+      "col_heading_policies": "Politiques"
+    },
+    "main_collection_banner": {
+      "catalog_title": "Les Archives de l'Atelier",
+      "catalog_label": "Catalogue",
+      "catalog_note": "Pret-a-porter, manteaux tailleur, souliers et maroquinerie."
+    },
+    "receipt_printer": {
+      "aria_label": "Imprimante de recu",
+      "processing": "Preparation de votre commande",
+      "printing": "Impression de votre recu",
+      "complete": "Commande terminee",
+      "order": "Commande",
+      "date": "Date",
+      "total": "Total",
+      "thanks": "Merci pour votre achat chez {{ brand }}",
+      "replay": "Reimprimer",
+      "start": "Imprimer le recu",
+      "empty": "Votre panier est vide. Ajoutez une piece pour previsualiser votre recu.",
+      "browse": "Parcourir la boutique",
+      "mute": "Couper le son",
+      "screen_sub": "Imprimante de recu Atelier",
+      "sample_item_1": "Hoodie lourd Obsidian",
+      "sample_item_2": "T-shirt ample Noir",
+      "sample_item_3": "Basket en cuir sculpte"
     }
   },
   "templates": {
@@ -556,5 +591,40 @@
       "max_characters": "{{ max_chars }} caractères max",
       "send_on_label": "Envoyer le (facultatif)"
     }
+  },
+  "try_me": {
+    "open": "Essayer",
+    "title": "Essayage virtuel",
+    "products": "Produits",
+    "garment": "Vetement en apercu",
+    "key_hint": "Utilisez les fleches pour deplacer le vetement. Maintenez Maj pour un pas plus grand.",
+    "start_camera": "Activer la camera",
+    "stop_camera": "Arreter la camera",
+    "upload": "Importer une photo",
+    "snapshot": "Capturer",
+    "reset": "Reinitialiser",
+    "size": "Taille",
+    "opacity": "Opacite",
+    "blend": "Masquer le fond blanc",
+    "item": "Piece",
+    "demo_top": "T-shirt",
+    "demo_dress": "Robe",
+    "demo_bottom": "Pantalon",
+    "ready": "Pret",
+    "tracking_on": "Suivi : actif",
+    "tracking_man": "Suivi : manuel",
+    "cam_denied": "Camera indisponible. Importez une photo pour ajuster la piece manuellement.",
+    "cam_insecure": "La camera necessite une connexion HTTPS securisee. Importez une photo.",
+    "pose_failed": "Suivi indisponible. Importez une photo pour ajuster la piece manuellement.",
+    "pose_timeout": "Delai de chargement depasse. Importez une photo pour ajuster la piece.",
+    "manual_mode": "Faites glisser le vetement sur la photo et ajustez sa taille.",
+    "no_person": "Placez-vous dans la silhouette en pointilles",
+    "products_fallback": "Produits indisponibles. Affichage de pieces d'exemple.",
+    "photo_failed": "Impossible d'ouvrir la photo. Choisissez un autre fichier image.",
+    "photo_too_large": "Photo trop volumineuse (max. 15 Mo). Choisissez une image plus legere.",
+    "snap_ok": "Capture enregistree sous try-me.png",
+    "snap_taint": "Le navigateur ne peut pas telecharger une capture avec cette image.",
+    "snap_no_frame": "Aucune photo ou image camera a capturer pour l'instant.",
+    "loading_model": "Chargement du modele de suivi..."
   }
 }

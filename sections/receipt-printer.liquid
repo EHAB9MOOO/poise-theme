@@ -7,41 +7,34 @@
   endif
   assign feed = section.settings.feed_motion | default: 'stepped'
   assign order_no = section.settings.order_number | default: 'PQ-1042'
+  assign receipt_brand = section.settings.brand_override | strip
+  if receipt_brand == blank
+    assign receipt_brand = settings.brand_name | strip | default: shop.name
+  endif
+  assign receipt_sub = section.settings.receipt_subtitle | strip
+  assign receipt_email = section.settings.receipt_email | strip
+  if receipt_email == blank
+    assign receipt_email = settings.seo_contact_email | strip | default: shop.email
+  endif
   assign show_cart = false
   if section.settings.data_source == 'cart' and cart.item_count > 0
     assign show_cart = true
   endif
--%}
 
-{%- if is_ar -%}
-  {%- assign label_processing = 'جارٍ تجهيز طلبك' -%}
-  {%- assign label_printing = 'جارٍ طباعة الإيصال' -%}
-  {%- assign label_complete = 'اكتمل الطلب' -%}
-  {%- assign label_order = 'طلب' -%}
-  {%- assign label_date = 'التاريخ' -%}
-  {%- assign label_total = 'الإجمالي' -%}
-  {%- assign label_thanks = 'شكراً لتسوقك مع POISE' -%}
-  {%- assign label_replay = 'إعادة الطباعة' -%}
-  {%- assign label_start = 'اطبع الإيصال' -%}
-  {%- assign label_empty = 'سلتك فارغة — أضف شيئاً لترى إيصالك هنا.' -%}
-  {%- assign label_browse = 'تصفح المتجر' -%}
-  {%- assign label_mute = 'كتم الصوت' -%}
-  {%- assign label_screen_sub = 'طابعة إيصالات الأتيليه' -%}
-{%- else -%}
-  {%- assign label_processing = 'Processing your order' -%}
-  {%- assign label_printing = 'Printing your receipt' -%}
-  {%- assign label_complete = 'Order complete' -%}
-  {%- assign label_order = 'Order' -%}
-  {%- assign label_date = 'Date' -%}
-  {%- assign label_total = 'Total' -%}
-  {%- assign label_thanks = 'Thank you for shopping with POISE' -%}
-  {%- assign label_replay = 'Replay the print' -%}
-  {%- assign label_start = 'Print the receipt' -%}
-  {%- assign label_empty = 'Your bag is empty — add something to see your receipt here.' -%}
-  {%- assign label_browse = 'Browse the store' -%}
-  {%- assign label_mute = 'Mute sound' -%}
-  {%- assign label_screen_sub = 'Atelier Receipt Printer' -%}
-{%- endif -%}
+  assign label_processing = 'sections.receipt_printer.processing' | t
+  assign label_printing = 'sections.receipt_printer.printing' | t
+  assign label_complete = 'sections.receipt_printer.complete' | t
+  assign label_order = 'sections.receipt_printer.order' | t
+  assign label_date = 'sections.receipt_printer.date' | t
+  assign label_total = 'sections.receipt_printer.total' | t
+  assign label_thanks = 'sections.receipt_printer.thanks' | t: brand: receipt_brand
+  assign label_replay = 'sections.receipt_printer.replay' | t
+  assign label_start = 'sections.receipt_printer.start' | t
+  assign label_empty = 'sections.receipt_printer.empty' | t
+  assign label_browse = 'sections.receipt_printer.browse' | t
+  assign label_mute = 'sections.receipt_printer.mute' | t
+  assign label_screen_sub = 'sections.receipt_printer.screen_sub' | t
+-%}
 
 <div class="pp-section color-{{ section.settings.color_scheme }}">
   <div class="pp-section-inner">
@@ -63,12 +56,12 @@
         data-theme="auto"
         id="ReceiptPrinter-{{ section.id }}"
         role="region"
-        aria-label="Receipt printer"
+        aria-label="{{ 'sections.receipt_printer.aria_label' | t | escape }}"
       >
         <div class="pp-machine">
           <div class="pp-header">
             <div class="pp-screen">
-              <div class="pp-screen-word">POISE</div>
+              <div class="pp-screen-word">{{ receipt_brand | escape }}</div>
               <div class="pp-screen-sub">{{ label_screen_sub }}</div>
             </div>
             <div class="pp-status-row">
@@ -84,16 +77,16 @@
                 <div
                   aria-live="polite"
                   class="pp-status-text"
-                  data-label-complete="{{ label_complete }}"
-                  data-label-printing="{{ label_printing }}"
-                  data-label-processing="{{ label_processing }}"
+                  data-label-complete="{{ label_complete | escape }}"
+                  data-label-printing="{{ label_printing | escape }}"
+                  data-label-processing="{{ label_processing | escape }}"
                   data-pp-status-text
                   role="status"
                 >{{ label_processing }}</div>
               </div>
               {%- if section.settings.sound_enabled -%}
                 <button
-                  aria-label="{{ label_mute }}"
+                  aria-label="{{ label_mute | escape }}"
                   aria-pressed="true"
                   class="pp-mute"
                   data-pp-mute
@@ -117,12 +110,14 @@
             <article class="pp-paper" data-pp-paper>
               <div class="pp-receipt" dir="{% if is_ar %}rtl{% else %}ltr{% endif %}">
                 <div class="pp-receipt-head">
-                  <div class="pp-receipt-brand">POISE</div>
-                  <div class="pp-receipt-sub">by Kord Studio</div>
+                  <div class="pp-receipt-brand">{{ receipt_brand | escape }}</div>
+                  {%- if receipt_sub != blank -%}
+                    <div class="pp-receipt-sub">{{ receipt_sub | escape }}</div>
+                  {%- endif -%}
                   <div class="pp-dash"></div>
                   <div class="pp-row">
                     <span>{{ label_order }}</span>
-                    <span>{{ order_no }}</span>
+                    <span>{{ order_no | escape }}</span>
                   </div>
                   <div class="pp-row">
                     <span>{{ label_date }}</span>
@@ -144,27 +139,29 @@
                   </div>
                 {%- else -%}
                   <div class="pp-row">
-                    <span>Obsidian Heavyweight Hoodie</span>
-                    <span>$199.00</span>
+                    <span>{{ 'sections.receipt_printer.sample_item_1' | t }}</span>
+                    <span>{{ 19900 | money }}</span>
                   </div>
                   <div class="pp-row">
-                    <span>Noir Boxy T-Shirt</span>
-                    <span>$69.00</span>
+                    <span>{{ 'sections.receipt_printer.sample_item_2' | t }}</span>
+                    <span>{{ 6900 | money }}</span>
                   </div>
                   <div class="pp-row">
-                    <span>VELTRIQ STRATA 03</span>
-                    <span>$255.00</span>
+                    <span>{{ 'sections.receipt_printer.sample_item_3' | t }}</span>
+                    <span>{{ 25500 | money }}</span>
                   </div>
                   <div class="pp-dash"></div>
                   <div class="pp-row pp-total">
                     <span>{{ label_total }}</span>
-                    <span>$523.00</span>
+                    <span>{{ 52300 | money }}</span>
                   </div>
                 {%- endif -%}
                 <div class="pp-dash"></div>
                 <div aria-hidden="true" class="pp-barcode" data-pp-barcode></div>
                 <div class="pp-receipt-foot">{{ label_thanks }}</div>
-                <div class="pp-receipt-foot pp-receipt-foot--dim">clientcare@poise-atelier.com</div>
+                {%- if receipt_email != blank -%}
+                  <div class="pp-receipt-foot pp-receipt-foot--dim">{{ receipt_email | escape }}</div>
+                {%- endif -%}
               </div>
             </article>
           </div>
@@ -203,7 +200,7 @@
       "id": "data_source",
       "label": "Receipt data",
       "options": [
-        { "value": "demo", "label": "Demo order (3 POISE pieces)" },
+        { "value": "demo", "label": "Demo order (3 sample pieces)" },
         { "value": "cart", "label": "Live cart" }
       ],
       "default": "demo"
@@ -213,6 +210,23 @@
       "id": "order_number",
       "label": "Order number",
       "default": "PQ-1042"
+    },
+    {
+      "type": "text",
+      "id": "brand_override",
+      "label": "Receipt header title (optional)",
+      "info": "Defaults to the store or brand name when left blank."
+    },
+    {
+      "type": "text",
+      "id": "receipt_subtitle",
+      "label": "Receipt subtitle (optional)"
+    },
+    {
+      "type": "text",
+      "id": "receipt_email",
+      "label": "Contact email on receipt (optional)",
+      "info": "Defaults to the theme contact email when left blank."
     },
     {
       "type": "header",

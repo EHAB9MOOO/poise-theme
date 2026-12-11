@@ -42,7 +42,7 @@
 -%}
 <div class="kord-rail-picker" {% if rail_key == 'capsule_rail' %}id="rail"{% endif %}>
 {%- if request.design_mode and selected_category == blank and rail_choice != 'atelier' and rail_choice != 'editorial' -%}
-  <p role="status">{% if rail_lang == 'ar' %}فعّل فئة الرايل واختر منتجاتها من إعدادات البلوك. يظهر رايل الأتيليه حتى تصبح الفئة جاهزة.{% else %}Enable the matching rail category and choose its products in the block settings. The Atelier Rail is shown until the category is ready.{% endif %}</p>
+  <p role="status">{{ 'sections.capsule_rail.category_setup_notice' | t }}</p>
 {%- endif -%}
 {%- capture atelier_rail_controls -%}
 <div class="controls">
@@ -68,10 +68,6 @@
   assign first_rail_img = nil
   assign first_rail_title = ''
   assign first_rail_price = ''
-  assign brand_prefix = ''
-  if settings.brand_name != blank
-    assign brand_prefix = settings.brand_name | append: ' '
-  endif
   if rail_manual.size > 0
     for block in rail_manual
       if block.settings.product != blank
@@ -82,9 +78,6 @@
             assign first_rail_img = block.settings.product.featured_media
           endif
           assign first_rail_title = block.settings.product.title
-          if brand_prefix != ''
-            assign first_rail_title = first_rail_title | replace: 'VELTRIQ ', brand_prefix
-          endif
           assign fv = block.settings.product.selected_or_first_available_variant
           if settings.currency_code_enabled
             assign first_rail_price = fv.price | default: block.settings.product.price | money_with_currency
@@ -100,9 +93,6 @@
     if first_rail_prod != blank
       assign first_rail_img = first_rail_prod.featured_media
       assign first_rail_title = first_rail_prod.title
-      if brand_prefix != ''
-        assign first_rail_title = first_rail_title | replace: 'VELTRIQ ', brand_prefix
-      endif
       assign fv = first_rail_prod.selected_or_first_available_variant
       if settings.currency_code_enabled
         assign first_rail_price = fv.price | default: first_rail_prod.price | money_with_currency
@@ -148,9 +138,6 @@
             {%- assign front_img = block.settings.front_image | default: p.images[1] | default: p.featured_image -%}
             {%- assign back_img = block.settings.back_image | default: p.images[2] -%}
             {%- assign p_title = p.title -%}
-            {%- if brand_prefix != '' -%}
-              {%- assign p_title = p_title | replace: 'VELTRIQ ', brand_prefix -%}
-            {%- endif -%}
             {
               "name": {{ p_title | json }},
               "type": {{ p.type | default: p.vendor | json }},
@@ -181,9 +168,6 @@
             {%- endif -%}
           {%- endfor -%}
           {%- assign p_title = p.title -%}
-          {%- if brand_prefix != '' -%}
-            {%- assign p_title = p_title | replace: 'VELTRIQ ', brand_prefix -%}
-          {%- endif -%}
           {
             "name": {{ p_title | json }},
             "type": {{ p.type | default: p.vendor | json }},
@@ -202,6 +186,7 @@
 
 {%- assign rail_ssr_hero = '' -%}
 
+{%- if rail_edition != 'classic' or request.design_mode -%}
 {%- capture rail_atelier_markup -%}
 <capsule-rail
   id="CapsuleRail-{{ rail_panel_id }}"
@@ -303,7 +288,9 @@
   </section>
 </capsule-rail>
 {%- endcapture -%}
+{%- endif -%}
 
+{%- if rail_edition == 'classic' or request.design_mode -%}
 {%- capture rail_classic_markup -%}
 <capsule-rail-classic
   id="CapsuleRailClassic-{{ rail_panel_id }}"
@@ -444,6 +431,7 @@
   </section>
 </capsule-rail-classic>
 {%- endcapture -%}
+{%- endif -%}
 
 
   {%- if rail_edition == 'classic' -%}
@@ -467,6 +455,7 @@
 {%- endunless -%}
 
 </div>
+<noscript><style>capsule-rail .rail-items { opacity: 1 !important; }</style></noscript>
 <style>
 .kord-editorial-rail{background:radial-gradient(ellipse at 50% 24%,#f6ead6,#e6d0b1 85%);color:#30241c;text-align:center;padding:26px clamp(12px,4vw,56px) 24px;overflow:hidden}
 .kord-editorial-rail header p{margin:0;font-size:.83rem;line-height:1.4}.kord-editorial-rail header p:first-child{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase}.kord-editorial-rail header h2{font:inherit;font-size:clamp(1.65rem,3.8vw,3rem);line-height:1.12;margin:8px 0}
@@ -516,7 +505,7 @@
 .kord-editorial-side, .kord-editorial-front {
   position: absolute;
   inset: 0;
-  background-image: var(--kord-art);
+  background-image: var(--kord-art, none);
   background-size: 600% 200%;
   background-repeat: no-repeat;
 }

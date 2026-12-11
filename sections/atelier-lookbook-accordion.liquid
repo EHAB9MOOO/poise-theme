@@ -47,10 +47,6 @@
             assign panel_title = block.settings.title
             if panel_title == blank and p != blank
               assign panel_title = p.title
-              if settings.brand_name != blank
-                assign lb_brand_prefix = settings.brand_name | append: ' '
-                assign panel_title = panel_title | replace: 'VELTRIQ ', lb_brand_prefix
-              endif
             elsif panel_title == blank
               assign panel_title = 'sections.atelier_departments.default_item' | t
             endif

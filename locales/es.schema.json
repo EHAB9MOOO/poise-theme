@@ -16,6 +16,10 @@
           "label": "Nombre de marca visible",
           "info": "Actualiza encabezado, pie de pagina y cuentas. Usa el nombre de Shopify si esta vacio."
         },
+        "unify_store_vendor": {
+          "label": "Reemplazar el proveedor por defecto de la tienda con el nombre de marca",
+          "info": "Desactivalo en tiendas multimarca para conservar el proveedor original."
+        },
         "logo_image": {
           "label": "Logotipo principal (encabezado y fondos claros)",
           "info": "Se recomienda PNG o SVG con fondo transparente."
@@ -241,6 +245,82 @@
     }
   },
   "sections": {
+    "poise_popup": {
+      "name": "Ventana emergente",
+      "settings": {
+        "show_popup": {
+          "label": "Mostrar ventana emergente",
+          "info": "Desactivada por defecto. Activala cuando este lista."
+        },
+        "brand_name": {
+          "label": "Nombre de marca",
+          "info": "Nombre mostrado sobre el titulo."
+        },
+        "popup_heading": {
+          "label": "Titulo (arabe)"
+        },
+        "popup_heading_en": {
+          "label": "Titulo (ingles / predeterminado)"
+        },
+        "popup_subheading": {
+          "label": "Mensaje (arabe)"
+        },
+        "popup_subheading_en": {
+          "label": "Mensaje (ingles / predeterminado)"
+        },
+        "popup_image": {
+          "label": "Imagen de escritorio",
+          "info": "Usa 840 x 560 para horizontal o 840 x 1050 para vertical y vista dividida."
+        },
+        "popup_image_mobile": {
+          "label": "Imagen movil",
+          "info": "Dejalo en blanco para usar la imagen de escritorio."
+        },
+        "image_layout": {
+          "label": "Diseno de imagen",
+          "info": "Elige la ubicacion y el recorte de la imagen.",
+          "options": {
+            "landscape": "Horizontal sobre el contenido (3:2)",
+            "portrait": "Vertical sobre el contenido (4:5)",
+            "split": "Imagen junto al contenido"
+          }
+        },
+        "show_email": {
+          "label": "Mostrar suscripcion por correo"
+        },
+        "email_placeholder": {
+          "label": "Marcador de correo (arabe)"
+        },
+        "email_placeholder_en": {
+          "label": "Marcador de correo (ingles / predeterminado)"
+        },
+        "button_label": {
+          "label": "Texto del boton (arabe)"
+        },
+        "button_label_en": {
+          "label": "Texto del boton (ingles / predeterminado)"
+        },
+        "button_link": {
+          "label": "Enlace del boton",
+          "info": "Se usa cuando el formulario de correo esta oculto."
+        },
+        "discount_code": {
+          "label": "Codigo de descuento",
+          "info": "Dejalo en blanco para ocultar el codigo copiable."
+        },
+        "delay_seconds": {
+          "label": "Retraso antes de mostrar (segundos)"
+        },
+        "show_every_days": {
+          "label": "Volver a mostrar despues de (dias)",
+          "info": "Se ignora cuando Mostrar en cada visita esta activo."
+        },
+        "show_every_visit": {
+          "label": "Mostrar en cada visita",
+          "info": "Mostrar tras el retraso configurado en cada visita."
+        }
+      }
+    },
     "all": {
       "enable_section": {
         "label": "Mostrar esta sección"

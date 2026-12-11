@@ -36,6 +36,7 @@
   {%- assign ppop_copied = 'Copied ✓' -%}
 {%- endif -%}
 <link rel="stylesheet" href="{{ 'poise-popup.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="{{ 'poise-popup.css' | asset_url }}"></noscript>
 <div class="ppop-overlay" data-ppop-overlay lang="{{ request.locale.iso_code | escape }}" dir="{{ ppop_dir }}" hidden>
   <div class="ppop-card{% if section.settings.image_layout == 'split' and section.settings.popup_image != blank %} ppop-card--split{% endif %}" role="dialog" aria-modal="true" aria-labelledby="ppop-title" data-ppop-card>
     <button type="button" class="ppop-close" data-ppop-close aria-label="{{ ppop_close_label }}">×</button>

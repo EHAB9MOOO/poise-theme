@@ -288,6 +288,18 @@
 
       this.frontTab.addEventListener('click', () => this.changeView('front'));
       this.backTab.addEventListener('click', () => this.changeView('back'));
+      this.frontTab.parentElement?.addEventListener('keydown', (e) => {
+        if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+        e.preventDefault();
+        const isRtl = document.documentElement.dir === 'rtl';
+        let next = this.view === 'front' ? 'back' : 'front';
+        if (e.key === 'Home') next = 'front';
+        else if (e.key === 'End') next = 'back';
+        else if ((e.key === 'ArrowLeft' && !isRtl) || (e.key === 'ArrowRight' && isRtl)) next = 'front';
+        else if ((e.key === 'ArrowRight' && !isRtl) || (e.key === 'ArrowLeft' && isRtl)) next = 'back';
+        this.changeView(next);
+        (next === 'front' ? this.frontTab : this.backTab).focus({ preventScroll: true });
+      });
       this.detailCloseBtn.addEventListener('click', () => this.closeProduct());
 
       this.detail.addEventListener('click', (e) => {
@@ -504,8 +516,14 @@
       const product = this.catalog[this.selectedProduct];
       this.detailImage.src = product[which] || product.front;
       this.detailImage.alt = `${product.name} (${which})`;
-      this.frontTab.setAttribute('aria-selected', String(which === 'front'));
-      this.backTab.setAttribute('aria-selected', String(which === 'back'));
+      const isFront = which === 'front';
+      this.frontTab.setAttribute('aria-selected', String(isFront));
+      this.backTab.setAttribute('aria-selected', String(!isFront));
+      this.frontTab.setAttribute('tabindex', isFront ? '0' : '-1');
+      this.backTab.setAttribute('tabindex', isFront ? '-1' : '0');
+      const panel = this.querySelector('[data-rail-tabpanel]');
+      const activeTabId = (isFront ? this.frontTab : this.backTab).id;
+      if (panel && activeTabId) panel.setAttribute('aria-labelledby', activeTabId);
     }
 
     changeView(which) {

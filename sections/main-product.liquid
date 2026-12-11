@@ -122,14 +122,7 @@
               {%- endif -%}
 
             {%- when 'title' -%}
-              {%- liquid
-                assign pdp_disp_title = product.title
-                if settings.brand_name != blank
-                  assign pdp_brand_prefix = settings.brand_name | append: ' '
-                  assign pdp_disp_title = pdp_disp_title | replace: 'VELTRIQ ', pdp_brand_prefix
-                endif
-              -%}
-              <h1 class="vq-pdp__title" dir="auto" {{ block.shopify_attributes }}>{{ pdp_disp_title | escape }}</h1>
+              <h1 class="vq-pdp__title" dir="auto" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
 
             {%- when 'price' -%}
               <div class="vq-pdp__price" id="Price-{{ section.id }}" data-vq-pdp-price {{ block.shopify_attributes }}>

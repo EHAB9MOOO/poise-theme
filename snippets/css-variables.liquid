@@ -16,13 +16,14 @@
   {%- if body_font_italic -%}
     {{ body_font_italic | font_face: font_display: 'swap' }}
   {%- endif -%}
-  {%- unless settings.type_header_font == blank or settings.type_header_font.family contains 'Playfair' -%}
+  {%- unless settings.type_header_font == blank -%}
     {{ settings.type_header_font | font_face: font_display: 'swap' }}
     {%- if heading_font_italic -%}
       {{ heading_font_italic | font_face: font_display: 'swap' }}
     {%- endif -%}
   {%- endunless -%}
 
+  {%- if settings.type_header_font == blank or request.locale.iso_code contains 'ar' -%}
   @font-face {
     font-family: 'Cormorant Garamond';
     font-style: normal;
@@ -46,6 +47,7 @@
     font-display: swap;
     src: url("{{ 'cormorant-garamond-400i-latin.woff2' | asset_url }}") format('woff2');
   }
+  {%- endif -%}
 
   @font-face {
     font-family: 'Vidaloka';
@@ -101,7 +103,6 @@
   }
 
   {%- for scheme in settings.color_schemes -%}
-    {%- assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id -%}
     {%- if forloop.index == 1 -%}
       :root,
     {%- endif -%}
@@ -129,8 +130,8 @@
     --font-body-weight: {{ settings.type_body_font.weight }};
     --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
 
-    {%- if settings.type_header_font == blank or settings.type_header_font.family contains 'Playfair' -%}
-      --font-heading-family: 'Cormorant Garamond', 'Amiri', {{ settings.type_header_font.family | default: 'Georgia' }}, {{ settings.type_header_font.fallback_families | default: 'serif' }};
+    {%- if settings.type_header_font == blank -%}
+      --font-heading-family: 'Cormorant Garamond', 'Amiri', Georgia, serif;
     {%- else -%}
       --font-heading-family: {{ settings.type_header_font.family }}, 'Amiri', {{ settings.type_header_font.fallback_families }};
     {%- endif -%}

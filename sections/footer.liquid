@@ -82,7 +82,7 @@
   assign mon_brand = brand_display
 -%}
 
-{%- assign footer_lang_base = request.locale.iso_code | slice: 0, 2 -%}
+{%- if footer_edition != 'classic' or request.design_mode -%}
 {%- capture footer_atelier_markup -%}
 <footer
   class="vq-footer color-{{ section.settings.color_scheme }}"
@@ -117,10 +117,10 @@
       </div>
 
       {%- if shop.shipping_policy != blank or shop.refund_policy != blank or pages['contact'] != blank -%}
-        <nav class="vq-footer__quick" aria-label="{% if footer_lang_base == 'ar' %}روابط خدمة العملاء{% else %}Client service shortcuts{% endif %}">
-          {%- if shop.shipping_policy != blank -%}<a href="{{ shop.shipping_policy.url }}">{% if footer_lang_base == 'ar' %}الشحن{% else %}Shipping{% endif %}</a>{%- endif -%}
-          {%- if shop.refund_policy != blank -%}<a href="{{ shop.refund_policy.url }}">{% if footer_lang_base == 'ar' %}الاسترجاع{% else %}Returns{% endif %}</a>{%- endif -%}
-          {%- if pages['contact'] != blank -%}<a data-vq-footer-quick-contact href="{{ pages['contact'].url }}">{% if footer_lang_base == 'ar' %}تواصل معنا{% else %}Contact{% endif %}</a>{%- endif -%}
+        <nav class="vq-footer__quick" aria-label="{{ 'sections.footer.client_service_shortcuts' | t | escape }}">
+          {%- if shop.shipping_policy != blank -%}<a href="{{ shop.shipping_policy.url }}">{{ 'sections.footer.shipping_link' | t }}</a>{%- endif -%}
+          {%- if shop.refund_policy != blank -%}<a href="{{ shop.refund_policy.url }}">{{ 'sections.footer.returns_link' | t }}</a>{%- endif -%}
+          {%- if pages['contact'] != blank -%}<a data-vq-footer-quick-contact href="{{ pages['contact'].url }}">{{ 'sections.footer.contact_us' | t }}</a>{%- endif -%}
         </nav>
       {%- endif -%}
 
@@ -131,16 +131,15 @@
           {%- if block.type == 'link_list' -%}
             {%- assign nav_idx = nav_idx | plus: 1 -%}
             {%- if block.settings.heading != blank -%}
-              {%- assign footer_nav_label = block.settings.heading | escape -%}
+              {%- assign footer_raw_heading = block.settings.heading | strip -%}
+              {%- case footer_raw_heading -%}
+                {%- when 'Collections' -%}{%- assign footer_nav_label = 'sections.footer.col_heading_collections' | t -%}
+                {%- when 'Client Desk' -%}{%- assign footer_nav_label = 'sections.footer.col_heading_client_desk' | t -%}
+                {%- when 'Policies' -%}{%- assign footer_nav_label = 'sections.footer.col_heading_policies' | t -%}
+                {%- else -%}{%- assign footer_nav_label = footer_raw_heading | escape -%}
+              {%- endcase -%}
             {%- else -%}
               {%- assign footer_nav_label = 'sections.footer.navigation' | t -%}
-            {%- endif -%}
-            {%- if footer_lang_base == 'ar' -%}
-              {%- case footer_nav_label -%}
-                {%- when 'Collections' -%}{%- assign footer_nav_label = 'المجموعات' -%}
-                {%- when 'Client Desk' -%}{%- assign footer_nav_label = 'خدمة العملاء' -%}
-                {%- when 'Policies' -%}{%- assign footer_nav_label = 'السياسات' -%}
-              {%- endcase -%}
             {%- endif -%}
             <nav
               class="vq-footer__link-col"
@@ -406,7 +405,9 @@
   </div>
 </footer>
 {%- endcapture -%}
+{%- endif -%}
 
+{%- if footer_edition == 'classic' or request.design_mode -%}
 {%- capture footer_classic_markup -%}
 <footer class="vq-footer--classic color-{{ section.settings.color_scheme }}" data-vq-slot="footer" data-vq-edition="classic" role="contentinfo">
   <div class="vq-fc__container">
@@ -579,6 +580,7 @@
   </div>
 </footer>
 {%- endcapture -%}
+{%- endif -%}
 
 {%- if footer_edition == 'classic' -%}
   {{ 'section-footer-classic.css' | asset_url | stylesheet_tag }}

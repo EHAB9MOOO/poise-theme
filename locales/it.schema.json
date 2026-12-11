@@ -16,6 +16,10 @@
           "label": "Nome brand visualizzato",
           "info": "Aggiorna header, footer, copyright e pagine account. Usa il nome Shopify se vuoto."
         },
+        "unify_store_vendor": {
+          "label": "Sostituisci il fornitore predefinito del negozio con il nome del brand",
+          "info": "Disattiva per negozi multibrand per mantenere il fornitore originale."
+        },
         "logo_image": {
           "label": "Logo principale (header e sfondi chiari)",
           "info": "Consigliato PNG o SVG con sfondo trasparente."
@@ -241,6 +245,82 @@
     }
   },
   "sections": {
+    "poise_popup": {
+      "name": "Popup di benvenuto",
+      "settings": {
+        "show_popup": {
+          "label": "Mostra popup",
+          "info": "Disattivato per impostazione predefinita. Attivalo quando e pronto."
+        },
+        "brand_name": {
+          "label": "Nome brand",
+          "info": "Nome mostrato sopra il titolo."
+        },
+        "popup_heading": {
+          "label": "Titolo (arabo)"
+        },
+        "popup_heading_en": {
+          "label": "Titolo (inglese / predefinito)"
+        },
+        "popup_subheading": {
+          "label": "Messaggio (arabo)"
+        },
+        "popup_subheading_en": {
+          "label": "Messaggio (inglese / predefinito)"
+        },
+        "popup_image": {
+          "label": "Immagine desktop",
+          "info": "Usa 840 x 560 per orizzontale o 840 x 1050 per verticale e layout diviso."
+        },
+        "popup_image_mobile": {
+          "label": "Immagine mobile",
+          "info": "Lascia vuoto per usare l'immagine desktop."
+        },
+        "image_layout": {
+          "label": "Layout immagine",
+          "info": "Scegli posizione e ritaglio dell'immagine.",
+          "options": {
+            "landscape": "Orizzontale sopra il contenuto (3:2)",
+            "portrait": "Verticale sopra il contenuto (4:5)",
+            "split": "Immagine accanto al contenuto"
+          }
+        },
+        "show_email": {
+          "label": "Mostra iscrizione email"
+        },
+        "email_placeholder": {
+          "label": "Segnaposto email (arabo)"
+        },
+        "email_placeholder_en": {
+          "label": "Segnaposto email (inglese / predefinito)"
+        },
+        "button_label": {
+          "label": "Testo pulsante (arabo)"
+        },
+        "button_label_en": {
+          "label": "Testo pulsante (inglese / predefinito)"
+        },
+        "button_link": {
+          "label": "Link pulsante",
+          "info": "Usato quando l'iscrizione email e nascosta."
+        },
+        "discount_code": {
+          "label": "Codice sconto",
+          "info": "Lascia vuoto per nascondere il codice copiabile."
+        },
+        "delay_seconds": {
+          "label": "Ritardo prima della comparsa (secondi)"
+        },
+        "show_every_days": {
+          "label": "Mostra di nuovo dopo (giorni)",
+          "info": "Ignorato quando Mostra a ogni visita e attivo."
+        },
+        "show_every_visit": {
+          "label": "Mostra a ogni visita",
+          "info": "Mostra dopo il ritardo impostato a ogni visita."
+        }
+      }
+    },
     "all": {
       "enable_section": {
         "label": "Mostra questa sezione"

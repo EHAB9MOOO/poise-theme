@@ -7,10 +7,6 @@
   assign default_size_txt = p.selected_or_first_available_variant.title | default: 'OS'
   assign card_price_cents = p.selected_or_first_available_variant.price | default: p.price
   assign card_disp_title = p.title
-  if settings.brand_name != blank
-    assign rw_brand_prefix = settings.brand_name | append: ' '
-    assign card_disp_title = card_disp_title | replace: 'VELTRIQ ', rw_brand_prefix
-  endif
 -%}
 <li
   class="rw__item{% if edition != 'classic' %}{% if slot == 1 %} rw__item--lead{% else %} rw__item--sub{% endif %}{% endif %}{% unless p.available %} is-soldout{% endunless %}"

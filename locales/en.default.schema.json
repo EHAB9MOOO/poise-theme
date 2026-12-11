@@ -16,6 +16,10 @@
           "label": "Display brand name",
           "info": "Updates header, footer, copyright, and account pages. Uses your Shopify store name if left blank."
         },
+        "unify_store_vendor": {
+          "label": "Replace default store vendor with brand name",
+          "info": "Disable for multi-brand stores so products whose vendor matches the store name keep their original vendor."
+        },
         "logo_image": {
           "label": "Primary logo (Header & light surfaces)",
           "info": "PNG or SVG with transparent background recommended."

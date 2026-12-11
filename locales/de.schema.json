@@ -16,6 +16,10 @@
           "label": "Angezeigter Markenname",
           "info": "Aktualisiert Header, Footer, Copyright und Kontoseiten. Nutzt den Shopify-Shopnamen, wenn leer."
         },
+        "unify_store_vendor": {
+          "label": "Standard-Shop-Anbieter durch Markennamen ersetzen",
+          "info": "Fur Multi-Brand-Stores deaktivieren, damit der ursprungliche Anbieter erhalten bleibt."
+        },
         "logo_image": {
           "label": "Hauptlogo (Header und helle Flachen)",
           "info": "PNG oder SVG mit transparentem Hintergrund empfohlen."
@@ -241,6 +245,82 @@
     }
   },
   "sections": {
+    "poise_popup": {
+      "name": "Willkommens-Popup",
+      "settings": {
+        "show_popup": {
+          "label": "Popup anzeigen",
+          "info": "Standardmassig deaktiviert. Aktivieren Sie es, sobald der Inhalt bereit ist."
+        },
+        "brand_name": {
+          "label": "Markenname",
+          "info": "Name oberhalb der Uberschrift."
+        },
+        "popup_heading": {
+          "label": "Uberschrift (Arabisch)"
+        },
+        "popup_heading_en": {
+          "label": "Uberschrift (Standard / Englisch)"
+        },
+        "popup_subheading": {
+          "label": "Nachricht (Arabisch)"
+        },
+        "popup_subheading_en": {
+          "label": "Nachricht (Standard / Englisch)"
+        },
+        "popup_image": {
+          "label": "Desktop-Bild",
+          "info": "840 x 560 fur Querformat oder 840 x 1050 fur Hochformat und geteiltes Layout."
+        },
+        "popup_image_mobile": {
+          "label": "Mobiles Bild",
+          "info": "Leer lassen, um das Desktop-Bild zu verwenden."
+        },
+        "image_layout": {
+          "label": "Bildlayout",
+          "info": "Wahlen Sie Position und Zuschnitt des Bildes.",
+          "options": {
+            "landscape": "Querformat uber dem Inhalt (3:2)",
+            "portrait": "Hochformat uber dem Inhalt (4:5)",
+            "split": "Bild neben dem Inhalt"
+          }
+        },
+        "show_email": {
+          "label": "E-Mail-Anmeldung anzeigen"
+        },
+        "email_placeholder": {
+          "label": "E-Mail-Platzhalter (Arabisch)"
+        },
+        "email_placeholder_en": {
+          "label": "E-Mail-Platzhalter (Standard / Englisch)"
+        },
+        "button_label": {
+          "label": "Button-Text (Arabisch)"
+        },
+        "button_label_en": {
+          "label": "Button-Text (Standard / Englisch)"
+        },
+        "button_link": {
+          "label": "Button-Link",
+          "info": "Wird verwendet, wenn die E-Mail-Anmeldung ausgeblendet ist."
+        },
+        "discount_code": {
+          "label": "Rabattcode",
+          "info": "Leer lassen, um den kopierbaren Code auszublenden."
+        },
+        "delay_seconds": {
+          "label": "Verzogerung vor Anzeige (Sekunden)"
+        },
+        "show_every_days": {
+          "label": "Erneut anzeigen nach (Tagen)",
+          "info": "Wird ignoriert, wenn Bei jedem Besuch anzeigen aktiv ist."
+        },
+        "show_every_visit": {
+          "label": "Bei jedem Besuch anzeigen",
+          "info": "Nach der eingestellten Verzogerung bei jedem Besuch einblenden."
+        }
+      }
+    },
     "all": {
       "enable_section": {
         "label": "Diesen Abschnitt anzeigen"

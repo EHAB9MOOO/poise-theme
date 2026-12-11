@@ -7,16 +7,9 @@
   assign catalog_note = ''
   if request.page_type == 'collection' and collection.handle == 'all'
     assign is_atelier_catalog = true
-    case request.locale.iso_code
-      when 'en'
-        assign catalog_title = 'The Atelier Archive'
-        assign catalog_label = 'Catalogue'
-        assign catalog_note = 'Ready-to-wear, sculptural footwear, and leather goods.'
-      when 'ar'
-        assign catalog_title = 'أرشيف الأتيليه'
-        assign catalog_label = 'الكتالوج'
-        assign catalog_note = 'أزياء جاهزة، أحذية بتصاميم نحتية، وقطع جلدية.'
-    endcase
+    assign catalog_title = 'sections.main_collection_banner.catalog_title' | t
+    assign catalog_label = 'sections.main_collection_banner.catalog_label' | t
+    assign catalog_note = 'sections.main_collection_banner.catalog_note' | t
   endif
 -%}
 

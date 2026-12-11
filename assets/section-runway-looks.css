@@ -2171,7 +2171,7 @@ runway-section .rw__picker-head {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 2147483000;
+    z-index: 1950;
     margin: 0;
     padding: 0;
     border: 0;
@@ -2191,7 +2191,7 @@ runway-section .rw__picker-head {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 2147483001;
+    z-index: 1951;
     max-height: min(82vh, 640px);
     overflow-y: auto;
     gap: 16px;

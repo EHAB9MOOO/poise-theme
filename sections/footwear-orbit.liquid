@@ -7,10 +7,6 @@
   assign shoe_count = 0
   assign first_orbit_img = nil
   assign first_orbit_title = ''
-  assign orbit_brand_prefix = ''
-  if settings.brand_name != blank
-    assign orbit_brand_prefix = settings.brand_name | append: ' '
-  endif
   if section.blocks.size > 0
     for block in section.blocks
       if block.settings.product != blank
@@ -21,9 +17,6 @@
             assign first_orbit_img = block.settings.product.featured_media
           endif
           assign first_orbit_title = block.settings.product.title
-          if orbit_brand_prefix != ''
-            assign first_orbit_title = first_orbit_title | replace: 'VELTRIQ ', orbit_brand_prefix
-          endif
         endif
       endif
     endfor
@@ -33,9 +26,6 @@
     if first_p != blank
       assign first_orbit_img = first_p.featured_media
       assign first_orbit_title = first_p.title
-      if orbit_brand_prefix != ''
-        assign first_orbit_title = first_orbit_title | replace: 'VELTRIQ ', orbit_brand_prefix
-      endif
     endif
   endif
 
@@ -63,9 +53,6 @@
             {%- assign printed = printed | plus: 1 -%}
             {%- assign img = block.settings.cutout_image | default: p.featured_media -%}
             {%- assign p_disp_name = p.title -%}
-            {%- if orbit_brand_prefix != '' -%}
-              {%- assign p_disp_name = p_disp_name | replace: 'VELTRIQ ', orbit_brand_prefix -%}
-            {%- endif -%}
             {
               "name": {{ p_disp_name | json }},
               "category": {{ p.type | default: orbit_kicker | json }},
@@ -92,9 +79,6 @@
           {%- if printed > 0 -%},{%- endif -%}
           {%- assign printed = printed | plus: 1 -%}
           {%- assign p_disp_name = p.title -%}
-          {%- if orbit_brand_prefix != '' -%}
-            {%- assign p_disp_name = p_disp_name | replace: 'VELTRIQ ', orbit_brand_prefix -%}
-          {%- endif -%}
           {
             "name": {{ p_disp_name | json }},
             "category": {{ p.type | default: orbit_kicker | json }},
@@ -150,6 +134,7 @@
   {%- endif -%}
 {%- endcapture -%}
 
+{%- if orbit_edition != 'classic' or request.design_mode -%}
 {%- capture orbit_atelier_markup -%}
 <footwear-orbit
   id="FootwearOrbit-{{ section.id }}"
@@ -276,7 +261,9 @@
   </section>
 </footwear-orbit>
 {%- endcapture -%}
+{%- endif -%}
 
+{%- if orbit_edition == 'classic' or request.design_mode -%}
 {%- capture orbit_classic_markup -%}
 <footwear-orbit-classic
   id="FootwearOrbitClassic-{{ section.id }}"
@@ -393,6 +380,7 @@
   </section>
 </footwear-orbit-classic>
 {%- endcapture -%}
+{%- endif -%}
 
 {%- if orbit_edition == 'classic' -%}
   {{ 'section-footwear-orbit-classic.css' | asset_url | stylesheet_tag }}

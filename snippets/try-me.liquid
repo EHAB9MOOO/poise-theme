@@ -118,47 +118,47 @@
   }
 </style>
 
-<div class="tm-app" id="tm-app">
-  <button type="button" class="tm-fab" id="tm-fab" aria-haspopup="dialog" aria-controls="tm-modal" aria-expanded="false">Try Me</button>
+<div class="tm-app" id="tm-app" data-pose-enabled="{% if settings.poise_try_me_pose_tracking == false %}false{% else %}true{% endif %}">
+  <button type="button" class="tm-fab" id="tm-fab" aria-haspopup="dialog" aria-controls="tm-modal" aria-expanded="false">{{ 'try_me.open' | t }}</button>
   <div class="tm-modal" id="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title" tabindex="-1">
     <div class="tm-head">
-      <button type="button" class="tm-close" id="tm-close" aria-label="إغلاق">✕</button>
-      <span class="tm-title" id="tm-title">جرّب القطعة على نفسك</span>
-      <span class="tm-status" id="tm-status" role="status" aria-live="polite" aria-atomic="true">جاهز</span>
+      <button type="button" class="tm-close" id="tm-close" aria-label="{{ 'accessibility.close' | t | escape }}">✕</button>
+      <span class="tm-title" id="tm-title">{{ 'try_me.title' | t }}</span>
+      <span class="tm-status" id="tm-status" role="status" aria-live="polite" aria-atomic="true">{{ 'try_me.ready' | t }}</span>
     </div>
     <div class="tm-catalog">
-      <div class="tm-strip" id="tm-strip" aria-label="products"></div>
+      <div class="tm-strip" id="tm-strip" aria-label="{{ 'try_me.products' | t | escape }}"></div>
       <div class="tm-focus-name" id="tm-focus-name" dir="auto" aria-hidden="true" hidden></div>
     </div>
     <div class="tm-stage" id="tm-stage">
       <video id="tm-video" playsinline muted></video>
       <img class="tm-photo" id="tm-photo" alt="">
-      <img class="tm-garment" id="tm-garment" alt="القطعة في المعاينة" tabindex="-1" aria-describedby="tm-key-hint" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
-      <span class="tm-sr-only" id="tm-key-hint">استخدم الأسهم لتحريك القطعة. اضغط Shift مع السهم للتحريك بخطوة أكبر.</span>
+      <img class="tm-garment" id="tm-garment" alt="{{ 'try_me.garment' | t | escape }}" tabindex="-1" aria-describedby="tm-key-hint" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+      <span class="tm-sr-only" id="tm-key-hint">{{ 'try_me.key_hint' | t }}</span>
       <div class="tm-guide" id="tm-guide" aria-hidden="true">
         <svg viewBox="0 0 360 780" aria-hidden="true">
           <circle cx="180" cy="76" r="42"/>
           <path d="M112 150 L248 150 M112 150 L104 210 L114 372 L102 545 M248 150 L256 210 L246 372 L258 545 M114 372 L246 372 M114 372 L146 400 L152 716 L196 716 L188 452 M246 372 L214 400 L208 716 L164 716 L172 452"/>
           <path d="M150 736 L196 736 M164 736 L210 736"/>
         </svg>
-        <div class="tm-guide-cap" id="tm-guide-cap">ضع جسمك داخل الإطار المتقطع</div>
+        <div class="tm-guide-cap" id="tm-guide-cap">{{ 'try_me.no_person' | t }}</div>
       </div>
       <div class="tm-msg" id="tm-msg" aria-hidden="true"></div>
       <div class="tm-sr-only" id="tm-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
     </div>
     <div class="tm-bar">
       <div class="tm-primary-row">
-      <button class="tm-btn" id="tm-start">ابدأ الكاميرا</button>
-      <button class="tm-btn" id="tm-upload">رفع صورة</button>
+      <button type="button" class="tm-btn" id="tm-start">{{ 'try_me.start_camera' | t }}</button>
+      <button type="button" class="tm-btn" id="tm-upload">{{ 'try_me.upload' | t }}</button>
       </div>
       <div class="tm-utility-row">
-      <button class="tm-btn" id="tm-snap">تصوير اللقطة</button>
-      <button type="button" class="tm-btn" id="tm-reset">إعادة ضبط</button>
-      <label class="tm-sl"><span id="tm-size-label">الحجم</span><input type="range" id="tm-size" min="50" max="150" value="100"></label>
-      <label class="tm-sl"><span id="tm-opac-label">الشفافية</span><input type="range" id="tm-opac" min="40" max="100" value="100"></label>
+      <button type="button" class="tm-btn" id="tm-snap">{{ 'try_me.snapshot' | t }}</button>
+      <button type="button" class="tm-btn" id="tm-reset">{{ 'try_me.reset' | t }}</button>
+      <label class="tm-sl"><span id="tm-size-label">{{ 'try_me.size' | t }}</span><input type="range" id="tm-size" min="50" max="150" value="100"></label>
+      <label class="tm-sl"><span id="tm-opac-label">{{ 'try_me.opacity' | t }}</span><input type="range" id="tm-opac" min="40" max="100" value="100"></label>
       <label class="tm-ck">
         <span class="tm-ck-target"><input type="checkbox" id="tm-wbg"><span class="tm-ck-mark" aria-hidden="true"></span></span>
-        <span id="tm-blend-label">خلفية بيضاء (شفافة)</span>
+        <span id="tm-blend-label">{{ 'try_me.blend' | t }}</span>
       </label>
       </div>
       <input type="file" id="tm-file" accept="image/*" hidden>
@@ -259,46 +259,43 @@
   const page = document.documentElement;
   const language = page.lang || "en";
   const arabic = /^ar(?:-|$)/i.test(language);
-  const T = arabic ? {
-    open: "جرّب القطعة", title: "جرّب القطعة على نفسك", close: "إغلاق",
-    products: "المنتجات", garment: "القطعة في المعاينة",
-    keyHint: "استخدم الأسهم لتحريك القطعة. اضغط Shift مع السهم للتحريك بخطوة أكبر.",
-    startCamera: "ابدأ الكاميرا", stopCamera: "إيقاف الكاميرا",
-    upload: "رفع صورة", snapshot: "تصوير اللقطة", reset: "إعادة ضبط",
-    size: "الحجم", opacity: "الشفافية", blend: "خلفية بيضاء (شفافة)",
-    item: "قطعة", demo: { top: "تيشيرت", dress: "فستان", bottom: "بنطلون" },
-    ready: "جاهز", trackingOn: "التتبع: نشط", trackingMan: "التتبع: يدوي",
-    camDenied: "لم يُسمح بالكاميرا. يمكنك رفع صورة والتحكم بالموضع يدوياً.",
-    poseFailed: "تعذّر تشغيل التتبع الذكي. يمكنك رفع صورة والتحكم بالقطعة يدوياً.",
-    poseTimeout: "انتهت مهلة تحميل نموذج التتبع. يمكنك رفع صورة والتحكم بالقطعة يدوياً.",
-    manualMode: "وضع يدوي: اسحب القطعة على الصورة وعدّل حجمها من الشريط.",
-    noPerson: "قف في منتصف الإطار داخل الخط المتقطع",
-    productsFallback: "تعذّر جلب منتجات المتجر، ستعرض قطعاً تجريبية.",
-    photoFailed: "تعذّر فتح الصورة. اختر ملف صورة آخر.",
-    snapOk: "تم حفظ اللقطة try-me.png",
-    snapTaint: "المتصفح يمنع تنزيل لقطة تتضمن صوراً من الإنترنت، اللقطة للمعاينة على الشاشة فقط.",
-    snapNoFrame: "لا توجد صورة جاهزة للتصوير بعد.",
-    loadingModel: "جارٍ تحميل نموذج التتبع…"
-  } : {
-    open: "Try Me", title: "Virtual try-on", close: "Close",
-    products: "Products", garment: "Garment in the preview",
-    keyHint: "Use the arrow keys to move the garment. Hold Shift for a larger step.",
-    startCamera: "Start camera", stopCamera: "Stop camera",
-    upload: "Upload photo", snapshot: "Take snapshot", reset: "Reset",
-    size: "Size", opacity: "Opacity", blend: "Hide white background",
-    item: "Garment", demo: { top: "T-shirt", dress: "Dress", bottom: "Trousers" },
-    ready: "Ready", trackingOn: "Tracking: active", trackingMan: "Tracking: manual",
-    camDenied: "Camera unavailable. Upload a photo to position the garment manually.",
-    poseFailed: "Tracking is unavailable. Upload a photo to position the garment manually.",
-    poseTimeout: "Tracking took too long to load. Upload a photo to position the garment manually.",
-    manualMode: "Drag the garment on the photo and use the controls to resize it.",
-    noPerson: "Stand inside the dotted outline",
-    productsFallback: "Store products could not be loaded. Showing sample garments.",
-    photoFailed: "The photo could not be opened. Choose another image file.",
-    snapOk: "Snapshot saved as try-me.png",
-    snapTaint: "The browser cannot download a snapshot with this product image.",
-    snapNoFrame: "There is no photo or camera frame to capture yet.",
-    loadingModel: "Loading the tracking model…"
+  const T = {
+    open: {{ 'try_me.open' | t | json }},
+    title: {{ 'try_me.title' | t | json }},
+    close: {{ 'accessibility.close' | t | json }},
+    products: {{ 'try_me.products' | t | json }},
+    garment: {{ 'try_me.garment' | t | json }},
+    keyHint: {{ 'try_me.key_hint' | t | json }},
+    startCamera: {{ 'try_me.start_camera' | t | json }},
+    stopCamera: {{ 'try_me.stop_camera' | t | json }},
+    upload: {{ 'try_me.upload' | t | json }},
+    snapshot: {{ 'try_me.snapshot' | t | json }},
+    reset: {{ 'try_me.reset' | t | json }},
+    size: {{ 'try_me.size' | t | json }},
+    opacity: {{ 'try_me.opacity' | t | json }},
+    blend: {{ 'try_me.blend' | t | json }},
+    item: {{ 'try_me.item' | t | json }},
+    demo: {
+      top: {{ 'try_me.demo_top' | t | json }},
+      dress: {{ 'try_me.demo_dress' | t | json }},
+      bottom: {{ 'try_me.demo_bottom' | t | json }}
+    },
+    ready: {{ 'try_me.ready' | t | json }},
+    trackingOn: {{ 'try_me.tracking_on' | t | json }},
+    trackingMan: {{ 'try_me.tracking_man' | t | json }},
+    camDenied: {{ 'try_me.cam_denied' | t | json }},
+    camInsecure: {{ 'try_me.cam_insecure' | t | json }},
+    poseFailed: {{ 'try_me.pose_failed' | t | json }},
+    poseTimeout: {{ 'try_me.pose_timeout' | t | json }},
+    manualMode: {{ 'try_me.manual_mode' | t | json }},
+    noPerson: {{ 'try_me.no_person' | t | json }},
+    productsFallback: {{ 'try_me.products_fallback' | t | json }},
+    photoFailed: {{ 'try_me.photo_failed' | t | json }},
+    photoTooLarge: {{ 'try_me.photo_too_large' | t | json }},
+    snapOk: {{ 'try_me.snap_ok' | t | json }},
+    snapTaint: {{ 'try_me.snap_taint' | t | json }},
+    snapNoFrame: {{ 'try_me.snap_no_frame' | t | json }},
+    loadingModel: {{ 'try_me.loading_model' | t | json }}
   };
 
   /* ══════════════════════════ DOM WIRING ═════════════════════════ */
@@ -783,6 +780,11 @@
 
   async function startCamera() {
     if (cameraRequestPending || state.cameraSession || !el.modal.classList.contains("tm-open")) return;
+    if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+      setMsg(T.camInsecure, "warn");
+      el.upload.classList.add("tm-hl");
+      return;
+    }
     cancelPhotoUpload();
     const session = { tracks: new Set(), poseFrame: 0, cancelPose: null };
     state.cameraSession = session;
@@ -828,6 +830,11 @@
     showGuide();
     el.guideCap.textContent = T.noPerson;
     setStatus(T.loadingModel);
+    if (el.app.dataset.poseEnabled === "false") {
+      hideGuide();
+      enterManual(T.manualMode);
+      return;
+    }
     try {
       await ensurePose(session);
       if (state.cameraSession !== session || state.manual) return;
@@ -977,28 +984,83 @@
     }
   }
 
+  const MAX_PHOTO_BYTES = 15 * 1024 * 1024;
+  const MAX_PHOTO_EDGE = 1600;
+
+  function downscaleImage(img) {
+    const w = img.naturalWidth || 0;
+    const h = img.naturalHeight || 0;
+    if (!w || !h || Math.max(w, h) <= MAX_PHOTO_EDGE) return Promise.resolve(null);
+    const scale = MAX_PHOTO_EDGE / Math.max(w, h);
+    const cw = Math.max(1, Math.round(w * scale));
+    const ch = Math.max(1, Math.round(h * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return Promise.resolve(null);
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return new Promise((resolve) => {
+      canvas.toBlob((blob) => resolve(blob ? URL.createObjectURL(blob) : null), "image/jpeg", 0.9);
+    });
+  }
+
   function setPhoto(file) {
     if (!file || !el.modal.classList.contains("tm-open")) return;
     el.file.value = "";
+    if (!file.type || !file.type.startsWith("image/")) {
+      setMsg(T.photoFailed, "warn");
+      return;
+    }
+    if (file.size > MAX_PHOTO_BYTES) {
+      setMsg(T.photoTooLarge, "warn");
+      return;
+    }
     cancelPhotoUpload();
     const image = new Image();
     const upload = { image, url: URL.createObjectURL(file) };
     pendingPhoto = upload;
-    image.onload = () => {
+    image.onload = async () => {
       if (pendingPhoto !== upload) return;
-      pendingPhoto = null;
       image.onload = image.onerror = null;
+      let finalUrl = upload.url;
+      let finalImage = image;
+      try {
+        const scaledUrl = await downscaleImage(image);
+        if (pendingPhoto !== upload) {
+          if (scaledUrl) URL.revokeObjectURL(scaledUrl);
+          return;
+        }
+        if (scaledUrl) {
+          const scaledImg = new Image();
+          await new Promise((res, rej) => {
+            scaledImg.onload = res;
+            scaledImg.onerror = rej;
+            scaledImg.src = scaledUrl;
+          });
+          if (pendingPhoto !== upload) {
+            URL.revokeObjectURL(scaledUrl);
+            return;
+          }
+          URL.revokeObjectURL(upload.url);
+          finalUrl = scaledUrl;
+          finalImage = scaledImg;
+        }
+      } catch (_) {
+        /* Fall back to decoded original image if downscale fails */
+      }
+      pendingPhoto = null;
       stopCamera();
 
       // Swap in the image that decoded successfully before releasing the old URL.
-      image.id = el.photo.id;
-      image.className = el.photo.className;
-      image.alt = el.photo.alt;
-      image.style.display = "block";
-      el.photo.replaceWith(image);
-      el.photo = image;
+      finalImage.id = el.photo.id;
+      finalImage.className = el.photo.className;
+      finalImage.alt = el.photo.alt;
+      finalImage.style.display = "block";
+      el.photo.replaceWith(finalImage);
+      el.photo = finalImage;
       if (photoUrl) URL.revokeObjectURL(photoUrl);
-      photoUrl = upload.url;
+      photoUrl = finalUrl;
 
       state.photoMode = true;
       enterManual(T.manualMode);

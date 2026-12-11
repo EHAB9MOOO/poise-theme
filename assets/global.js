@@ -125,13 +125,10 @@
     }
   });
 
-  // Light / Dark color mode controller (defaults to Daytime/Light on every fresh session)
+  // Light / Dark color mode controller
   const COLOR_MODE_KEY = 'poise-color-mode';
   const themeColorMeta = document.querySelector('meta[name="theme-color"]');
   const defaultThemeColor = themeColorMeta ? themeColorMeta.getAttribute('content') : '#F5F0E8';
-  try {
-    localStorage.removeItem('vq-color-mode');
-  } catch (e) { }
 
   function applyColorMode(mode, persist) {
     const isDark = mode === 'dark';
@@ -146,7 +143,7 @@
     }
     if (persist) {
       try {
-        sessionStorage.setItem(COLOR_MODE_KEY, nextMode);
+        localStorage.setItem(COLOR_MODE_KEY, nextMode);
       } catch (e) { }
     }
   }

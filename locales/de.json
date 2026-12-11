@@ -326,7 +326,12 @@
       "default_kicker_extra": "ATELIER CAPSULE",
       "default_heading": "Für Bewegung gemacht.",
       "default_subheading": "Alltagslagen in Bewegung.",
-      "default_intro": ""
+      "default_intro": "",
+      "category_setup_notice": "Aktivieren Sie die passende Kategorie und wahlen Sie Produkte in den Block-Einstellungen. Bis dahin wird die Atelier-Stange angezeigt.",
+      "new_piece_default": "Neues Stuck",
+      "price_unavailable": "Preis nicht verfugbar",
+      "new_pieces_heading": "Neue Stucke",
+      "new_pieces_subheading": "Wahlen Sie ein Kleidungsstuck, um Foto und Preis zu sehen."
     },
     "runway": {
       "aria_label": "Atelier Silhouetten-Anprobe",
@@ -476,7 +481,37 @@
       "col_footwear": "Schuhwerk Orbit",
       "col_departments": "Abteilungen",
       "col_lookbook": "Lookbook",
-      "col_care": "Pflege & Versand"
+      "col_care": "Pflege & Versand",
+      "client_service_shortcuts": "Kundenservice-Direktlinks",
+      "shipping_link": "Versand",
+      "returns_link": "Retouren",
+      "col_heading_collections": "Kollektionen",
+      "col_heading_client_desk": "Kundenservice",
+      "col_heading_policies": "Richtlinien"
+    },
+    "main_collection_banner": {
+      "catalog_title": "Das Atelier-Archiv",
+      "catalog_label": "Katalog",
+      "catalog_note": "Konfektion, massgeschneiderte Oberbekleidung, Schuhe und Lederwaren."
+    },
+    "receipt_printer": {
+      "aria_label": "Belegdrucker",
+      "processing": "Bestellung wird verarbeitet",
+      "printing": "Beleg wird gedruckt",
+      "complete": "Bestellung abgeschlossen",
+      "order": "Bestellung",
+      "date": "Datum",
+      "total": "Gesamt",
+      "thanks": "Vielen Dank fur Ihren Einkauf bei {{ brand }}",
+      "replay": "Erneut drucken",
+      "start": "Beleg drucken",
+      "empty": "Ihre Tasche ist leer. Fugen Sie einen Artikel hinzu, um Ihren Beleg hier zu sehen.",
+      "browse": "Shop durchsuchen",
+      "mute": "Ton stummschalten",
+      "screen_sub": "Atelier-Belegdrucker",
+      "sample_item_1": "Schwerer Obsidian-Hoodie",
+      "sample_item_2": "Noir Boxy T-Shirt",
+      "sample_item_3": "Skulpturaler Leder-Sneaker"
     }
   },
   "templates": {
@@ -556,5 +591,40 @@
       "max_characters": "Maximal {{ max_chars }} Zeichen",
       "send_on_label": "Versanddatum (optional)"
     }
+  },
+  "try_me": {
+    "open": "Anprobieren",
+    "title": "Virtuelle Anprobe",
+    "products": "Produkte",
+    "garment": "Kleidungsstuck in der Vorschau",
+    "key_hint": "Pfeiltasten zum Verschieben nutzen. Umschalttaste fur grossere Schritte gedruckt halten.",
+    "start_camera": "Kamera starten",
+    "stop_camera": "Kamera stoppen",
+    "upload": "Foto hochladen",
+    "snapshot": "Schnappschuss",
+    "reset": "Zurucksetzen",
+    "size": "Grosse",
+    "opacity": "Deckkraft",
+    "blend": "Weissen Hintergrund ausblenden",
+    "item": "Stuck",
+    "demo_top": "T-Shirt",
+    "demo_dress": "Kleid",
+    "demo_bottom": "Hose",
+    "ready": "Bereit",
+    "tracking_on": "Tracking: aktiv",
+    "tracking_man": "Tracking: manuell",
+    "cam_denied": "Kamera nicht verfugbar. Laden Sie ein Foto hoch, um das Stuck manuell zu platzieren.",
+    "cam_insecure": "Kamerazugriff erfordert HTTPS. Laden Sie stattdessen ein Foto hoch.",
+    "pose_failed": "Tracking nicht verfugbar. Laden Sie ein Foto hoch, um das Stuck manuell zu platzieren.",
+    "pose_timeout": "Zeituberschreitung beim Laden des Modells. Laden Sie ein Foto hoch.",
+    "manual_mode": "Ziehen Sie das Kleidungsstuck auf das Foto und passen Sie die Grosse an.",
+    "no_person": "Stellen Sie sich in den gestrichelten Umriss",
+    "products_fallback": "Shop-Produkte konnten nicht geladen werden. Beispielstucke werden angezeigt.",
+    "photo_failed": "Das Foto konnte nicht geoffnet werden. Wahlen Sie eine andere Bilddatei.",
+    "photo_too_large": "Das Foto ist zu gross (max. 15 MB). Wahlen Sie ein kleineres Bild.",
+    "snap_ok": "Schnappschuss als try-me.png gespeichert",
+    "snap_taint": "Der Browser kann keinen Schnappschuss mit diesem Produktbild herunterladen.",
+    "snap_no_frame": "Noch kein Foto oder Kamerabild zum Aufnehmen vorhanden.",
+    "loading_model": "Tracking-Modell wird geladen..."
   }
 }

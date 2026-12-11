@@ -147,8 +147,10 @@ input:disabled,
   text-decoration: none;
 }
 
-.vq-skip-link:focus {
+.vq-skip-link:focus,
+.vq-skip-link:focus-visible {
   top: 12px;
+  z-index: 10050;
 }
 
 .vq-container {

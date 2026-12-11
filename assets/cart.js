@@ -61,19 +61,29 @@
   }
 
   async function requestCart(endpoint, body) {
-    const drawerPanel = document.querySelector('#vq-cart-drawer .vq-drawer__panel');
+    const hasDrawer = Boolean(document.getElementById('vq-cart-drawer'));
+    const drawerPanel = hasDrawer ? document.querySelector('#vq-cart-drawer .vq-drawer__panel') : null;
     drawerPanel?.classList.add('is-updating');
     try {
+      const sectionList = hasDrawer ? 'cart-drawer,cart-icon-bubble' : 'cart-icon-bubble';
       const res = await fetch(`${endpoint}.js`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           ...body,
-          sections: 'cart-drawer,cart-icon-bubble',
+          sections: sectionList,
           sections_url: window.location.pathname
         })
       });
-      const data = await res.json();
+      const rawText = await res.text();
+      let data = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch (_) {
+          data = {};
+        }
+      }
       if (!res.ok) {
         throw new Error(data.description || data.message || window.Veltriq?.strings?.cartError || 'Cart error');
       }
@@ -87,14 +97,25 @@
   const VeltriqCart = {
     async add(items, options = {}) {
       showCartError('');
-      const data = await requestCart(routes.cart_add_url, { items });
-      announce(window.Veltriq?.strings?.addedToCart || 'Added to bag');
-      if (options.openDrawer && window.Veltriq?.cartType === 'drawer' && window.VeltriqUI) {
-        window.VeltriqUI.openDrawer('vq-cart-drawer', options.trigger);
-      } else if (options.openDrawer && window.Veltriq?.cartType === 'page') {
-        window.location.href = routes.cart_url;
+      try {
+        const data = await requestCart(routes.cart_add_url, { items });
+        announce(window.Veltriq?.strings?.addedToCart || 'Added to bag');
+        if (options.openDrawer && window.Veltriq?.cartType === 'drawer' && window.VeltriqUI) {
+          window.VeltriqUI.openDrawer('vq-cart-drawer', options.trigger);
+        } else if (options.openDrawer && window.Veltriq?.cartType === 'page') {
+          window.location.href = routes.cart_url;
+        }
+        return data;
+      } catch (err) {
+        const msg = err?.message || window.Veltriq?.strings?.cartError || 'Cart error';
+        showCartError(msg);
+        announce(msg);
+        if (options.openDrawer && window.Veltriq?.cartType === 'drawer' && window.VeltriqUI) {
+          window.VeltriqUI.openDrawer('vq-cart-drawer', options.trigger);
+          showCartError(msg);
+        }
+        throw err;
       }
-      return data;
     },
 
     async change(line, quantity) {

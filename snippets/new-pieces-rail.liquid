@@ -8,6 +8,11 @@
   assign blocks = section.blocks | where: 'type', 'new_piece'
   assign garments = section.blocks | where: 'type', 'garment'
   assign artwork = images['kord-rail-views-pilot.png']
+  if artwork != blank
+    assign artwork_url = artwork | image_url: width: 1774
+  else
+    assign artwork_url = 'kord-rail-views-pilot.png' | asset_url
+  endif
 -%}
 {%- capture pieces -%}
   {%- for block in blocks -%}
@@ -33,11 +38,7 @@
         if name == blank
           assign name = front_image.alt
           if name == blank
-            if ar
-              assign name = 'قطعة جديدة'
-            else
-              assign name = 'New piece'
-            endif
+            assign name = 'sections.capsule_rail.new_piece_default' | t
           endif
         endif
         if front_image != blank
@@ -59,14 +60,19 @@
           endif
         endif
         assign crop = idx | times: 20
-        assign left = artwork.width | times: idx | divided_by: 6 | floor
-        assign next_idx = idx | plus: 1
-        assign right = artwork.width | times: next_idx | divided_by: 6 | floor
-        assign width = right | minus: left
-        assign top = artwork.height | divided_by: 2 | floor
-        assign height = artwork.height | minus: top
-        assign front_url = artwork | image_url: crop: 'region', crop_left: left, crop_top: top, crop_width: width, crop_height: height, width: width
-        assign side_url = artwork | image_url: crop: 'region', crop_left: left, crop_top: 0, crop_width: width, crop_height: top, width: width
+        if artwork != blank and artwork.width > 0
+          assign left = artwork.width | times: idx | divided_by: 6 | floor
+          assign next_idx = idx | plus: 1
+          assign right = artwork.width | times: next_idx | divided_by: 6 | floor
+          assign width = right | minus: left
+          assign top = artwork.height | divided_by: 2 | floor
+          assign height = artwork.height | minus: top
+          assign front_url = artwork | image_url: crop: 'region', crop_left: left, crop_top: top, crop_width: width, crop_height: height, width: width
+          assign side_url = artwork | image_url: crop: 'region', crop_left: left, crop_top: 0, crop_width: width, crop_height: top, width: width
+        else
+          assign front_url = artwork_url
+          assign side_url = artwork_url
+        endif
         if block.settings.side_image != blank
           assign side_url = block.settings.side_image | image_url: width: 900
         endif
@@ -109,15 +115,15 @@
 {%- assign pieces = pieces | strip -%}
 {%- if pieces != blank -%}
   <capsule-rail data-new-pieces data-autoplay="false" data-one-size="{{ 'products.product.one_size' | t | escape }}"
-    data-no-price="{% if ar %}السعر غير متاح{% else %}Price not available{% endif %}">
-    <section class="kord-editorial-rail" dir="{% if ar %}rtl{% else %}ltr{% endif %}" aria-label="{% if ar %}القطع الجديدة{% else %}New pieces{% endif %}">
+    data-no-price="{{ 'sections.capsule_rail.price_unavailable' | t | escape }}">
+    <section class="kord-editorial-rail" dir="{% if ar %}rtl{% else %}ltr{% endif %}" aria-label="{{ 'sections.capsule_rail.new_pieces_heading' | t | escape }}">
       <header>
-        <h2>{% if ar %}القطع الجديدة{% else %}New pieces{% endif %}</h2>
-        <p>{% if ar %}اضغط على القطعة عشان تشوف صورتها وسعرها.{% else %}Select a garment to see its photo and price.{% endif %}</p>
+        <h2>{{ 'sections.capsule_rail.new_pieces_heading' | t }}</h2>
+        <p>{{ 'sections.capsule_rail.new_pieces_subheading' | t }}</p>
       </header>
       <div class="rail-stage" tabindex="0" role="region" aria-label="{{ 'sections.capsule_rail.stage_label' | t }}" data-rail-stage>
         <div class="rail-line" aria-hidden="true"></div>
-        <div class="rail-items" data-rail-items style="--kord-art:url('{{ 'kord-rail-views-pilot.png' | file_img_url: '1774x' }}')"></div>
+        <div class="rail-items" data-rail-items style="--kord-art:url('{{ artwork_url }}')"></div>
       </div>
       {{ controls }}
       <template data-rail-designs>{{ pieces }}</template>

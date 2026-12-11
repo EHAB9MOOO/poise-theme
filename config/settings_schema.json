@@ -17,6 +17,13 @@
         "info": "t:settings_schema.logo.settings.brand_name.info"
       },
       {
+        "type": "checkbox",
+        "id": "unify_store_vendor",
+        "default": true,
+        "label": "t:settings_schema.logo.settings.unify_store_vendor.label",
+        "info": "t:settings_schema.logo.settings.unify_store_vendor.info"
+      },
+      {
         "type": "image_picker",
         "id": "logo",
         "label": "t:settings_schema.logo.settings.logo_image.label",
@@ -155,7 +162,7 @@
       {
         "type": "font_picker",
         "id": "type_header_font",
-        "default": "playfair_display_n4",
+        "default": "fraunces_n4",
         "label": "t:settings_schema.typography.settings.type_header_font.label",
         "info": "t:settings_schema.typography.settings.type_header_font.info"
       },
@@ -231,19 +238,19 @@
       {
         "type": "checkbox",
         "id": "enable_studio_glare",
-        "default": true,
+        "default": false,
         "label": "t:settings_schema.layout.settings.enable_studio_glare.label"
       },
       {
         "type": "checkbox",
         "id": "enable_magnetic_buttons",
-        "default": true,
+        "default": false,
         "label": "t:settings_schema.layout.settings.enable_magnetic_buttons.label"
       },
       {
         "type": "checkbox",
         "id": "enable_stage_reticle",
-        "default": true,
+        "default": false,
         "label": "t:settings_schema.layout.settings.enable_stage_reticle.label"
       },
       {
@@ -463,6 +470,13 @@
         "label": "Enable Try Me",
         "default": false,
         "info": "Shows the virtual try-on launcher on the storefront. Leave off while the feature is in development."
+      },
+      {
+        "type": "checkbox",
+        "id": "poise_try_me_pose_tracking",
+        "label": "Enable camera pose tracking (MediaPipe CDN)",
+        "default": true,
+        "info": "Loads the MediaPipe pose model when the shopper starts the camera. Disable for strict zero-third-party CSP environments (manual photo and camera drag still work)."
       }
     ]
   }

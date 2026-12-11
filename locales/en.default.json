@@ -326,7 +326,12 @@
       "default_kicker_extra": "CAPSULE ATELIER",
       "default_heading": "Made to move.",
       "default_subheading": "Everyday layers, in motion.",
-      "default_intro": ""
+      "default_intro": "",
+      "category_setup_notice": "Enable the matching rail category and choose its products in the block settings. The Atelier Rail is shown until the category is ready.",
+      "new_piece_default": "New piece",
+      "price_unavailable": "Price not available",
+      "new_pieces_heading": "New pieces",
+      "new_pieces_subheading": "Select a garment to see its photo and price."
     },
     "runway": {
       "aria_label": "Atelier Silhouette Fittings",
@@ -476,7 +481,37 @@
       "col_footwear": "Footwear Orbit",
       "col_departments": "Departments",
       "col_lookbook": "Lookbook",
-      "col_care": "Garment Care & Dispatch"
+      "col_care": "Garment Care & Dispatch",
+      "client_service_shortcuts": "Client service shortcuts",
+      "shipping_link": "Shipping",
+      "returns_link": "Returns",
+      "col_heading_collections": "Collections",
+      "col_heading_client_desk": "Client Desk",
+      "col_heading_policies": "Policies"
+    },
+    "main_collection_banner": {
+      "catalog_title": "The Atelier Archive",
+      "catalog_label": "Catalogue",
+      "catalog_note": "Ready-to-wear, tailored outerwear, footwear, and leather goods."
+    },
+    "receipt_printer": {
+      "aria_label": "Receipt printer",
+      "processing": "Processing your order",
+      "printing": "Printing your receipt",
+      "complete": "Order complete",
+      "order": "Order",
+      "date": "Date",
+      "total": "Total",
+      "thanks": "Thank you for shopping with {{ brand }}",
+      "replay": "Replay the print",
+      "start": "Print the receipt",
+      "empty": "Your bag is empty. Add an item to preview your receipt here.",
+      "browse": "Browse the store",
+      "mute": "Mute sound",
+      "screen_sub": "Atelier Receipt Printer",
+      "sample_item_1": "Obsidian Heavyweight Hoodie",
+      "sample_item_2": "Noir Boxy T-Shirt",
+      "sample_item_3": "Sculpted Leather Runner"
     }
   },
   "templates": {
@@ -556,5 +591,40 @@
       "max_characters": "{{ max_chars }} characters max",
       "send_on_label": "Send on (optional)"
     }
+  },
+  "try_me": {
+    "open": "Try Me",
+    "title": "Virtual try-on",
+    "products": "Products",
+    "garment": "Garment in the preview",
+    "key_hint": "Use the arrow keys to move the garment. Hold Shift for a larger step.",
+    "start_camera": "Start camera",
+    "stop_camera": "Stop camera",
+    "upload": "Upload photo",
+    "snapshot": "Take snapshot",
+    "reset": "Reset",
+    "size": "Size",
+    "opacity": "Opacity",
+    "blend": "Hide white background",
+    "item": "Garment",
+    "demo_top": "T-shirt",
+    "demo_dress": "Dress",
+    "demo_bottom": "Trousers",
+    "ready": "Ready",
+    "tracking_on": "Tracking: active",
+    "tracking_man": "Tracking: manual",
+    "cam_denied": "Camera unavailable. Upload a photo to position the garment manually.",
+    "cam_insecure": "Camera access requires a secure HTTPS connection. Upload a photo instead.",
+    "pose_failed": "Tracking is unavailable. Upload a photo to position the garment manually.",
+    "pose_timeout": "Tracking took too long to load. Upload a photo to position the garment manually.",
+    "manual_mode": "Drag the garment on the photo and use the controls to resize it.",
+    "no_person": "Stand inside the dotted outline",
+    "products_fallback": "Store products could not be loaded. Showing sample garments.",
+    "photo_failed": "The photo could not be opened. Choose another image file.",
+    "photo_too_large": "Photo is too large (max 15 MB). Choose a smaller image.",
+    "snap_ok": "Snapshot saved as try-me.png",
+    "snap_taint": "The browser cannot download a snapshot with this product image.",
+    "snap_no_frame": "There is no photo or camera frame to capture yet.",
+    "loading_model": "Loading the tracking model..."
   }
 }

@@ -326,7 +326,12 @@
       "default_kicker_extra": "CAPSULE ATELIER",
       "default_heading": "Creata per muoversi.",
       "default_subheading": "Strati quotidiani, in movimento.",
-      "default_intro": ""
+      "default_intro": "",
+      "category_setup_notice": "Attiva la categoria corrispondente e scegli i prodotti nel blocco. Viene mostrato il Binario Atelier finche non e pronta.",
+      "new_piece_default": "Nuovo capo",
+      "price_unavailable": "Prezzo non disponibile",
+      "new_pieces_heading": "Nuovi capi",
+      "new_pieces_subheading": "Seleziona un capo per vedere foto e prezzo."
     },
     "runway": {
       "aria_label": "Prove di Silhouette Atelier",
@@ -476,7 +481,37 @@
       "col_footwear": "Calzature Orbit",
       "col_departments": "Dipartimenti",
       "col_lookbook": "Lookbook",
-      "col_care": "Cura e Spedizioni"
+      "col_care": "Cura e Spedizioni",
+      "client_service_shortcuts": "Collegamenti rapidi servizio clienti",
+      "shipping_link": "Spedizioni",
+      "returns_link": "Resi",
+      "col_heading_collections": "Collezioni",
+      "col_heading_client_desk": "Servizio Clienti",
+      "col_heading_policies": "Informative"
+    },
+    "main_collection_banner": {
+      "catalog_title": "Archivio dell'Atelier",
+      "catalog_label": "Catalogo",
+      "catalog_note": "Pret-a-porter, capispalla sartoriali, calzature e pelletteria."
+    },
+    "receipt_printer": {
+      "aria_label": "Stampante ricevute",
+      "processing": "Elaborazione dell'ordine",
+      "printing": "Stampa della ricevuta",
+      "complete": "Ordine completato",
+      "order": "Ordine",
+      "date": "Data",
+      "total": "Totale",
+      "thanks": "Grazie per aver acquistato da {{ brand }}",
+      "replay": "Ristampa",
+      "start": "Stampa ricevuta",
+      "empty": "La tua borsa e vuota. Aggiungi un capo per vedere la ricevuta qui.",
+      "browse": "Esplora il negozio",
+      "mute": "Disattiva audio",
+      "screen_sub": "Stampante ricevute Atelier",
+      "sample_item_1": "Felpa pesante Obsidian",
+      "sample_item_2": "T-shirt ampia Noir",
+      "sample_item_3": "Sneaker in pelle scolpita"
     }
   },
   "templates": {
@@ -556,5 +591,40 @@
       "max_characters": "Massimo {{ max_chars }} caratteri",
       "send_on_label": "Invia il (opzionale)"
     }
+  },
+  "try_me": {
+    "open": "Prova",
+    "title": "Prova virtuale",
+    "products": "Prodotti",
+    "garment": "Capo in anteprima",
+    "key_hint": "Usa i tasti freccia per spostare il capo. Tieni premuto Maiusc per un passo maggiore.",
+    "start_camera": "Avvia fotocamera",
+    "stop_camera": "Ferma fotocamera",
+    "upload": "Carica foto",
+    "snapshot": "Scatta foto",
+    "reset": "Reimposta",
+    "size": "Dimensione",
+    "opacity": "Opacita",
+    "blend": "Nascondi sfondo bianco",
+    "item": "Capo",
+    "demo_top": "T-shirt",
+    "demo_dress": "Abito",
+    "demo_bottom": "Pantaloni",
+    "ready": "Pronto",
+    "tracking_on": "Tracciamento: attivo",
+    "tracking_man": "Tracciamento: manuale",
+    "cam_denied": "Fotocamera non disponibile. Carica una foto per posizionare il capo manualmente.",
+    "cam_insecure": "La fotocamera richiede connessione HTTPS sicura. Carica una foto.",
+    "pose_failed": "Tracciamento non disponibile. Carica una foto per posizionare il capo manualmente.",
+    "pose_timeout": "Caricamento modello scaduto. Carica una foto per posizionare il capo.",
+    "manual_mode": "Trascina il capo sulla foto e regola la dimensione con i controlli.",
+    "no_person": "Posizionati dentro la sagoma tratteggiata",
+    "products_fallback": "Impossibile caricare i prodotti. Mostrati capi di esempio.",
+    "photo_failed": "Impossibile aprire la foto. Scegli un altro file immagine.",
+    "photo_too_large": "Foto troppo grande (max 15 MB). Scegli un'immagine piu piccola.",
+    "snap_ok": "Scatto salvato come try-me.png",
+    "snap_taint": "Il browser non puo scaricare uno scatto con questa immagine.",
+    "snap_no_frame": "Nessuna foto o immagine fotocamera da catturare.",
+    "loading_model": "Caricamento modello di tracciamento..."
   }
 }

@@ -40,10 +40,6 @@
           assign item_title = block.settings.heading
           if item_title == blank and item_prod != blank
             assign item_title = item_prod.title
-            if settings.brand_name != blank
-              assign col_brand_prefix = settings.brand_name | append: ' '
-              assign item_title = item_title | replace: 'VELTRIQ ', col_brand_prefix
-            endif
           elsif item_title == blank
             assign item_title = 'sections.atelier_departments.default_item' | t
           endif

@@ -350,9 +350,9 @@ runway-section-classic .rw__walk, runway-section-classic .rw__mhead, runway-sect
   runway-section-classic .rw__lb-top { padding: 16px 12px 0 20px; }
   runway-section-classic .rw__lb-close { width: 44px; height: 44px; }
 
-  .rw-sheet-host--classic .rw__pick-scrim { display: block; position: fixed; inset: 0; z-index: 2147483000; margin: 0; padding: 0; border: 0; background: rgb(12 10 8 / 0.38); opacity: 0; pointer-events: none; transition: opacity 0.45s var(--rw-ease); }
+  .rw-sheet-host--classic .rw__pick-scrim { display: block; position: fixed; inset: 0; z-index: 1950; margin: 0; padding: 0; border: 0; background: rgb(12 10 8 / 0.38); opacity: 0; pointer-events: none; transition: opacity 0.45s var(--rw-ease); }
   .rw-sheet-host--classic.is-open .rw__pick-scrim { opacity: 1; pointer-events: auto; }
-  .rw-sheet-host--classic .rw__picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483001; max-height: min(82vh, 640px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--rw-panel); color: var(--rw-text); border-radius: var(--rw-bar-r) var(--rw-bar-r) 0 0; box-shadow: 0 -24px 60px -24px rgb(0 0 0 / 0.4); }
+  .rw-sheet-host--classic .rw__picker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1951; max-height: min(82vh, 640px); overflow-y: auto; display: flex; flex-direction: column; gap: 16px; padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px)); background: var(--rw-panel); color: var(--rw-text); border-radius: var(--rw-bar-r) var(--rw-bar-r) 0 0; box-shadow: 0 -24px 60px -24px rgb(0 0 0 / 0.4); }
   .rw-sheet-host--classic .rw__picker[hidden] { display: none; }
   .rw-sheet-host--classic .rw__picker:not([hidden]) { animation: rwc-sheet-up 0.55s var(--rw-ease-sheet); }
   .rw-sheet-host--classic .rw__picker-head { display: grid; grid-template-columns: 52px minmax(0, 1fr) 44px; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--rw-line); }
