@@ -1,0 +1,20 @@
+<div
+  id="vq-quick-view-drawer"
+  class="vq-drawer vq-drawer--end"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="vq-quick-view-title"
+  data-vq-quick-view-drawer
+  hidden
+>
+  <div class="vq-drawer__backdrop" data-vq-drawer-close></div>
+  <div class="vq-drawer__panel vq-qv__panel color-scheme-1">
+    <div class="vq-drawer__header">
+      <h2 id="vq-quick-view-title" class="vq-drawer__title">{{ 'products.product.quick_view' | t }}</h2>
+      <button type="button" class="vq-icon-btn" data-vq-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon', name: 'close', size: 20 -%}
+      </button>
+    </div>
+    <div class="vq-drawer__body vq-qv__body" data-vq-qv-body></div>
+  </div>
+</div>

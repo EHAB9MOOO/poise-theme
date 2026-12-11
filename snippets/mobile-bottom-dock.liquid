@@ -1,0 +1,89 @@
+{% comment %}
+  POISE Mobile Atelier Bottom Dock: Fixed thumb-zone navigation bar for mobile & tablet viewports.
+{% endcomment %}
+<nav
+  class="vq-mobile-dock"
+  data-vq-mobile-dock
+  aria-label="{{ 'sections.header.mobile_navigation' | t }}"
+>
+  <div class="vq-mobile-dock__inner">
+    <a
+      href="{{ routes.root_url }}"
+      class="vq-mobile-dock__item{% if request.page_type == 'index' %} is-active{% endif %}"
+      {% if request.page_type == 'index' %}aria-current="page"{% endif %}
+      data-vq-dock-home
+    >
+      <span class="vq-mobile-dock__icon" aria-hidden="true">
+        {%- render 'icon', name: 'atelier-home', size: 18 -%}
+      </span>
+      <span class="vq-mobile-dock__label">{{ 'general.breadcrumbs.home' | t }}</span>
+    </a>
+
+    <a
+      href="{{ routes.all_products_collection_url }}"
+      class="vq-mobile-dock__item{% if request.page_type == 'collection' or request.page_type == 'list-collections' %} is-active{% endif %}"
+      {% if request.page_type == 'collection' %}aria-current="page"{% endif %}
+    >
+      <span class="vq-mobile-dock__icon" aria-hidden="true">
+        {%- render 'icon', name: 'grid-archive', size: 18 -%}
+      </span>
+      <span class="vq-mobile-dock__label">{{ 'sections.header.catalog' | t }}</span>
+    </a>
+
+    <button
+      type="button"
+      class="vq-mobile-dock__item"
+      data-vq-drawer-open="vq-search-modal"
+      aria-label="{{ 'general.search.search' | t }}"
+    >
+      <span class="vq-mobile-dock__icon" aria-hidden="true">
+        {%- render 'icon', name: 'search', size: 18 -%}
+      </span>
+      <span class="vq-mobile-dock__label">{{ 'general.search.search' | t }}</span>
+    </button>
+
+    <a
+      href="{{ routes.root_url }}#looks"
+      class="vq-mobile-dock__item"
+      data-vq-dock-looks
+    >
+      <span class="vq-mobile-dock__icon" aria-hidden="true">
+        {%- render 'icon', name: 'hanger-looks', size: 18 -%}
+      </span>
+      <span class="vq-mobile-dock__label">{{ 'sections.runway.look_word' | t }}</span>
+    </a>
+
+    {%- if settings.cart_type == 'drawer' -%}
+      <button
+        type="button"
+        class="vq-mobile-dock__item"
+        data-vq-drawer-open="vq-cart-drawer"
+        aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+        data-vq-dock-bag
+      >
+        <span class="vq-mobile-dock__icon vq-mobile-dock__icon--bag" aria-hidden="true">
+          {%- render 'icon', name: 'bag', size: 18 -%}
+          <span class="vq-mobile-dock__badge{% if cart.item_count == 0 %} is-empty{% endif %}" data-vq-dock-cart-count>
+            {{ cart.item_count }}
+          </span>
+        </span>
+        <span class="vq-mobile-dock__label">{{ 'sections.header.bag' | t }}</span>
+      </button>
+    {%- else -%}
+      <a
+        href="{{ routes.cart_url }}"
+        class="vq-mobile-dock__item{% if request.page_type == 'cart' %} is-active{% endif %}"
+        aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+        data-vq-dock-bag
+      >
+        <span class="vq-mobile-dock__icon vq-mobile-dock__icon--bag" aria-hidden="true">
+          {%- render 'icon', name: 'bag', size: 18 -%}
+          <span class="vq-mobile-dock__badge{% if cart.item_count == 0 %} is-empty{% endif %}" data-vq-dock-cart-count>
+            {{ cart.item_count }}
+          </span>
+        </span>
+        <span class="vq-mobile-dock__label">{{ 'sections.header.bag' | t }}</span>
+      </a>
+    {%- endif -%}
+  </div>
+</nav>

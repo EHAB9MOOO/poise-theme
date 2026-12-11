@@ -1,0 +1,93 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "story_hero": {
+      "type": "editorial-banner",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "layout": "image_first",
+        "kicker": "THE MAISON",
+        "heading": "Sartorial architecture across ready-to-wear, footwear, and leather goods.",
+        "body": "<p>Founded on calibrated patternmaking, heavyweight organic textiles, and vegetable-tanned leathers assembled in numbered seasonal editions.</p>",
+        "button_label": "Shop catalog"
+      }
+    },
+    "craft_anatomy": {
+      "type": "atelier-craft-story",
+      "blocks": {
+        "spec-1": {
+          "type": "spec",
+          "settings": {
+            "pos_x": 46,
+            "pos_y": 28
+          }
+        },
+        "spec-2": {
+          "type": "spec",
+          "settings": {
+            "pos_x": 54,
+            "pos_y": 54
+          }
+        },
+        "spec-3": {
+          "type": "spec",
+          "settings": {
+            "pos_x": 48,
+            "pos_y": 78
+          }
+        }
+      },
+      "block_order": [
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    },
+    "care_ledger": {
+      "type": "atelier-care-faq",
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {}
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {}
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {}
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "story_hero",
+    "craft_anatomy",
+    "care_ledger"
+  ]
+}

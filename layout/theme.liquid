@@ -1,0 +1,381 @@
+<!doctype html>
+{%- comment -%}
+  POISE by Kord Studio
+  Copyright (c) 2026 Kord Studio. All rights reserved in original POISE theme materials owned by Kord Studio.
+  This notice does not claim ownership of Shopify, merchant content or data, or third-party code, fonts, and imagery. Those materials remain subject to their respective rights and licenses.
+{%- endcomment -%}
+{%- liquid
+  assign rtl_locales = 'ar,he,fa,ur' | split: ','
+  assign is_rtl = false
+  if rtl_locales contains request.locale.iso_code
+    assign is_rtl = true
+  endif
+-%}
+<html
+  class="no-js{% unless settings.enable_motion %} vq-reduced-motion{% endunless %}"
+  lang="{{ request.locale.iso_code }}"
+  dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}"
+  data-color-mode="{{ settings.default_color_mode | default: 'light' }}"
+  data-vq-kinetic="{{ settings.enable_kinetic_headings }}"
+  data-vq-glare="{{ settings.enable_studio_glare }}"
+  data-vq-magnet="{{ settings.enable_magnetic_buttons }}"
+  data-vq-reticle="{{ settings.enable_stage_reticle }}"
+>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="{{ settings.color_schemes['scheme-1'].settings.background | default: '#F5F0E8' }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+    {%- endif -%}
+
+    {%- unless settings.type_header_font.system? and settings.type_body_font.system? -%}
+      <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- endunless -%}
+
+    {%- liquid
+      assign doc_brand = settings.brand_name | default: shop.name
+      assign poise_home_title = ''
+      assign poise_home_description = ''
+      if request.page_type == 'index'
+        assign poise_home_title = doc_brand
+        if request.locale.iso_code == 'ar'
+          assign poise_home_description = settings.seo_home_description_ar
+        endif
+      endif
+    -%}
+    {%- if poise_home_title != blank -%}
+      <title>{{ poise_home_title | escape }}</title>
+    {%- else -%}
+      <title>
+        {{ page_title | escape }}
+        {%- if current_tags %} &ndash; {{ 'general.meta.tags' | t: tags: current_tags | join: ', ' }}{% endif -%}
+        {%- if current_page != 1 %} &ndash; {{ 'general.meta.page' | t: page: current_page }}{% endif -%}
+        {%- unless page_title contains doc_brand %} &ndash; {{ doc_brand | escape }}{% endunless -%}
+      </title>
+    {%- endif -%}
+
+    {%- if poise_home_description != blank -%}
+      <meta name="description" content="{{ poise_home_description | escape }}">
+    {%- elsif page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- elsif settings.seo_brand_description != blank -%}
+      <meta name="description" content="{{ settings.seo_brand_description | strip_html | truncate: 320 | escape }}">
+    {%- elsif shop.description != blank -%}
+      <meta name="description" content="{{ shop.description | strip_html | truncate: 320 | escape }}">
+    {%- endif -%}
+
+    {%- render 'meta-tags', home_title: poise_home_title, home_description: poise_home_description -%}
+    {%- render 'css-variables' -%}
+
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+
+    {%- unless settings.type_body_font.system? -%}
+      {%- assign body_font_url = settings.type_body_font | font_url -%}
+      {%- if body_font_url != blank -%}
+        {% comment %}theme-check-disable AssetPreload{% endcomment %}
+        <link rel="preload" as="font" href="{{ body_font_url }}" type="font/woff2" crossorigin>
+        {% comment %}theme-check-enable AssetPreload{% endcomment %}
+      {%- endif -%}
+    {%- endunless -%}
+    {%- if settings.type_header_font == blank or settings.type_header_font.family contains 'Playfair' -%}
+      {% comment %}theme-check-disable AssetPreload{% endcomment %}
+      <link rel="preload" as="font" href="{{ 'cormorant-garamond-400-latin.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      {%- if settings.logo == blank -%}
+        <link rel="preload" as="font" href="{{ 'vidaloka-400-latin.woff2' | asset_url }}" type="font/woff2" crossorigin>
+      {%- endif -%}
+      {% comment %}theme-check-enable AssetPreload{% endcomment %}
+    {%- elsif settings.type_header_font.system? == false -%}
+      {%- assign heading_font_url = settings.type_header_font | font_url -%}
+      {%- if heading_font_url != blank -%}
+        {% comment %}theme-check-disable AssetPreload{% endcomment %}
+        <link rel="preload" as="font" href="{{ heading_font_url }}" type="font/woff2" crossorigin>
+        {% comment %}theme-check-enable AssetPreload{% endcomment %}
+      {%- endif -%}
+    {%- endif -%}
+
+    {{ content_for_header }}
+
+    {%- unless request.design_mode -%}
+      <style>
+        .vq-curtain { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
+        .vq-curtain[data-state="idle"] { opacity: 0; visibility: hidden; }
+        .vq-curtain__shutter { position: absolute; left: 0; right: 0; height: 50.5%; background: #faf7f2; }
+        .vq-curtain__shutter--top { top: 0; }
+        .vq-curtain__shutter--bottom { bottom: 0; }
+        html[data-color-mode="dark"] .vq-curtain__shutter { background: #11100f; }
+        html[data-color-mode="dark"] .vq-curtain { color: #f7f5f0; }
+        capsule-rail:not([data-rail-ready]) .rail-items { opacity: 0; }
+      </style>
+    {%- endunless -%}
+
+    <script>
+      document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+      (function () {
+        try {
+          localStorage.removeItem('vq-color-mode');
+          {%- if settings.enable_color_mode_toggle -%}
+          var savedMode = sessionStorage.getItem('poise-color-mode');
+          if (savedMode === 'dark' || savedMode === 'light') {
+            document.documentElement.dataset.colorMode = savedMode;
+          }
+          {%- endif -%}
+          {%- unless request.design_mode -%}
+          var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if (!reduce && !document.documentElement.classList.contains('vq-reduced-motion')) {
+            window.__vqCurtainStart = performance.now();
+            document.documentElement.classList.add('vq-curtain-boot');
+            window.__vqCurtainFailsafe = setTimeout(function () {
+              document.documentElement.classList.remove('vq-curtain-boot');
+              var c = document.getElementById('vq-curtain');
+              if (c) c.setAttribute('data-state', 'idle');
+            }, 2600);
+          } else {
+            document.addEventListener('DOMContentLoaded', function () {
+              var c = document.getElementById('vq-curtain');
+              if (c) c.setAttribute('data-state', 'idle');
+            });
+          }
+          {%- endunless -%}
+        } catch (e) {}
+      })();
+      window.Veltriq = {
+        moneyFormat: {{ shop.money_format | json }},
+        moneyWithCurrencyFormat: {{ shop.money_with_currency_format | json }},
+        currencyCodeEnabled: {{ settings.currency_code_enabled | json }},
+        cartType: {{ settings.cart_type | json }},
+        freeShippingThreshold: {{ settings.free_shipping_threshold | default: 0 | times: 100 | json }},
+        routes: {
+          root: {{ routes.root_url | json }},
+          cart_url: {{ routes.cart_url | json }},
+          cart_add_url: {{ routes.cart_add_url | json }},
+          cart_change_url: {{ routes.cart_change_url | json }},
+          cart_update_url: {{ routes.cart_update_url | json }},
+          predictive_search_url: {{ routes.predictive_search_url | json }},
+          search_url: {{ routes.search_url | json }}
+        },
+        strings: {
+          addToCart: {{ 'products.product.add_to_cart' | t | json }},
+          addedToCart: {{ 'products.product.added_to_cart' | t | json }},
+          soldOut: {{ 'products.product.sold_out' | t | json }},
+          unavailable: {{ 'products.product.unavailable' | t | json }},
+          selectSize: {{ 'products.product.select_size' | t | json }},
+          sizeLabel: {{ 'products.product.size' | t | json }},
+          quickView: {{ 'products.product.quick_view' | t | json }},
+          cartError: {{ 'sections.cart.cart_error' | t | json }},
+          quantityError: {{ 'sections.cart.cart_quantity_error_html' | t: quantity: '[quantity]' | json }},
+          remove: {{ 'sections.cart.remove' | t | json }},
+          viewDetails: {{ 'products.product.view_full_details' | t | json }},
+          close: {{ 'accessibility.close' | t | json }},
+          pauseAutoplay: {{ 'accessibility.pause_autoplay' | t | json }},
+          resumeAutoplay: {{ 'accessibility.resume_autoplay' | t | json }}
+        }
+      };
+    </script>
+  </head>
+
+  <body class="vq-body color-scheme-1">
+    {%- render 'page-transition-curtain' -%}
+    <a class="vq-skip-link" href="#MainContent">
+      {{ 'accessibility.skip_to_text' | t }}
+    </a>
+
+    {%- sections 'header-group' -%}
+
+    <main id="MainContent" class="vq-main" role="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {%- sections 'footer-group' -%}
+    {%- render 'mobile-bottom-dock' -%}
+
+    {%- if settings.cart_type == 'drawer' -%}
+      {%- section 'cart-drawer' -%}
+    {%- endif -%}
+
+    {%- render 'search-modal' -%}
+    {%- render 'quick-view-drawer' -%}
+    {%- if request.design_mode -%}
+      {%- render 'studio-switcher' -%}
+    {%- endif -%}
+
+    <div id="vq-live-region" class="vq-sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="{{ 'global.js' | asset_url }}" defer></script>
+    <script src="{{ 'cart.js' | asset_url }}" defer></script>
+    {%- if settings.predictive_search_enabled -%}
+      <script src="{{ 'predictive-search.js' | asset_url }}" defer></script>
+    {%- endif -%}
+{% section 'poise-popup' %}
+{% section 'poise-assistant' %}
+{%- if settings.poise_try_me_enabled -%}
+  {%- render 'try-me' -%}
+{%- endif -%}
+    {% if request.page_type == 'index' %}
+    <style>
+      [data-poise-ac="waiting"] { opacity: 0; }
+      @media (prefers-reduced-motion: reduce) { [data-poise-ac="waiting"] { opacity: 1; } }
+      html[data-vq-kinetic="false"] [data-poise-ac="waiting"] { opacity: 1; }
+    </style>
+    <script id="poise-animated-content">
+      (() => {
+        'use strict';
+        if (!('IntersectionObserver' in window) || !Element.prototype.animate ||
+            !window.CSS || !CSS.supports('translate', '1px 0')) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+        const compact = matchMedia('(max-width: 749px)');
+        const disabled = () => reduce.matches || document.documentElement.dataset.vqKinetic === 'false';
+        const craft = '.section-atelier-craft atelier-craft.vq-craft-grid';
+        const entries = [
+          ['title', '.section-atelier-departments .vq-dept-head, .section-runway-looks .rw__intro, .section-footwear-orbit .orbit-heading, .section-atelier-lookbook .vq-lookbook__head, .section-atelier-collage .vq-section__head'],
+          ['frame', '.section-runway-looks .rw__left, .section-atelier-lookbook .vq-lookbook__deck'],
+          ['card', '.section-atelier-collage .vq-collage__plate'],
+          ['image', craft + ' .vq-craft-visual'],
+          ['specs', craft + ' .vq-craft-specs']
+        ];
+        const states = new Map();
+        // A vertical drop followed by three shorter rebounds, without scaling.
+        const beat = [[4, 8, 30], [8, 10, 7.5], [10, 11, 1.875]];
+        const bounceFrames = Array.from({ length: 133 }, (_, step) => {
+          const t = step / 132;
+          const phase = 11 * t;
+          let distance = 0;
+          if (phase < 4) {
+            distance = 120 * (1 - Math.pow(phase / 4, 2));
+          } else {
+            const rebound = beat.find(([start, end]) => phase >= start && phase < end);
+            if (rebound) {
+              const [start, end, height] = rebound;
+              const progress = (phase - start) / (end - start);
+              distance = 4 * height * progress * (1 - progress);
+            }
+          }
+          return { offset: t, translate: '0 ' + distance.toFixed(3) + 'px', opacity: Math.min(1, t * 5) };
+        });
+        const layout = (node) => node.getBoundingClientRect();
+        const setDone = (node) => {
+          const record = states.get(node);
+          if (!record) return;
+          observer.unobserve(node);
+          node.dataset.poiseAc = 'done';
+          states.delete(node);
+          if (record.animation) record.animation.cancel();
+          for (const animation of record.bounce || []) animation.cancel();
+        };
+        const run = (node, side, delay = 0, stacked = compact.matches) => {
+          const record = states.get(node);
+          if (!record || node.dataset.poiseAc !== 'waiting') return;
+          if (disabled() || node.contains(document.activeElement)) { setDone(node); return; }
+          observer.unobserve(node);
+          const kind = record.kind;
+          if (kind === 'title') {
+            node.dataset.poiseAc = 'playing';
+            record.bounce = [];
+            const children = node.matches('h1,h2,h3') ? [] : Array.from(node.children)
+              .filter((child) => child instanceof HTMLElement && child.getClientRects().length);
+            const pieces = children.length > 1 ? children : [node];
+            try {
+              pieces.forEach((piece, index) => {
+                const animation = piece.animate(bounceFrames, {
+                  duration: 1600, delay: index * 80, easing: 'linear', fill: 'backwards'
+                });
+                animation.id = 'poise-section-bounce';
+                record.bounce.push(animation);
+              });
+              record.bounce.at(-1).onfinish = () => setDone(node);
+            } catch (_) { setDone(node); }
+            return;
+          }
+          const paired = kind === 'image' || kind === 'specs';
+          const horizontal = !stacked;
+          const x = horizontal ? side * (paired ? (kind === 'image' ? 72 : 84) : 56) : 0;
+          const y = stacked ? (kind === 'image' ? -16 : 20) : kind === 'image' ? -22 : 0;
+          const rebound = horizontal ? -side * (paired ? 4 : 3) : 0;
+          const translate = (xx, yy) => xx + 'px ' + yy + 'px';
+          try {
+            const animation = node.animate([
+              { offset: 0, translate: translate(x, y), opacity: .18, easing: 'cubic-bezier(.2,.68,.3,1)' },
+              { offset: .34, translate: translate(x * .24, y * .24), opacity: 1, easing: 'cubic-bezier(.24,.7,.36,1)' },
+              { offset: .73, translate: translate(rebound, 0), opacity: 1, easing: 'ease-out' },
+              { offset: 1, translate: '0 0', opacity: 1 }
+            ], { duration: stacked ? 560 : 780, delay, fill: 'backwards' });
+            animation.id = 'poise-animated-content';
+            record.animation = animation;
+            node.dataset.poiseAc = 'playing';
+            animation.onfinish = () => setDone(node);
+          } catch (_) { setDone(node); }
+        };
+        const observer = new IntersectionObserver((changes) => {
+          const cardOffsets = new Map();
+          for (const item of changes) {
+            const node = item.target;
+            const record = states.get(node);
+            if (!record || record.animation) continue;
+            if (item.boundingClientRect.bottom <= 0) { setDone(node); continue; }
+            if (!item.isIntersecting) continue;
+            if (record.kind === 'image' || record.kind === 'specs') {
+              const grid = node.closest(craft);
+              const image = grid?.querySelector('.vq-craft-visual');
+              const specs = grid?.querySelector('.vq-craft-specs');
+              if (image && specs) {
+                const a = layout(image), b = layout(specs);
+                if (a.right <= b.left + 1 || b.right <= a.left + 1) {
+                  const side = a.left < b.left ? -1 : 1;
+                  run(image, side, 0, false);
+                  run(specs, -side, 0, false);
+                  continue;
+                }
+              }
+              run(node, 1, 0, true);
+              continue;
+            }
+            const parent = node.parentElement;
+            const order = !compact.matches && record.kind === 'card' ? (cardOffsets.get(parent) || 0) : 0;
+            if (record.kind === 'card') cardOffsets.set(parent, order + 1);
+            run(node, 1, Math.min(order, 3) * 55);
+          }
+        }, { rootMargin: '0px 0px -8px 0px' });
+        function register(root) {
+          for (const [kind, selector] of entries) for (const node of root.querySelectorAll(selector)) {
+            if (node.dataset.poiseAc) continue;
+            const descendants = kind === 'title' || kind === 'image' || kind === 'specs'
+              ? node.querySelectorAll('.vq-reveal, .vq-kinetic-heading') : [];
+            if (kind === 'card') node.classList.remove('vq-reveal');
+            if (node.matches('.vq-kinetic-heading')) node.classList.add('is-revealed', 'is-settled');
+            for (const child of descendants) {
+              if (child.matches('.vq-reveal')) child.classList.add('is-inview', 'is-settled');
+              if (child.matches('.vq-kinetic-heading')) child.classList.add('is-revealed', 'is-settled');
+            }
+            const r = layout(node);
+            if (disabled() || !r.height || r.top < innerHeight) { node.dataset.poiseAc = 'done'; continue; }
+            // Let the authored entrance own the shell, not its independent interactive children.
+            node.dataset.poiseAc = 'waiting';
+            states.set(node, { kind, animation: null });
+            observer.observe(node);
+          }
+        }
+        const instant = (event) => {
+          const node = event.target.closest?.('[data-poise-ac]');
+          if (!node) return;
+          if (node.matches('.vq-craft-visual, .vq-craft-specs')) {
+            const grid = node.closest(craft);
+            grid?.querySelectorAll('[data-poise-ac]').forEach(setDone);
+          } else setDone(node);
+        };
+        const syncPreference = () => { if (disabled()) for (const node of states.keys()) setDone(node); };
+        reduce.addEventListener?.('change', syncPreference);
+        new MutationObserver(syncPreference).observe(document.documentElement, { attributes: true, attributeFilter: ['data-vq-kinetic'] });
+        document.addEventListener('focusin', instant);
+        document.addEventListener('pointerdown', instant, { capture: true, passive: true });
+        document.addEventListener('shopify:section:load', (event) => register(event.target));
+        document.addEventListener('shopify:section:unload', (event) => event.target.querySelectorAll('[data-poise-ac]').forEach(setDone));
+        register(document);
+      })();
+    </script>
+    {% endif %}
+  </body>
+</html>

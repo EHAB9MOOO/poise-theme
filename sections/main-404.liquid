@@ -1,0 +1,19 @@
+{{ 'section-pages.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-scheme-1">
+  <div class="vq-container vq-empty-state">
+    <p class="vq-kicker">404</p>
+    <h1 class="vq-page-title">{{ 'templates.404.title' | t }}</h1>
+    <p>{{ 'templates.404.subtext' | t }}</p>
+    <a href="{{ routes.all_products_collection_url }}" class="vq-btn vq-btn--primary">
+      {{ 'general.continue_shopping' | t }}
+    </a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "settings": []
+}
+{% endschema %}

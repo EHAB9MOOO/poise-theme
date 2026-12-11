@@ -1,0 +1,93 @@
+{%- liquid
+  capture threshold_cents_str
+    render 'free-shipping-amount'
+  endcapture
+  assign threshold_cents = threshold_cents_str | strip | plus: 0
+  assign threshold_formatted = ''
+  if threshold_cents > 0
+    if settings.currency_code_enabled
+      assign threshold_formatted = threshold_cents | money_with_currency | strip_html | strip
+    else
+      assign threshold_formatted = threshold_cents | money | strip_html | strip
+    endif
+  endif
+-%}
+{%- if section.settings.show_bar and section.blocks.size > 0 -%}
+  <div class="vq-announcement color-{{ section.settings.color_scheme }}" role="region" aria-label="{{ 'sections.announcement_bar.label' | t }}">
+    <div class="vq-container vq-announcement__inner">
+      {%- for block in section.blocks limit: 1 -%}
+        {%- liquid
+          assign announcement_text = block.settings.text | strip
+          if announcement_text == blank
+            if threshold_cents > 0
+              assign announcement_text = 'sections.announcement_bar.free_shipping_threshold' | t: amount: threshold_formatted
+            else
+              assign announcement_text = 'sections.announcement_bar.default_fallback' | t
+            endif
+          elsif announcement_text contains '[threshold]'
+            if threshold_cents > 0
+              assign announcement_text = announcement_text | replace: '[threshold]', threshold_formatted
+            else
+              assign announcement_text = 'sections.announcement_bar.default_fallback' | t
+            endif
+          endif
+        -%}
+        {%- if announcement_text != blank -%}
+          {%- if block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="vq-announcement__link" {{ block.shopify_attributes }}>
+              <span>{{ announcement_text | escape }}</span>
+              {%- render 'icon', name: 'arrow-right', size: 13 -%}
+            </a>
+          {%- else -%}
+            <p class="vq-announcement__text" {{ block.shopify_attributes }}>
+              {{ announcement_text | escape }}
+            </p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.announcement_bar.name",
+  "max_blocks": 5,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_bar",
+      "label": "t:sections.announcement_bar.settings.show_bar.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "announcement",
+      "name": "t:sections.announcement_bar.blocks.announcement.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.announcement_bar.blocks.announcement.settings.text.label",
+          "info": "t:sections.announcement_bar.blocks.announcement.settings.text.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.announcement_bar.blocks.announcement.settings.link.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

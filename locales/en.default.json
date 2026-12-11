@@ -1,0 +1,560 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "breadcrumbs": {
+      "home": "Home"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "page": "Page {{ number }}",
+      "next": "Next",
+      "previous": "Previous"
+    },
+    "search": {
+      "search": "Search",
+      "placeholder": "Search garments, footwear, collections",
+      "reset": "Clear"
+    },
+    "continue_shopping": "Continue shopping",
+    "share": {
+      "share_label": "Share",
+      "copied": "Link copied"
+    },
+    "password_page": {
+      "opening_soon": "Opening Soon",
+      "login_form_password_label": "Password",
+      "login_form_password_placeholder": "Enter store password",
+      "login_form_submit": "Enter",
+      "login_form_error": "Incorrect password. Please try again."
+    },
+    "studio_switcher": {
+      "trigger": "Studio",
+      "aria_open": "Open Studio Edition and Motion Switcher",
+      "title": "Studio Edition & Motion",
+      "subtitle": "Owner & staff preview inside Shopify Theme Editor. Save permanent settings in the sidebar.",
+      "preset_atelier": "All Atelier",
+      "preset_classic": "All Classic",
+      "group_editions": "Dual-Edition Showcases",
+      "group_sections": "Editorial & Navigation Modules",
+      "group_fx": "Couture Motion FX",
+      "sec_rail": "Capsule Garment Rail",
+      "sec_runway": "Silhouette / Runway Looks",
+      "sec_orbit": "Footwear Orbit",
+      "sec_footer": "Footer",
+      "sec_mega": "Visual Mega Menu",
+      "sec_marquee": "Seam Marquee",
+      "sec_depts": "Department Index",
+      "sec_lookbook": "Accordion Lookbook",
+      "sec_craft": "Material Anatomy",
+      "sec_collage": "Shoppable Collage",
+      "sec_care": "Care & Dispatch",
+      "fx_kinetic": "Kinetic Headings",
+      "fx_glare": "Studio Glare",
+      "fx_magnet": "Magnet Controls",
+      "fx_reticle": "Stage Crosshair",
+      "mode_atelier": "Atelier",
+      "mode_classic": "Classic",
+      "mode_on": "On",
+      "mode_off": "Off"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Skip to content",
+    "close": "Close",
+    "loading": "Loading...",
+    "breadcrumbs": "Breadcrumbs",
+    "pause_autoplay": "Pause autoplay",
+    "resume_autoplay": "Resume autoplay",
+    "toggle_autoplay": "Toggle autoplay",
+    "toggle_color_mode": "Toggle dark mode"
+  },
+  "localization": {
+    "country_label": "Country / region",
+    "language_label": "Language",
+    "update_country": "Update country",
+    "update_language": "Update language"
+  },
+  "customer": {
+    "account_fallback": "Account",
+    "log_in": "Log in",
+    "log_out": "Log out",
+    "account": {
+      "title": "Account",
+      "details": "Account details",
+      "view_addresses": "View addresses",
+      "return": "Return to account"
+    },
+    "orders": {
+      "title": "Order history",
+      "order_number": "Order",
+      "date": "Date",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status",
+      "total": "Total",
+      "none": "You have not placed any orders yet."
+    },
+    "order": {
+      "title": "Order {{ name }}",
+      "date_html": "Placed on {{ date }}",
+      "cancelled_html": "Order cancelled on {{ date }}",
+      "cancelled_reason": "Reason: {{ reason }}",
+      "product": "Product",
+      "sku": "SKU",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "fulfilled_at_html": "Fulfilled {{ date }}",
+      "track_shipment": "Track shipment",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "shipping": "Shipping",
+      "tax": "Tax",
+      "billing_address": "Billing address",
+      "payment_status": "Payment status",
+      "shipping_address": "Shipping address",
+      "fulfillment_status": "Fulfillment status"
+    },
+    "login_page": {
+      "title": "Sign in",
+      "email": "Email",
+      "password": "Password",
+      "sign_in": "Sign in",
+      "forgot_password": "Forgot password?",
+      "create_account": "Create account",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue"
+    },
+    "recover_password": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password.",
+      "success": "We have sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Create"
+    },
+    "auth": {
+      "eyebrow": "Atelier Access",
+      "login_heading": "Welcome back.",
+      "login_subtext": "Sign in to follow your orders, saved addresses, and private releases.",
+      "register_heading": "Join the house.",
+      "register_subtext": "Create an account for faster checkout, saved shipping details, and full order history.",
+      "perk_orders": "Real-time order tracking and archive",
+      "perk_addresses": "Saved multi-address delivery book",
+      "perk_checkout": "Streamlined checkout across devices",
+      "show_password": "Show password",
+      "hide_password": "Hide password",
+      "password_hint": "Minimum 5 characters",
+      "password_ready": "Password length met",
+      "back_to_sign_in": "Back to sign in",
+      "no_account": "New here?",
+      "have_account": "Already have an account?"
+    },
+    "addresses": {
+      "title": "Addresses",
+      "add_new": "Add a new address",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address 1",
+      "address2": "Address 2",
+      "city": "City",
+      "country": "Country / Region",
+      "province": "Province / State",
+      "zip": "Postal / ZIP code",
+      "phone": "Phone",
+      "set_default": "Set as default address",
+      "add": "Add address",
+      "cancel": "Cancel",
+      "default": "Default",
+      "edit": "Edit",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?",
+      "update": "Update address"
+    },
+    "reset_password": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password for your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Reset password"
+    },
+    "activate_account": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "submit": "Activate account",
+      "cancel": "Decline invitation"
+    }
+  },
+  "onboarding": {
+    "product_title": "Sample Atelier Piece"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Add to bag",
+      "try_me": "Try Me",
+      "add_to_cart_with_title": "Add {{ title }} to bag",
+      "added_to_cart": "Added to bag",
+      "choose_options": "Choose options",
+      "sold_out": "Sold out",
+      "on_sale": "Sale",
+      "unavailable": "Unavailable",
+      "size": "Size",
+      "shoe_size": "Shoe size",
+      "select_size": "Select a size",
+      "one_size": "OS",
+      "sku": "SKU",
+      "view_full_details": "View full details",
+      "purchase_options": "Purchase options",
+      "one_time_purchase": "One-time purchase",
+      "price": {
+        "from_price_html": "From {{ price }}",
+        "regular_price": "Regular price",
+        "sale_price": "Sale price",
+        "unit_price": "Unit price"
+      },
+      "quantity": {
+        "label": "Quantity",
+        "increase": "Increase quantity for {{ product }}",
+        "decrease": "Decrease quantity for {{ product }}"
+      },
+      "media": {
+        "gallery_viewer": "Product gallery",
+        "load_image": "Load image {{ index }}",
+        "zoom": "Zoom",
+        "open_zoom": "Open full-size image {{ index }}"
+      },
+      "pickup_availability": {
+        "view_store_info": "View store information",
+        "check_other_stores": "Check availability at other stores",
+        "pick_up_available": "Pickup available",
+        "pick_up_unavailable": "Pickup currently unavailable",
+        "pick_up_available_at_html": "Pickup available at <strong>{{ location_name }}</strong>",
+        "pick_up_unavailable_at_html": "Pickup currently unavailable at <strong>{{ location_name }}</strong>"
+      },
+      "size_guide": {
+        "trigger": "Size & fit guide",
+        "title": "Size & Fit Guide",
+        "units": "Measurement unit",
+        "apparel": "Apparel Measurements (Boxy Atelier Fit)",
+        "footwear": "Footwear Conversion",
+        "accessories": "Accessories & Leather Goods",
+        "chest": "Chest",
+        "shoulder": "Shoulder",
+        "length": "Length",
+        "foot_length": "Foot length",
+        "belt_waist": "Belt waist",
+        "bag_width": "Bag width",
+        "strap_drop": "Strap drop"
+      },
+      "complementary_heading": "Complete the silhouette",
+      "recommendations_heading": "You may also like",
+      "quick_view": "Quick view",
+      "inventory_in_stock": "In stock, ready for studio dispatch",
+      "inventory_low_stock": "Limited run: {{ count }} left in atelier",
+      "inventory_out_of_stock": "Currently unavailable in this size",
+      "trust_returns": "30-day unworn returns and complimentary size exchange."
+    },
+    "facets": {
+      "apply": "Apply",
+      "clear_all": "Clear all",
+      "filter_button": "Filter",
+      "filter_by_label": "Filter",
+      "from": "From",
+      "to": "To",
+      "sort_by_label": "Sort by",
+      "sort_button": "Sort",
+      "product_count_simple": {
+        "one": "{{ count }} piece",
+        "other": "{{ count }} pieces"
+      },
+      "product_count": {
+        "one": "{{ product_count }} of {{ count }} piece",
+        "other": "{{ product_count }} of {{ count }} pieces"
+      },
+      "grid_density": "Grid columns"
+    }
+  },
+  "sections": {
+    "announcement_bar": {
+      "label": "Announcement",
+      "free_shipping_threshold": "Complimentary worldwide courier delivery on orders of {{ amount }} or more",
+      "default_fallback": "Tracked worldwide courier dispatch from the atelier"
+    },
+    "header": {
+      "menu": "Menu",
+      "main_navigation": "Main navigation",
+      "mobile_navigation": "Mobile navigation",
+      "catalog": "Catalog",
+      "departments": "Departments",
+      "bag": "Bag",
+      "cart_count": {
+        "one": "Open shopping bag with {{ count }} item",
+        "other": "Open shopping bag with {{ count }} items"
+      },
+      "view_all": "View all {{ title }}"
+    },
+    "capsule_rail": {
+      "aria_label": "Capsule garment rail",
+      "stage_label": "Swipe garments along the rail or use arrow controls",
+      "piece_details": "Piece Details",
+      "product_view": "Product view",
+      "view_front": "Front",
+      "view_back": "Back",
+      "onboarding_hint": "Select a collection or add garment blocks in the Theme Editor to populate the rail.",
+      "default_kicker": "NEW COLLECTION",
+      "default_kicker_extra": "CAPSULE ATELIER",
+      "default_heading": "Made to move.",
+      "default_subheading": "Everyday layers, in motion.",
+      "default_intro": ""
+    },
+    "runway": {
+      "aria_label": "Atelier Silhouette Fittings",
+      "default_kicker": "SILHOUETTE ARCHIVE",
+      "stage_label": "Use arrow keys or drag to step through silhouettes",
+      "look_word": "Silhouette",
+      "look_number": "Silhouette {{ number }}: {{ title }}",
+      "view_look": "Inspect silhouette: {{ title }}",
+      "view_look_generic": "Inspect silhouette",
+      "previous_look": "Previous silhouette",
+      "next_look": "Next silhouette",
+      "cursor_drag": "Drag",
+      "cursor_view": "Zoom",
+      "tap_pin_hint": "",
+      "in_this_look": "Fitting Dossier",
+      "pieces_count": {
+        "one": "{{ count }} piece",
+        "other": "{{ count }} pieces"
+      },
+      "complete_the_look": "Selected Silhouette",
+      "bundle_note": "Collect all {{ count }} pieces and save {{ percent }}%",
+      "add_full_look": "Collect selected pieces",
+      "full_look_added": "Ensemble added to bag",
+      "choose_options": "Select size for: [items]",
+      "look_finish": "Outfit",
+      "choose_finish": "Choose outfit colorway",
+      "default_heading": "Silhouette Fittings.",
+      "default_subheading": "Outerwear, tailoring, footwear, and leather goods composed in proportion."
+    },
+    "footwear_orbit": {
+      "aria_label": "Sculptural Objects & Footwear",
+      "stage_label": "Sculptural showcase. Drag or use arrow keys to inspect pieces.",
+      "view_details": "Inspect piece",
+      "previous_shoe": "Previous piece",
+      "next_shoe": "Next piece",
+      "drag_hint": "",
+      "onboarding_hint": "Select a footwear or accessories collection, or add blocks in the Theme Editor.",
+      "default_kicker": "SCULPTURAL ATELIER"
+    },
+    "atelier_departments": {
+      "default_kicker": "HOUSE ARCHIVE",
+      "default_heading": "Apparel, Footwear & Fine Objects",
+      "default_item": "Atelier Department"
+    },
+    "atelier_craft": {
+      "default_kicker": "MATERIAL ANATOMY",
+      "default_heading": "Engineered Across Textile & Leather",
+      "default_spec_title": "Calibrated Atelier Construction",
+      "default_spec_body": "Patterned with reinforced stress seams, heavyweight organic textiles, and custom milled hardware."
+    },
+    "atelier_marquee": {
+      "default_1": "READY-TO-WEAR APPAREL & OUTERWEAR",
+      "default_2": "SCULPTURAL FOOTWEAR & LEATHER BAGS",
+      "default_3": "WORLDWIDE TRACKED COURIER DISPATCH"
+    },
+    "atelier_lookbook": {
+      "default_kicker": "ARCHIVE FOLIO",
+      "default_heading": "Seasonal Capsule Studies",
+      "default_subheading": "Four seasonal studies across heavyweight jersey, outerwear, and calfskin.",
+      "inspect_piece": "Inspect piece",
+      "default_tag": "ATELIER EDITION"
+    },
+    "atelier_video": {
+      "default_kicker": "SEASONAL REEL",
+      "default_heading": "Motion Across Cloth & Form",
+      "default_subheading": "Heavyweight organic cotton, tailored outerwear, and sculpted footwear captured in studio motion.",
+      "default_cta": "View seasonal catalog"
+    },
+    "atelier_collage": {
+      "default_kicker": "CURATED OBJECTS",
+      "default_heading": "Apparel, Footwear & Leather Goods"
+    },
+    "atelier_care": {
+      "default_kicker": "CLIENT DESK & GARMENT CARE",
+      "default_heading": "Materials, Sizing & Worldwide Dispatch",
+      "default_subheading": "Textile care, garment measurements, and international courier specifications.",
+      "q_1": "How should I care for 480 GSM organic cotton and calfskin leather?",
+      "a_1": "Wash heavyweight cotton inside out on a cold gentle cycle and dry flat away from direct heat. Wipe full-grain calfskin with a dry soft cloth and store in the provided dust bag.",
+      "q_2": "How does international courier shipping and customs work?",
+      "a_2": "Orders dispatch from the studio within 2 business days with live courier tracking and commercial customs documentation.",
+      "q_3": "How do I choose between apparel, footwear, and belt sizes?",
+      "a_3": "Apparel is cut to a relaxed atelier drape; exact garment, EU/US footwear, and strap dimensions are listed in centimeters and inches on every piece.",
+      "q_4": "What is your return and size exchange policy?",
+      "a_4": "Unworn pieces with original atelier tags attached may be returned or exchanged for another size within 30 days of delivery."
+    },
+    "featured_collection": {
+      "view_all": "View all"
+    },
+    "collection_template": {
+      "empty": "No pieces match the selected filters."
+    },
+    "cart": {
+      "title": "Bag",
+      "empty": "Your shopping bag is empty.",
+      "empty_sub": "Explore our seasonal capsules and sculptural footwear.",
+      "remove": "Remove",
+      "remove_title": "Remove {{ title }}",
+      "note": "Order note",
+      "note_placeholder": "Add delivery instructions or gift notes",
+      "estimated_total": "Estimated total",
+      "checkout": "Checkout",
+      "update": "Update",
+      "view_cart": "View full bag",
+      "cart_error": "There was an error updating your bag. Please try again.",
+      "cart_quantity_error_html": "Only [quantity] of this item can be added to your bag.",
+      "free_shipping_remaining_html": "Add <strong>{{ amount }}</strong> more for complimentary courier delivery.",
+      "free_shipping_unlocked": "Complimentary worldwide courier delivery unlocked.",
+      "taxes_included_and_shipping_policy_html": "Tax included. <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+      "taxes_included_but_shipping_at_checkout": "Tax included. Shipping and discounts calculated at checkout.",
+      "taxes_and_shipping_policy_at_checkout_html": "Taxes, discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
+      "taxes_and_shipping_at_checkout": "Taxes, discounts and shipping calculated at checkout.",
+      "headings": {
+        "product": "Piece",
+        "quantity": "Quantity",
+        "total": "Total"
+      }
+    },
+    "footer": {
+      "navigation": "Footer navigation",
+      "email_label": "Email address",
+      "email_placeholder": "Enter your email address",
+      "subscribe": "Join",
+      "newsletter_success": "Thank you. You are subscribed to {{ shop_name }}.",
+      "newsletter_footnote": "Receive seasonal release notices. Unsubscribe at any time.",
+      "direct_contact": "Direct Contact",
+      "back_to_top": "Top",
+      "payment": "Payment methods",
+      "default_newsletter_kicker": "Private Guestlist",
+      "default_newsletter_heading": "Enter the Atelier Circle",
+      "default_newsletter_description": "Receive private access to seasonal capsule drops, runway editions, and archive releases.",
+      "colophon_label": "ATELIER COLOPHON // WORLDWIDE EDITION",
+      "social_heading": "Social & Dispatches",
+      "social_subtext": "Follow seasonal runway studies, studio fittings, and capsule releases across our official channels.",
+      "pillar_1_title": "Worldwide Courier",
+      "pillar_1_text": "Tracked international dispatch with customs documentation.",
+      "pillar_2_title": "Multi-Currency Checkout",
+      "pillar_2_text": "Encrypted payments across global cards and digital wallets.",
+      "pillar_3_title": "Atelier Specifications",
+      "pillar_3_text": "Calibrated sizing across apparel, footwear, and leather goods.",
+      "contact_us": "Contact Us",
+      "all_rights_reserved": "All Rights Reserved.",
+      "contact_desk_title": "Contact the Atelier",
+      "contact_desk_subtitle": "Direct studio assistance for sizing, orders, and private client inquiries.",
+      "legal_heading": "Client Desk & Legal",
+      "col_rail": "Capsule Rail",
+      "col_runway": "Silhouette Fittings",
+      "col_footwear": "Footwear Orbit",
+      "col_departments": "Departments",
+      "col_lookbook": "Lookbook",
+      "col_care": "Garment Care & Dispatch"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you requested could not be located."
+    },
+    "collections": {
+      "title": "Collections"
+    },
+    "search": {
+      "title": "Search results",
+      "no_results": "No results found for \"{{ terms }}\".",
+      "suggestions": "Suggestions",
+      "products": "Pieces",
+      "article_badge": "Journal",
+      "page_badge": "Page",
+      "search_for": "Search for \"{{ terms }}\"",
+      "results_with_count": {
+        "one": "{{ count }} result for \"{{ terms }}\"",
+        "other": "{{ count }} results for \"{{ terms }}\""
+      }
+    },
+    "contact": {
+      "form": {
+        "name": "Name",
+        "name_placeholder": "Your name",
+        "email": "Email",
+        "email_placeholder": "email@example.com",
+        "phone": "Phone",
+        "phone_placeholder": "+1 000 000 0000",
+        "comment": "Message",
+        "comment_placeholder": "How can our client desk assist you?",
+        "send": "Send message",
+        "post_success": "Thank you for contacting us. Our team will respond within two business days."
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "back_to_blog": "Back to {{ title }}",
+      "comments": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "comment_form_title": "Leave a comment",
+      "name": "Name",
+      "email": "Email",
+      "message": "Comment",
+      "post": "Post comment",
+      "success": "Your comment was published.",
+      "success_moderated": "Your comment was submitted and will appear once approved."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Here is your {{ value }} gift card for {{ shop }}",
+      "subtext": "Your Gift Card",
+      "gift_card_code": "Gift card code",
+      "expired": "Expired",
+      "copy_code": "Copy code",
+      "copy_code_success": "Code copied to clipboard",
+      "add_to_apple_wallet": "Add to Apple Wallet",
+      "shop_link": "Visit online store",
+      "print_gift_card": "Print"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "I want to send this as a gift",
+      "email_label": "Recipient email",
+      "email": "recipient@example.com",
+      "name_label": "Recipient name (optional)",
+      "name": "Recipient name",
+      "message_label": "Message (optional)",
+      "message": "Write a personal note",
+      "max_characters": "{{ max_chars }} characters max",
+      "send_on_label": "Send on (optional)"
+    }
+  }
+}

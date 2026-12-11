@@ -1,0 +1,49 @@
+{% for group in robots.default_groups %}
+  {{- group.user_agent -}}
+
+  {% for rule in group.rules %}
+    {{- rule -}}
+  {% endfor %}
+
+  {%- if group.user_agent.value == '*' -%}
+    {{ 'Disallow: /*?oseid=*' }}
+    {{ 'Disallow: /*preview_theme_id*' }}
+    {{ 'Disallow: /*preview_script_id*' }}
+  {%- endif -%}
+
+  {%- if group.sitemap != blank -%}
+    {{ group.sitemap }}
+  {%- endif -%}
+{% endfor %}
+
+{%- if settings.seo_allow_ai_crawlers != false -%}
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+{%- endif -%}

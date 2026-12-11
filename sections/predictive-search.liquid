@@ -1,0 +1,129 @@
+{%- if predictive_search.performed -%}
+  {%- liquid
+    assign raw_q = predictive_search.terms | downcase | strip | remove: '"' | remove: "'"
+    assign q_words = raw_q | split: ' '
+    assign stem_csv = ''
+    for w in q_words
+      assign cw = w | strip
+      if cw.size >= 3
+        assign stem_csv = stem_csv | append: cw | append: '||'
+        assign last_two = cw | slice: -2, 2
+        assign last_one = cw | slice: -1, 1
+        if cw.size > 4 and last_two == 'es'
+          assign len_m2 = cw.size | minus: 2
+          assign len_m1 = cw.size | minus: 1
+          assign s_es = cw | slice: 0, len_m2
+          assign s_s = cw | slice: 0, len_m1
+          assign stem_csv = stem_csv | append: s_es | append: '||' | append: s_s | append: '||'
+        elsif cw.size > 3 and last_one == 's'
+          assign len_m1 = cw.size | minus: 1
+          assign s_s = cw | slice: 0, len_m1
+          assign stem_csv = stem_csv | append: s_s | append: '||'
+        endif
+      endif
+    endfor
+    assign q_stems = stem_csv | split: '||'
+
+    assign direct_product_hits = 0
+    for product in predictive_search.resources.products
+      if q_stems.size > 0
+        assign p_tags = product.tags | join: ' '
+        assign p_hay = product.title | append: ' ' | append: product.type | append: ' ' | append: product.vendor | append: ' ' | append: p_tags | downcase
+        assign p_matched = false
+        for st in q_stems
+          if st != blank and p_hay contains st
+            assign p_matched = true
+            break
+          endif
+        endfor
+        if p_matched
+          assign direct_product_hits = direct_product_hits | plus: 1
+        endif
+      endif
+    endfor
+  -%}
+  <div id="predictive-search-results-groups-wrapper" class="vq-ps-wrapper">
+    {%- if predictive_search.resources.queries.size > 0 or predictive_search.resources.collections.size > 0 -%}
+      <div class="vq-ps-col">
+        {%- if predictive_search.resources.queries.size > 0 -%}
+          <h3 class="vq-ps-heading">{{ 'templates.search.suggestions' | t }}</h3>
+          <ul class="vq-ps-list" role="listbox">
+            {%- for query in predictive_search.resources.queries -%}
+              <li role="option">
+                <a href="{{ query.url }}" class="vq-ps-link">{{ query.styled_text }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if predictive_search.resources.collections.size > 0 -%}
+          <h3 class="vq-ps-heading">{{ 'templates.collections.title' | t }}</h3>
+          <ul class="vq-ps-list" role="listbox">
+            {%- for col in predictive_search.resources.collections -%}
+              <li role="option">
+                <a href="{{ col.url }}" class="vq-ps-link">{{ col.title | escape }}</a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if predictive_search.resources.products.size > 0 -%}
+      <div class="vq-ps-col vq-ps-col--products">
+        <h3 class="vq-ps-heading">{{ 'templates.search.products' | t }}</h3>
+        <ul class="vq-ps-products" role="listbox">
+          {%- for product in predictive_search.resources.products -%}
+            {%- liquid
+              assign show_prod = true
+              if direct_product_hits > 0 and q_stems.size > 0
+                assign show_prod = false
+                assign p_tags = product.tags | join: ' '
+                assign p_hay = product.title | append: ' ' | append: product.type | append: ' ' | append: product.vendor | append: ' ' | append: p_tags | downcase
+                for st in q_stems
+                  if st != blank and p_hay contains st
+                    assign show_prod = true
+                    break
+                  endif
+                endfor
+              endif
+            -%}
+            {%- if show_prod -%}
+              <li role="option">
+                <a href="{{ product.url }}" class="vq-ps-product">
+                  {%- if product.featured_media != blank -%}
+                    {{
+                      product.featured_media
+                      | image_url: width: 150
+                      | image_tag:
+                        width: 56,
+                        height: 70,
+                        loading: 'lazy',
+                        alt: product.featured_media.alt | default: product.title | escape
+                    }}
+                  {%- endif -%}
+                  <div class="vq-ps-product__meta">
+                    {%- if settings.predictive_search_show_vendor and product.vendor != blank -%}
+                      <span class="vq-ps-product__vendor">{%- render 'brand-vendor', vendor: product.vendor -%}</span>
+                    {%- endif -%}
+                    <span class="vq-ps-product__title">{{ product.title | escape }}</span>
+                    {%- if settings.predictive_search_show_price -%}
+                      <span class="vq-ps-product__price">{{ product.price | money }}</span>
+                    {%- endif -%}
+                  </div>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
+
+    <div class="vq-ps-footer">
+      <button type="submit" class="vq-ps-all-btn">
+        <span>{{ 'templates.search.search_for' | t: terms: predictive_search.terms }}</span>
+        {%- render 'icon', name: 'arrow-right', size: 15 -%}
+      </button>
+    </div>
+  </div>
+{%- endif -%}

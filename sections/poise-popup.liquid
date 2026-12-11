@@ -1,0 +1,236 @@
+{%- comment -%}
+  POISE Popup — نافذة ترحيبية خفيفة (قسم معزول تمامًا).
+  - كل المحتوى من إعدادات القسم في محرر الثيم: تشغيل/إيقاف، العنوان، النص، الزر، كود الخصم، حقل الإيميل.
+  - لا يمس global.js ولا الرايل ولا البارالاكس ولا أي ملف تاني في الثيم.
+  - الافتراضي: مغلق (show_popup = false) لحد ما صاحب المتجر يفعّله بنفسه.
+{%- endcomment -%}
+{%- if section.settings.show_popup -%}
+{%- comment -%} النصوص الثابتة بتتبدل حسب لغة الزائر: عربي للعربي، وإنجليزي لأي لغة تانية. {%- endcomment -%}
+{%- assign ppop_lang = request.locale.iso_code | downcase | split: '-' | first -%}
+{%- assign ppop_brand = settings.brand_name | default: shop.name -%}
+{%- if ppop_lang == 'ar' -%}
+  {%- assign ppop_dir = 'rtl' -%}
+  {%- assign ppop_heading = section.settings.popup_heading | default: 'انضم إلى قائمتنا' -%}
+  {%- assign ppop_text = section.settings.popup_subheading | default: 'تعرّف على أحدث الإصدارات والقطع المحدودة أولاً.' -%}
+  {%- assign ppop_placeholder = section.settings.email_placeholder | default: 'بريدك الإلكتروني' -%}
+  {%- assign ppop_button = section.settings.button_label | default: 'اشترك' -%}
+  {%- assign ppop_email_label = 'البريد الإلكتروني' -%}
+  {%- assign ppop_close_label = 'إغلاق' -%}
+  {%- assign ppop_dismiss = 'لا، شكرًا' -%}
+  {%- assign ppop_success = 'تم الاشتراك بنجاح — أهلًا بيك في القايمة.' -%}
+  {%- assign ppop_error = 'من فضلك اكتب بريدًا إلكترونيًا صحيحًا.' -%}
+  {%- assign ppop_copy = 'انسخ الكود' -%}
+  {%- assign ppop_copied = 'تم النسخ ✓' -%}
+{%- else -%}
+  {%- assign ppop_dir = 'ltr' -%}
+  {%- assign ppop_heading = section.settings.popup_heading_en | default: 'Join the Atelier List' -%}
+  {%- assign ppop_text = section.settings.popup_subheading_en | default: 'Be first to discover new looks and limited releases.' -%}
+  {%- assign ppop_placeholder = section.settings.email_placeholder_en | default: 'Your email address' -%}
+  {%- assign ppop_button = section.settings.button_label_en | default: 'Sign up' -%}
+  {%- assign ppop_email_label = 'Email address' -%}
+  {%- assign ppop_close_label = 'Close' -%}
+  {%- assign ppop_dismiss = 'No, thanks' -%}
+  {%- assign ppop_success = 'You’re in — welcome to the list.' -%}
+  {%- assign ppop_error = 'Please enter a valid email address.' -%}
+  {%- assign ppop_copy = 'Copy the code' -%}
+  {%- assign ppop_copied = 'Copied ✓' -%}
+{%- endif -%}
+<link rel="stylesheet" href="{{ 'poise-popup.css' | asset_url }}" media="print" onload="this.media='all'">
+<div class="ppop-overlay" data-ppop-overlay lang="{{ request.locale.iso_code | escape }}" dir="{{ ppop_dir }}" hidden>
+  <div class="ppop-card{% if section.settings.image_layout == 'split' and section.settings.popup_image != blank %} ppop-card--split{% endif %}" role="dialog" aria-modal="true" aria-labelledby="ppop-title" data-ppop-card>
+    <button type="button" class="ppop-close" data-ppop-close aria-label="{{ ppop_close_label }}">×</button>
+    {%- if section.settings.popup_image != blank -%}
+    <picture class="ppop-picture{% if section.settings.image_layout == 'portrait' %} ppop-picture--portrait{% endif %}">
+      {%- if section.settings.popup_image_mobile != blank -%}
+      <source media="(max-width: 640px)" srcset="{{ section.settings.popup_image_mobile | image_url: width: 720 }}">
+      {%- endif -%}
+      <img class="ppop-image" src="{{ section.settings.popup_image | image_url: width: 840 }}" width="{{ section.settings.popup_image.width }}" height="{{ section.settings.popup_image.height }}" alt="{{ ppop_heading | escape }}" loading="lazy">
+    </picture>
+    {%- endif -%}
+    <div class="ppop-body">
+    <p class="ppop-kicker" dir="auto" style="text-transform:none">{{ ppop_brand | escape }}</p>
+    <h2 class="ppop-title" id="ppop-title">{{ ppop_heading | escape }}</h2>
+    <p class="ppop-text">{{ ppop_text | escape }}</p>
+    {%- if section.settings.discount_code != blank -%}
+    <button type="button" class="ppop-code" data-ppop-code="{{ section.settings.discount_code | escape }}">
+      <span class="ppop-code-value">{{ section.settings.discount_code }}</span>
+      <span class="ppop-code-hint" data-ppop-code-hint>{{ ppop_copy }}</span>
+    </button>
+    {%- endif -%}
+    {%- if section.settings.show_email -%}
+    {%- form 'customer', class: 'ppop-form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <label class="visually-hidden" for="ppop-email">{{ ppop_email_label | escape }}</label>
+      <input id="ppop-email" type="email" name="contact[email]" class="ppop-email" placeholder="{{ ppop_placeholder | escape }}" required autocomplete="email">
+      <button type="submit" class="ppop-submit">{{ ppop_button | escape }}</button>
+      {%- if form.posted_successfully? -%}
+      <p class="ppop-success">{{ ppop_success }}</p>
+      {%- endif -%}
+      {%- if form.errors -%}
+      <p class="ppop-error">{{ ppop_error }}</p>
+      {%- endif -%}
+    {%- endform -%}
+    {%- else -%}
+    <a class="ppop-submit ppop-link" href="{{ section.settings.button_link | default: routes.all_products_collection_url | escape }}">{{ ppop_button | escape }}</a>
+    {%- endif -%}
+    <button type="button" class="ppop-dismiss" data-ppop-close>{{ ppop_dismiss }}</button>
+    </div>
+  </div>
+</div>
+<script src="{{ 'poise-popup.js' | asset_url }}" defer></script>
+<script type="application/json" data-ppop-config>
+{
+  "delaySeconds": {{ section.settings.delay_seconds | default: 45 }},
+  "showEveryDays": {{ section.settings.show_every_days | default: 30 }},
+  "showEveryVisit": {{ section.settings.show_every_visit | default: false }},
+  "copyHint": {{ ppop_copy | json }},
+  "copiedHint": {{ ppop_copied | json }},
+  "scrollPercent": 60
+}
+</script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.poise_popup.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_popup",
+      "label": "t:sections.poise_popup.settings.show_popup.label",
+      "info": "t:sections.poise_popup.settings.show_popup.info",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "popup_heading",
+      "label": "t:sections.poise_popup.settings.popup_heading.label",
+      "default": "انضم إلى قائمتنا"
+    },
+    {
+      "id": "popup_heading_en",
+      "type": "text",
+      "label": "t:sections.poise_popup.settings.popup_heading_en.label",
+      "default": "Join the Atelier List"
+    },
+    {
+      "type": "textarea",
+      "id": "popup_subheading",
+      "label": "t:sections.poise_popup.settings.popup_subheading.label",
+      "default": "اللوكات الجديدة والقطع المحدودة — قبل ما تخلص."
+    },
+    {
+      "id": "popup_subheading_en",
+      "type": "textarea",
+      "label": "t:sections.poise_popup.settings.popup_subheading_en.label",
+      "default": "Be first to discover new looks and limited releases."
+    },
+    {
+      "type": "image_picker",
+      "id": "popup_image",
+      "label": "t:sections.poise_popup.settings.popup_image.label",
+      "info": "t:sections.poise_popup.settings.popup_image.info"
+    },
+    {
+      "type": "image_picker",
+      "id": "popup_image_mobile",
+      "label": "t:sections.poise_popup.settings.popup_image_mobile.label",
+      "info": "t:sections.poise_popup.settings.popup_image_mobile.info"
+    },
+    {
+      "type": "select",
+      "id": "image_layout",
+      "label": "t:sections.poise_popup.settings.image_layout.label",
+      "options": [
+        {
+          "value": "landscape",
+          "label": "t:sections.poise_popup.settings.image_layout.options.landscape"
+        },
+        {
+          "value": "portrait",
+          "label": "t:sections.poise_popup.settings.image_layout.options.portrait"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.poise_popup.settings.image_layout.options.split"
+        }
+      ],
+      "default": "landscape",
+      "info": "t:sections.poise_popup.settings.image_layout.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_email",
+      "label": "t:sections.poise_popup.settings.show_email.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "email_placeholder",
+      "label": "t:sections.poise_popup.settings.email_placeholder.label",
+      "default": "بريدك الإلكتروني"
+    },
+    {
+      "id": "email_placeholder_en",
+      "type": "text",
+      "label": "t:sections.poise_popup.settings.email_placeholder_en.label",
+      "default": "Your email address"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.poise_popup.settings.button_label.label",
+      "default": "اشترك"
+    },
+    {
+      "id": "button_label_en",
+      "type": "text",
+      "label": "t:sections.poise_popup.settings.button_label_en.label",
+      "default": "Sign up"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.poise_popup.settings.button_link.label",
+      "info": "t:sections.poise_popup.settings.button_link.info"
+    },
+    {
+      "type": "text",
+      "id": "discount_code",
+      "label": "t:sections.poise_popup.settings.discount_code.label",
+      "info": "t:sections.poise_popup.settings.discount_code.info"
+    },
+    {
+      "type": "range",
+      "id": "delay_seconds",
+      "label": "t:sections.poise_popup.settings.delay_seconds.label",
+      "min": 10,
+      "max": 120,
+      "step": 5,
+      "default": 45
+    },
+    {
+      "type": "range",
+      "id": "show_every_days",
+      "label": "t:sections.poise_popup.settings.show_every_days.label",
+      "info": "t:sections.poise_popup.settings.show_every_days.info",
+      "min": 1,
+      "max": 90,
+      "step": 1,
+      "default": 30
+    },
+    {
+      "type": "checkbox",
+      "id": "show_every_visit",
+      "label": "t:sections.poise_popup.settings.show_every_visit.label",
+      "info": "t:sections.poise_popup.settings.show_every_visit.info",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.poise_popup.name"
+    }
+  ]
+}
+{% endschema %}

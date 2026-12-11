@@ -1,0 +1,83 @@
+{%- unless request.page_type == 'index' or request.page_type == '404' -%}
+  <nav class="vq-breadcrumbs" aria-label="{{ 'accessibility.breadcrumbs' | t }}">
+    <ol class="vq-breadcrumbs__list">
+      <li>
+        <a href="{{ routes.root_url }}">{{ 'general.breadcrumbs.home' | t }}</a>
+      </li>
+
+      {%- case request.page_type -%}
+        {%- when 'collection' -%}
+          <li aria-current="page">{{ collection.title }}</li>
+        {%- when 'product' -%}
+          {%- if collection -%}
+            <li>
+              <a href="{{ collection.url }}">{{ collection.title }}</a>
+            </li>
+          {%- endif -%}
+          <li aria-current="page">{{ product.title }}</li>
+        {%- when 'blog' -%}
+          <li aria-current="page">{{ blog.title }}</li>
+        {%- when 'article' -%}
+          <li>
+            <a href="{{ blog.url }}">{{ blog.title }}</a>
+          </li>
+          <li aria-current="page">{{ article.title }}</li>
+        {%- when 'page' -%}
+          <li aria-current="page">{{ page.title }}</li>
+        {%- when 'search' -%}
+          <li aria-current="page">{{ 'templates.search.title' | t }}</li>
+        {%- when 'cart' -%}
+          <li aria-current="page">{{ 'sections.cart.title' | t }}</li>
+        {%- when 'list-collections' -%}
+          <li aria-current="page">{{ 'templates.collections.title' | t }}</li>
+      {%- endcase -%}
+    </ol>
+  </nav>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": {{ 'general.breadcrumbs.home' | t | json }},
+          "item": {{ request.origin | append: routes.root_url | json }}
+        }
+        {%- if request.page_type == 'product' and collection -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ collection.title | json }},
+            "item": {{ request.origin | append: collection.url | json }}
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ product.title | json }},
+            "item": {{ request.origin | append: product.url | json }}
+          }
+        {%- elsif request.page_type == 'article' -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ blog.title | json }},
+            "item": {{ request.origin | append: blog.url | json }}
+          },{
+            "@type": "ListItem",
+            "position": 3,
+            "name": {{ article.title | json }},
+            "item": {{ request.origin | append: article.url | json }}
+          }
+        {%- else -%}
+          ,{
+            "@type": "ListItem",
+            "position": 2,
+            "name": {{ page_title | json }},
+            "item": {{ canonical_url | json }}
+          }
+        {%- endif -%}
+      ]
+    }
+  </script>
+{%- endunless -%}

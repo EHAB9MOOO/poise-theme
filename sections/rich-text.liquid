@@ -1,0 +1,78 @@
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container vq-richtext vq-richtext--{{ section.settings.alignment }}">
+    {%- for block in section.blocks -%}
+      {%- case block.type -%}
+        {%- when 'heading' -%}
+          <h2 class="vq-section__title" {{ block.shopify_attributes }}>{{ block.settings.heading | escape }}</h2>
+        {%- when 'text' -%}
+          <div class="vq-rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+        {%- when 'button' -%}
+          {%- if block.settings.label != blank and block.settings.link != blank -%}
+            <a href="{{ block.settings.link }}" class="vq-btn vq-btn--primary" {{ block.shopify_attributes }}>
+              {{ block.settings.label | escape }}
+            </a>
+          {%- endif -%}
+      {%- endcase -%}
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.rich_text.name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:sections.rich_text.settings.alignment.label",
+      "default": "center",
+      "options": [
+        { "value": "start", "label": "t:sections.rich_text.settings.alignment.start" },
+        { "value": "center", "label": "t:sections.rich_text.settings.alignment.center" }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "heading",
+      "name": "t:sections.rich_text.blocks.heading.name",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "t:sections.rich_text.blocks.heading.settings.heading.label", "default": "Editorial Statement" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.rich_text.blocks.text.name",
+      "limit": 3,
+      "settings": [
+        { "type": "richtext", "id": "text", "label": "t:sections.rich_text.blocks.text.settings.text.label", "default": "<p>Share details about your atelier, sourcing, or seasonal release notes.</p>" }
+      ]
+    },
+    {
+      "type": "button",
+      "name": "t:sections.rich_text.blocks.button.name",
+      "limit": 2,
+      "settings": [
+        { "type": "text", "id": "label", "label": "t:sections.rich_text.blocks.button.settings.label.label", "default": "Shop catalog" },
+        { "type": "url", "id": "link", "label": "t:sections.rich_text.blocks.button.settings.link.label" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.rich_text.presets.name",
+      "blocks": [{ "type": "heading" }, { "type": "text" }]
+    }
+  ]
+}
+{% endschema %}

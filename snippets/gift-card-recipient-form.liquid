@@ -1,0 +1,98 @@
+{%- comment -%}
+  Shopify Gift Card Recipient Form (Theme Store requirement).
+  Parameters:
+    - product: Shopify product object
+    - form: Product form drop
+    - section: Current section drop
+{%- endcomment -%}
+{%- assign gift_card_recipient_control_flag = 'properties[__shopify_send_gift_card_to_recipient]' -%}
+<recipient-form
+  class="vq-recipient"
+  data-section-id="{{ section.id }}"
+  data-product-variant-id="{{ product.selected_or_first_available_variant.id }}"
+>
+  <label class="vq-checkbox-row vq-recipient__toggle" for="Recipient-checkbox-{{ section.id }}">
+    <input
+      id="Recipient-checkbox-{{ section.id }}"
+      type="checkbox"
+      name="{{ gift_card_recipient_control_flag }}"
+      disabled
+      data-vq-recipient-checkbox
+    >
+    <span>{{ 'recipient.form.checkbox' | t }}</span>
+  </label>
+
+  <div class="vq-recipient__fields" data-vq-recipient-fields hidden>
+    {%- if form.errors -%}
+      <div class="vq-form-alert" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
+
+    <div class="vq-field">
+      <label for="Recipient-email-{{ section.id }}">{{ 'recipient.form.email_label' | t }}</label>
+      <input
+        id="Recipient-email-{{ section.id }}"
+        type="email"
+        name="properties[Recipient email]"
+        value="{{ form.email }}"
+        placeholder="{{ 'recipient.form.email' | t }}"
+        data-vq-recipient-input
+        disabled
+      >
+    </div>
+
+    <div class="vq-field">
+      <label for="Recipient-name-{{ section.id }}">{{ 'recipient.form.name_label' | t }}</label>
+      <input
+        id="Recipient-name-{{ section.id }}"
+        type="text"
+        name="properties[Recipient name]"
+        value="{{ form.name }}"
+        placeholder="{{ 'recipient.form.name' | t }}"
+        autocomplete="name"
+        data-vq-recipient-input
+        disabled
+      >
+    </div>
+
+    <div class="vq-field">
+      {%- assign max_chars = 200 -%}
+      <label for="Recipient-message-{{ section.id }}">
+        {{ 'recipient.form.message_label' | t }}
+        <span class="vq-recipient__counter" data-vq-recipient-counter>({{ 'recipient.form.max_characters' | t: max_chars: max_chars }})</span>
+      </label>
+      <textarea
+        id="Recipient-message-{{ section.id }}"
+        name="properties[Message]"
+        rows="3"
+        maxlength="{{ max_chars }}"
+        placeholder="{{ 'recipient.form.message' | t }}"
+        data-vq-recipient-input
+        data-vq-recipient-message
+        disabled
+      >{{ form.message }}</textarea>
+    </div>
+
+    <div class="vq-field">
+      <label for="Recipient-send-on-{{ section.id }}">{{ 'recipient.form.send_on_label' | t }}</label>
+      <input
+        id="Recipient-send-on-{{ section.id }}"
+        type="date"
+        name="properties[Send on]"
+        value="{{ form.send_on }}"
+        pattern="\d{4}-\d{2}-\d{2}"
+        autocomplete="send_on"
+        data-vq-recipient-input
+        disabled
+      >
+    </div>
+
+    <input
+      type="hidden"
+      name="properties[__shopify_offset]"
+      value=""
+      data-vq-recipient-offset
+      disabled
+    >
+  </div>
+</recipient-form>
+<script src="{{ 'recipient-form.js' | asset_url }}" defer></script>

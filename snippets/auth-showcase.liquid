@@ -1,0 +1,86 @@
+{%- comment -%}
+  Editorial Atelier showcase panel shared by Sign In and Create Account screens.
+  Renders merchant campaign photography with contrast-safe scrim when configured,
+  or a monumental typographic maison poster with real account utilities when blank.
+  Accepts:
+    - section: Section object
+    - mode: 'login' | 'register'
+{%- endcomment -%}
+{%- liquid
+  assign default_heading_key = 'customer.auth.login_heading'
+  assign default_subtext_key = 'customer.auth.login_subtext'
+  if mode == 'register'
+    assign default_heading_key = 'customer.auth.register_heading'
+    assign default_subtext_key = 'customer.auth.register_subtext'
+  endif
+  assign has_image = false
+  if section.settings.editorial_image != blank
+    assign has_image = true
+  endif
+  assign auth_brand = settings.brand_name | default: shop.name
+-%}
+
+<aside class="vq-auth-stage{% if has_image %} has-media{% endif %}" aria-label="{{ auth_brand | escape }}">
+  {%- if has_image -%}
+    <div class="vq-auth-stage__media" aria-hidden="true">
+      {{
+        section.settings.editorial_image
+        | image_url: width: 1400
+        | image_tag:
+          widths: '600, 960, 1400',
+          sizes: '(min-width: 920px) 50vw, 100vw',
+          loading: 'eager',
+          fetchpriority: 'high',
+          alt: ''
+      }}
+    </div>
+    <div class="vq-auth-stage__scrim" aria-hidden="true"></div>
+  {%- else -%}
+    <div class="vq-auth-stage__monument" aria-hidden="true">{{ auth_brand | escape }}</div>
+  {%- endif -%}
+
+  <div class="vq-auth-stage__content">
+    <div class="vq-auth-stage__top">
+      {%- render 'brand-logo', context: 'auth' -%}
+      <span class="vq-auth-stage__kicker">
+        {%- if section.settings.showcase_eyebrow != blank -%}
+          {{ section.settings.showcase_eyebrow | escape }}
+        {%- else -%}
+          {{ 'customer.auth.eyebrow' | t }}
+        {%- endif -%}
+      </span>
+    </div>
+
+    <div class="vq-auth-stage__body">
+      <p class="vq-auth-stage__headline">
+        {%- if section.settings.showcase_heading != blank -%}
+          {{ section.settings.showcase_heading | escape }}
+        {%- else -%}
+          {{ default_heading_key | t }}
+        {%- endif -%}
+      </p>
+      <p class="vq-auth-stage__copy">
+        {%- if section.settings.showcase_text != blank -%}
+          {{ section.settings.showcase_text | escape }}
+        {%- else -%}
+          {{ default_subtext_key | t }}
+        {%- endif -%}
+      </p>
+
+      <ul class="vq-auth-stage__perks" role="list">
+        <li>
+          <span class="vq-auth-stage__index" aria-hidden="true">01</span>
+          <span>{{ 'customer.auth.perk_orders' | t }}</span>
+        </li>
+        <li>
+          <span class="vq-auth-stage__index" aria-hidden="true">02</span>
+          <span>{{ 'customer.auth.perk_addresses' | t }}</span>
+        </li>
+        <li>
+          <span class="vq-auth-stage__index" aria-hidden="true">03</span>
+          <span>{{ 'customer.auth.perk_checkout' | t }}</span>
+        </li>
+      </ul>
+    </div>
+  </div>
+</aside>

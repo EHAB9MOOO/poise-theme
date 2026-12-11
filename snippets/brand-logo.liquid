@@ -1,0 +1,149 @@
+{%- comment -%}
+  Universal Brand & Logo Renderer (Header, Footer, Auth Showcase, Password, Gift Card).
+  Automatically resolves custom Brand Name, Primary/Dark-Surface Logos, Auto-Invert,
+  and responsive intrinsic dimensions with zero layout shift.
+  Parameters:
+    - context: 'header' | 'footer' | 'auth' | 'page' (default: 'header')
+    - custom_logo: Optional section-level image_picker override (e.g. footer_logo)
+{%- endcomment -%}
+{%- liquid
+  assign brand_title = settings.brand_name
+  if brand_title == blank
+    assign brand_title = shop.name
+  endif
+
+  assign primary_logo = settings.logo
+  assign dark_logo = settings.logo_inverted
+  assign auto_invert = settings.invert_logo_on_dark
+
+  assign desk_w = settings.logo_width | default: 150
+  assign mob_w = settings.logo_width_mobile | default: 110
+  assign ft_w = settings.footer_logo_width | default: 130
+  assign req_desk_2x = desk_w | times: 2
+  assign req_ft_2x = ft_w | times: 2
+-%}
+
+{%- if context == 'footer' -%}
+  {%- liquid
+    assign chosen_ft_logo = custom_logo
+    assign ft_invert_class = ''
+    if chosen_ft_logo == blank
+      if dark_logo != blank
+        assign chosen_ft_logo = dark_logo
+      elsif primary_logo != blank
+        assign chosen_ft_logo = primary_logo
+        if auto_invert
+          assign ft_invert_class = ' is-auto-invert'
+        endif
+      endif
+    endif
+  -%}
+  {%- if chosen_ft_logo != blank -%}
+    {%- assign ft_alt = brand_title -%}
+    {%- assign ft_h = ft_w | divided_by: chosen_ft_logo.aspect_ratio | round -%}
+    {%- assign ft_cls = 'vq-footer__logo-img vq-brand__img' | append: ft_invert_class -%}
+    <span class="vq-brand vq-brand--footer" style="--vq-ft-logo-w: {{ ft_w }}px;">
+      {{
+        chosen_ft_logo
+        | image_url: width: req_ft_2x
+        | image_tag:
+          class: ft_cls,
+          width: ft_w,
+          height: ft_h,
+          alt: ft_alt,
+          loading: 'lazy',
+          decoding: 'async'
+      }}
+    </span>
+  {%- else -%}
+    <span class="vq-footer__wordmark" dir="auto">{{ brand_title | escape }}</span>
+  {%- endif -%}
+
+{%- elsif context == 'auth' -%}
+  {%- liquid
+    assign auth_logo = dark_logo | default: primary_logo
+    assign auth_cls = 'vq-auth-stage__logo vq-brand__img'
+    if dark_logo == blank and primary_logo != blank and auto_invert
+      assign auth_cls = auth_cls | append: ' is-auto-invert-always'
+    endif
+  -%}
+  {%- if auth_logo != blank -%}
+    {%- assign auth_alt = brand_title -%}
+    {%- assign auth_h = 130 | divided_by: auth_logo.aspect_ratio | round -%}
+    {{
+      auth_logo
+      | image_url: width: 260
+      | image_tag:
+        class: auth_cls,
+        width: 130,
+        height: auth_h,
+        alt: auth_alt,
+        loading: 'eager'
+    }}
+  {%- else -%}
+    <span class="vq-auth-stage__wordmark" dir="auto">{{ brand_title | escape }}</span>
+  {%- endif -%}
+
+{%- elsif context == 'page' -%}
+  {%- assign page_brand_logo = primary_logo | default: dark_logo -%}
+  {%- if page_brand_logo != blank -%}
+    {%- assign pg_alt = brand_title -%}
+    {%- assign pg_h = 140 | divided_by: page_brand_logo.aspect_ratio | round -%}
+    {{
+      page_brand_logo
+      | image_url: width: 280
+      | image_tag:
+        class: 'vq-page-brand-logo vq-brand__img',
+        width: 140,
+        height: pg_h,
+        alt: pg_alt,
+        loading: 'eager'
+    }}
+  {%- else -%}
+    <p class="vq-kicker vq-page-brand-name" dir="auto">{{ brand_title | escape }}</p>
+  {%- endif -%}
+
+{%- else -%}
+  {%- liquid
+    assign has_dual = false
+    if primary_logo != blank and dark_logo != blank
+      assign has_dual = true
+    endif
+    assign main_hdr_logo = primary_logo | default: dark_logo
+  -%}
+  {%- if main_hdr_logo != blank -%}
+    {%- assign hdr_alt = brand_title -%}
+    {%- assign hdr_h = desk_w | divided_by: main_hdr_logo.aspect_ratio | round -%}
+    <span
+      class="vq-brand vq-brand--header{% if has_dual %} has-dual-logo{% elsif primary_logo != blank and auto_invert %} has-auto-invert{% endif %}"
+      style="--vq-logo-w: {{ desk_w }}px; --vq-logo-w-m: {{ mob_w }}px;"
+    >
+      {{
+        main_hdr_logo
+        | image_url: width: req_desk_2x
+        | image_tag:
+          class: 'vq-header__logo-img vq-brand__img vq-brand__img--light',
+          width: desk_w,
+          height: hdr_h,
+          alt: hdr_alt,
+          loading: 'eager',
+          fetchpriority: 'high'
+      }}
+      {%- if has_dual -%}
+        {%- assign dark_h = desk_w | divided_by: dark_logo.aspect_ratio | round -%}
+        {{
+          dark_logo
+          | image_url: width: req_desk_2x
+          | image_tag:
+            class: 'vq-header__logo-img vq-brand__img vq-brand__img--dark',
+            width: desk_w,
+            height: dark_h,
+            alt: hdr_alt,
+            loading: 'eager'
+        }}
+      {%- endif -%}
+    </span>
+  {%- else -%}
+    <span class="vq-header__wordmark" dir="auto">{{ brand_title | escape }}</span>
+  {%- endif -%}
+{%- endif -%}

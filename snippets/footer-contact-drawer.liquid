@@ -1,0 +1,87 @@
+<div
+  id="vq-contact-drawer"
+  class="vq-drawer vq-drawer--end"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="vq-contact-drawer-title"
+  hidden
+>
+  <div class="vq-drawer__backdrop" data-vq-drawer-close></div>
+  <div class="vq-drawer__panel color-scheme-1">
+    <div class="vq-drawer__header">
+      <h2 id="vq-contact-drawer-title" class="vq-drawer__title">{{ 'sections.footer.contact_desk_title' | t }}</h2>
+      <button type="button" class="vq-icon-btn" data-vq-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon', name: 'close', size: 20 -%}
+      </button>
+    </div>
+    <div class="vq-drawer__body">
+      <p class="vq-footer__contact-desk-sub" dir="auto">{{ 'sections.footer.contact_desk_subtitle' | t }}</p>
+      {%- assign desk_email = studio_email | default: settings.seo_contact_email | default: shop.email -%}
+      {%- if desk_email != blank -%}
+        <p class="vq-footer__contact-desk-direct">
+          <span>{{ 'sections.footer.direct_contact' | t }}:</span>
+          <a href="mailto:{{ desk_email | escape }}">{{ desk_email | escape }}</a>
+        </p>
+      {%- endif -%}
+      {%- form 'contact', id: 'FooterContactForm', class: 'vq-footer__contact-form' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="vq-newsletter__status vq-newsletter__status--success vq-contact__status--success" role="status" tabindex="-1" autofocus>
+            {%- render 'icon', name: 'check', size: 16 -%}
+            <span>{{ 'templates.contact.form.post_success' | t }}</span>
+          </div>
+        {%- elsif form.errors -%}
+          <div class="vq-newsletter__status vq-newsletter__status--error" role="alert">
+            {{ form.errors | default_errors }}
+          </div>
+        {%- endif -%}
+
+        <div class="vq-field">
+          <label for="FooterContact-name">{{ 'templates.contact.form.name' | t }}</label>
+          <input
+            id="FooterContact-name"
+            type="text"
+            name="contact[name]"
+            autocomplete="name"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            placeholder="{{ 'templates.contact.form.name_placeholder' | t }}"
+            class="vq-input"
+          >
+        </div>
+
+        <div class="vq-field">
+          <label for="FooterContact-email">{{ 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span></label>
+          <input
+            id="FooterContact-email"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            required
+            aria-required="true"
+            placeholder="{{ 'templates.contact.form.email_placeholder' | t }}"
+            class="vq-input"
+          >
+        </div>
+
+        <div class="vq-field">
+          <label for="FooterContact-body">{{ 'templates.contact.form.comment' | t }} <span aria-hidden="true">*</span></label>
+          <textarea
+            id="FooterContact-body"
+            rows="5"
+            name="contact[body]"
+            required
+            aria-required="true"
+            placeholder="{{ 'templates.contact.form.comment_placeholder' | t }}"
+            class="vq-textarea"
+          >{{ form.body }}</textarea>
+        </div>
+
+        <button type="submit" class="vq-btn vq-btn--primary vq-btn--full">
+          {{ 'templates.contact.form.send' | t }}
+        </button>
+      {%- endform -%}
+    </div>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+{%- comment -%}
+  Renders a color/material swatch dot using Shopify native option_value.swatch
+  (Category Metafields) with an editorial color-name hex fallback.
+  Parameters:
+    - swatch: Shopify swatch drop (optional)
+    - label: Option value label string
+    - size: 'sm' | 'md' (default 'md')
+{%- endcomment -%}
+{%- liquid
+  assign swatch_value = null
+  if swatch.image
+    assign img_url = swatch.image | image_url: width: 64
+    assign swatch_value = 'url(' | append: img_url | append: ')'
+  elsif swatch.color
+    assign swatch_value = swatch.color
+  else
+    assign key = label | downcase | strip
+    case key
+      when 'obsidian', 'noir', 'black', 'أسود', 'schwarz', 'nero', 'negro'
+        assign swatch_value = '#171717'
+      when 'forest', 'forest pine', 'pine', 'green', 'أخضر', 'vert', 'verde', 'grün'
+        assign swatch_value = '#1E4631'
+      when 'concrete', 'concrete melange', 'grey', 'gray', 'slate', 'رمادي', 'gris', 'grigio', 'grau'
+        assign swatch_value = '#9CA0A4'
+      when 'terracotta', 'rust', 'burgundy', 'تيراكوتا'
+        assign swatch_value = '#6E3530'
+      when 'petrol', 'teal', 'بترولي'
+        assign swatch_value = '#1C444D'
+      when 'cobalt', 'blue', 'navy', 'أزرق', 'bleu', 'blu', 'azul', 'blau'
+        assign swatch_value = '#1F42B5'
+      when 'sand', 'sandstone', 'strata', 'stone', 'beige', 'cream', 'ecru', 'رملي', 'بيج'
+        assign swatch_value = '#D4C7B4'
+      when 'white', 'ivory', 'monolith', 'أبيض', 'blanc', 'bianco', 'blanco', 'weiß'
+        assign swatch_value = '#F3F1EC'
+      when 'espresso', 'brown', 'بني', 'marron', 'marrone', 'marrón', 'braun'
+        assign swatch_value = '#4A3428'
+      when 'red', 'crimson', 'أحمر', 'rouge', 'rosso', 'rojo', 'rot'
+        assign swatch_value = '#B82B14'
+    endcase
+  endif
+-%}
+<span
+  class="vq-swatch vq-swatch--{{ size | default: 'md' }}{% if swatch_value == blank %} vq-swatch--empty{% endif %}"
+  {% if swatch_value != blank %}style="--vq-swatch: {{ swatch_value }};"{% endif %}
+  aria-hidden="true"
+></span>

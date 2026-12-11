@@ -1,0 +1,85 @@
+{%- comment -%}
+  Shopify Markets Language & Country/Currency selector using native localization form.
+  Parameters:
+    - id_prefix: Unique string prefix for form IDs
+    - show_language: Boolean
+    - show_country: Boolean
+{%- endcomment -%}
+{%- liquid
+  assign show_lang = show_language | default: true
+  assign show_ctry = show_country | default: true
+  assign has_languages = false
+  if localization.available_languages.size > 1 and show_lang
+    assign has_languages = true
+  endif
+  assign has_countries = false
+  if localization.available_countries.size > 1 and show_ctry
+    assign has_countries = true
+  endif
+-%}
+
+{%- if has_languages or has_countries -%}
+  <div class="vq-localization">
+    {%- if has_countries -%}
+      {%- assign country_form_id = id_prefix | append: '-CountryForm' -%}
+      {%- form 'localization', id: country_form_id, class: 'vq-localization__form' -%}
+        <label class="vq-sr-only" for="{{ country_form_id }}-select">
+          {{ 'localization.country_label' | t }}
+        </label>
+        <div class="vq-select-wrap">
+          {%- render 'icon', name: 'globe', size: 14 -%}
+          <select
+            id="{{ country_form_id }}-select"
+            name="country_code"
+            class="vq-localization__select"
+            data-vq-localization-select
+          >
+            {%- for country in localization.available_countries -%}
+              <option
+                value="{{ country.iso_code }}"
+                {% if country.iso_code == localization.country.iso_code %}selected{% endif %}
+              >
+                {{ country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol }})
+              </option>
+            {%- endfor -%}
+          </select>
+          {%- render 'icon', name: 'chevron-down', size: 12 -%}
+        </div>
+        <noscript>
+          <button type="submit" class="vq-btn vq-btn--sm">{{ 'localization.update_country' | t }}</button>
+        </noscript>
+      {%- endform -%}
+    {%- endif -%}
+
+    {%- if has_languages -%}
+      {%- assign lang_form_id = id_prefix | append: '-LanguageForm' -%}
+      {%- form 'localization', id: lang_form_id, class: 'vq-localization__form' -%}
+        <label class="vq-sr-only" for="{{ lang_form_id }}-select">
+          {{ 'localization.language_label' | t }}
+        </label>
+        <div class="vq-select-wrap">
+          <select
+            id="{{ lang_form_id }}-select"
+            name="locale_code"
+            class="vq-localization__select"
+            data-vq-localization-select
+          >
+            {%- for language in localization.available_languages -%}
+              <option
+                value="{{ language.iso_code }}"
+                lang="{{ language.iso_code }}"
+                {% if language.iso_code == localization.language.iso_code %}selected{% endif %}
+              >
+                {{ language.endonym_name | capitalize }}
+              </option>
+            {%- endfor -%}
+          </select>
+          {%- render 'icon', name: 'chevron-down', size: 12 -%}
+        </div>
+        <noscript>
+          <button type="submit" class="vq-btn vq-btn--sm">{{ 'localization.update_language' | t }}</button>
+        </noscript>
+      {%- endform -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

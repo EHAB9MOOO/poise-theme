@@ -1,0 +1,143 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="vq-section color-{{ section.settings.color_scheme }}"
+  id="ProductGridContainer"
+  data-id="{{ section.id }}"
+>
+  <div class="vq-container">
+    {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+      {%- render 'facets',
+        results: collection,
+        enable_filtering: section.settings.enable_filtering,
+        enable_sorting: section.settings.enable_sorting
+      -%}
+    {%- endif -%}
+
+    <div class="vq-density-bar" role="group" aria-label="{{ 'products.facets.grid_density' | t }}">
+      <button type="button" class="vq-density-btn{% if section.settings.columns_desktop == 2 %} is-active{% endif %}" data-vq-grid-cols="2" aria-pressed="{% if section.settings.columns_desktop == 2 %}true{% else %}false{% endif %}">2</button>
+      <button type="button" class="vq-density-btn{% if section.settings.columns_desktop == 3 %} is-active{% endif %}" data-vq-grid-cols="3" aria-pressed="{% if section.settings.columns_desktop == 3 %}true{% else %}false{% endif %}">3</button>
+      <button type="button" class="vq-density-btn{% if section.settings.columns_desktop == 4 %} is-active{% endif %}" data-vq-grid-cols="4" aria-pressed="{% if section.settings.columns_desktop == 4 %}true{% else %}false{% endif %}">4</button>
+    </div>
+
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {%- if collection.products.size == 0 -%}
+        <div class="vq-empty-state">
+          <p class="vq-empty-state__title">{{ 'sections.collection_template.empty' | t }}</p>
+          <a href="{{ collection.url }}" class="vq-btn vq-btn--secondary">
+            {{ 'products.facets.clear_all' | t }}
+          </a>
+        </div>
+      {%- else -%}
+        <div
+          id="product-grid"
+          data-id="{{ section.id }}"
+          class="vq-product-grid vq-product-grid--{{ section.settings.columns_desktop }}"
+        >
+          {%- for product in collection.products -%}
+            {%- assign lazy = true -%}
+            {%- if forloop.index <= 4 -%}{%- assign lazy = false -%}{%- endif -%}
+            {%- render 'product-card',
+              card_product: product,
+              show_vendor: section.settings.show_vendor,
+              show_quick_add: section.settings.show_quick_add,
+              lazy_load: lazy
+            -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if paginate.pages > 1 -%}
+          {%- render 'pagination', paginate: paginate -%}
+        {%- endif -%}
+
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "CollectionPage",
+            "name": {{ collection.title | json }},
+            "url": {{ request.origin | append: collection.url | json }},
+            {%- if collection.description != blank -%}
+              "description": {{ collection.description | strip_html | strip | truncate: 500 | json }},
+            {%- endif -%}
+            "isPartOf": { "@id": {{ request.origin | append: '/#website' | json }} },
+            "mainEntity": {
+              "@type": "ItemList",
+              "numberOfItems": {{ collection.products_count | json }},
+              "itemListElement": [
+                {%- for product in collection.products -%}
+                  {
+                    "@type": "ListItem",
+                    "position": {{ paginate.current_offset | plus: forloop.index }},
+                    "url": {{ request.origin | append: product.url | json }},
+                    "name": {{ product.title | json }}
+                    {%- if product.featured_media != blank -%},
+                    "image": {{ product.featured_media.preview_image | image_url: width: 900 | prepend: 'https:' | json }}
+                    {%- endif -%}
+                  }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }
+          }
+        </script>
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection_product_grid.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 8,
+      "max": 36,
+      "step": 4,
+      "default": 16,
+      "label": "t:sections.main_collection_product_grid.settings.products_per_page.label"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 4,
+      "step": 1,
+      "default": 4,
+      "label": "t:sections.main_collection_product_grid.settings.columns_desktop.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main_collection_product_grid.settings.enable_filtering.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main_collection_product_grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": true,
+      "label": "t:sections.all.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "default": true,
+      "label": "t:sections.all.show_quick_add.label"
+    }
+  ]
+}
+{% endschema %}

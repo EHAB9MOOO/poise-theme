@@ -1,0 +1,1208 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings_schema": {
+    "logo": {
+      "name": "اسم البراند والشعار والأيقونة",
+      "settings": {
+        "brand_name": {
+          "label": "اسم العلامة التجارية المعروض",
+          "info": "يحدّث الاسم تلقائياً في الهيدر والفوتر وحقوق النشر وصفحات الدخول. يستخدم اسم متجر شوبيفاي إن تُرك فارغاً."
+        },
+        "logo_image": {
+          "label": "الشعار الأساسي (للهيدر والخلفيات الفاتحة)",
+          "info": "يُفضّل رفع صورة PNG أو SVG بخلفية شفافة."
+        },
+        "logo_inverted": {
+          "label": "الشعار الفاتح (للفوتر والوضع الليلي)",
+          "info": "يظهر تلقائياً في الفوتر الداكن وصفحة الدخول وعند تفعيل الوضع الليلي."
+        },
+        "invert_logo_on_dark": {
+          "label": "عكس لون الشعار تلقائياً للون الأبيض في الخلفيات الداكنة (إن لم ترفع شعاراً فاتحاً)"
+        },
+        "logo_width": {
+          "label": "عرض شعار الهيدر على الكمبيوتر"
+        },
+        "logo_width_mobile": {
+          "label": "عرض شعار الهيدر على الموبايل"
+        },
+        "footer_logo_width": {
+          "label": "عرض الشعار في الفوتر"
+        },
+        "favicon": {
+          "label": "أيقونة المتصفح (Favicon)",
+          "info": "يتم تحجيمها إلى 32 × 32 بكسل."
+        }
+      }
+    },
+    "colors": {
+      "name": "الألوان",
+      "settings": {
+        "background": {
+          "label": "الخلفية"
+        },
+        "background_gradient": {
+          "label": "تدرج الخلفية"
+        },
+        "text": {
+          "label": "النص"
+        },
+        "text_muted": {
+          "label": "النص الثانوي"
+        },
+        "button": {
+          "label": "خلفية الزر"
+        },
+        "button_label": {
+          "label": "نص الزر"
+        },
+        "accent": {
+          "label": "اللون المميز"
+        },
+        "border": {
+          "label": "الحدود"
+        }
+      }
+    },
+    "typography": {
+      "name": "الخطوط",
+      "settings": {
+        "header_headings": {
+          "content": "العناوين"
+        },
+        "type_header_font": {
+          "label": "خط العناوين",
+          "info": "من مكتبة خطوط Shopify الرسمية."
+        },
+        "heading_scale": {
+          "label": "مقياس حجم العناوين"
+        },
+        "header_body": {
+          "content": "النصوص"
+        },
+        "type_body_font": {
+          "label": "خط النصوص",
+          "info": "من مكتبة خطوط Shopify الرسمية."
+        },
+        "body_scale": {
+          "label": "مقياس حجم النصوص"
+        }
+      }
+    },
+    "layout": {
+      "name": "التخطيط والحركة",
+      "settings": {
+        "page_width": {
+          "label": "عرض الصفحة"
+        },
+        "spacing_sections": {
+          "label": "المسافة بين الأقسام"
+        },
+        "enable_motion": {
+          "label": "تفعيل أنيميشن العرض",
+          "info": "يحترم دائمًا إعدادات تقليل الحركة لدى الزائر."
+        },
+        "default_color_mode": {
+          "label": "الوضع اللوني الافتراضي عند فتح الموقع",
+          "info": "يبدأ كل زائر جديد بهذا الوضع بغض النظر عن إعدادات جهازه.",
+          "options": {
+            "light": "الوضع النهاري الفاتح",
+            "dark": "الوضع الليلي الداكن"
+          }
+        },
+        "enable_color_mode_toggle": {
+          "label": "إظهار زر تبديل الوضع الفاتح والداكن",
+          "info": "يعرض مفتاح الشمس والقمر في الهيدر ويحفظ اختيار كل زائر تلقائيًا."
+        },
+        "enable_kinetic_headings": {
+          "label": "تفعيل الظهور الحركي للعناوين"
+        },
+        "enable_studio_glare": {
+          "label": "تفعيل الإضاءة الانعكاسية على البطاقات"
+        },
+        "enable_magnetic_buttons": {
+          "label": "تفعيل الاستجابة المغناطيسية للأزرار"
+        },
+        "enable_stage_reticle": {
+          "label": "تفعيل مؤشر القياس على المنصات"
+        }
+      }
+    },
+    "cart": {
+      "name": "حقيبة التسوق",
+      "settings": {
+        "cart_type": {
+          "label": "نوع الحقيبة",
+          "drawer": {
+            "label": "درج جانبي منزلق"
+          },
+          "page": {
+            "label": "صفحة سلة مستقلة"
+          }
+        },
+        "show_vendor": {
+          "label": "إظهار العلامة التجارية"
+        },
+        "show_cart_note": {
+          "label": "تفعيل ملاحظة الطلب"
+        },
+        "show_accelerated_checkout": {
+          "label": "إظهار أزرار الدفع السريع"
+        },
+        "free_shipping_threshold": {
+          "label": "الحد الأدنى للشحن المجاني",
+          "info": "أدخل المبلغ بالوحدات الكاملة لعملة المتجر الأساسية (مثل 250 مقابل $250). اجعله 0 لتعطيل الميزة بالكامل لكل العملات بما فيها الحدود المخصصة."
+        },
+        "free_shipping_currency_thresholds": {
+          "label": "حدود الشحن حسب العملة (Shopify Markets)",
+          "info": "تخصيص اختياري مفصول بفواصل بصيغة ISO:amount لعملات Markets (مثل EUR:230, GBP:200, SAR:950, EGP:12000). تُخفى المسطرة للعملات غير المحددة."
+        }
+      }
+    },
+    "search": {
+      "name": "البحث",
+      "settings": {
+        "predictive_search_enabled": {
+          "label": "تفعيل البحث الفوري"
+        },
+        "predictive_search_show_vendor": {
+          "label": "إظهار العلامة في الاقتراحات"
+        },
+        "predictive_search_show_price": {
+          "label": "إظهار السعر في الاقتراحات"
+        }
+      }
+    },
+    "social_media": {
+      "name": "التواصل الاجتماعي",
+      "settings": {
+        "social_instagram_link": {
+          "label": "رابط Instagram"
+        },
+        "social_tiktok_link": {
+          "label": "رابط TikTok"
+        },
+        "social_pinterest_link": {
+          "label": "رابط Pinterest"
+        },
+        "social_youtube_link": {
+          "label": "رابط YouTube"
+        },
+        "social_x_link": {
+          "label": "رابط X"
+        },
+        "social_facebook_link": {
+          "label": "رابط Facebook"
+        }
+      }
+    },
+    "currency_format": {
+      "name": "تنسيق العملة",
+      "settings": {
+        "currency_code_enabled": {
+          "label": "إظهار رمز العملة"
+        }
+      }
+    },
+    "seo": {
+      "name": "تحسين محركات البحث والذكاء الاصطناعي (SEO / AEO / GEO)",
+      "settings": {
+        "seo_brand_tagline": {
+          "label": "شعار البراند اللفظي / التخصص",
+          "info": "يُدمج في بيانات Organization المهيكلة ووصف الصفحات الاحتياطي."
+        },
+        "seo_brand_description": {
+          "label": "الملخص التعريفي المعتمد للبراند (لمحركات البحث والذكاء الاصطناعي)",
+          "info": "وصف دقيق وموجز لهوية متجرك ليتم اعتماده في Google وChatGPT وPerplexity وGemini."
+        },
+        "seo_knows_about": {
+          "label": "مجالات التخصص (مفصولة بفواصل)",
+          "info": "تُغذي خاصية knowsAbout في Schema.org لتصنيف تخصص منتجاتك بدقة."
+        },
+        "seo_contact_email": {
+          "label": "البريد الرسمي لخدمة العملاء (Schema ContactPoint)"
+        },
+        "seo_return_days": {
+          "label": "مدة الاسترجاع بالأيام (بيانات Google Shopping)",
+          "info": "تُضيف سياسة الاسترجاع المهيكلة لعروض المنتجات. اجعلها 0 لإخفائها."
+        },
+        "seo_allow_ai_crawlers": {
+          "label": "السماح لعناكب محركات الذكاء الاصطناعي (ChatGPT, Perplexity, Claude, Gemini)",
+          "info": "يتحكم في قواعد فهرسة المتجر داخل robots.txt مع إبقاء السلة والحسابات محمية."
+        }
+      }
+    }
+  },
+  "sections": {
+    "poise_popup": {
+      "name": "نافذة POISE المنبثقة",
+      "settings": {
+        "show_popup": {
+          "label": "إظهار الـ Popup (تشغيل / إيقاف)",
+          "info": "مغلق افتراضيًا — فعّله من هنا لما تكون جاهز"
+        },
+        "brand_name": {
+          "label": "اسم البراند في الـ Popup",
+          "info": "الاسم اللي بيظهر فوق العنوان — غيّره من هنا من غير ما تمس الكود"
+        },
+        "popup_heading": {
+          "label": "العنوان (عربي)"
+        },
+        "popup_heading_en": {
+          "label": "العنوان (إنجليزي)"
+        },
+        "popup_subheading": {
+          "label": "النص (عربي)"
+        },
+        "popup_subheading_en": {
+          "label": "النص (إنجليزي)"
+        },
+        "popup_image": {
+          "label": "صورة الـ Popup (كمبيوتر)",
+          "info": "المقاس المثالي 840×560 للعرض (3:2)، و840×1050 للطول وعلى الجنب (4:5) — الصورة بتتقص تلقائيًا على مقاس الشكل المختار"
+        },
+        "popup_image_mobile": {
+          "label": "صورة الـ Popup (موبايل)",
+          "info": "المقاس المثالي 720×480 للعرض (3:2)، و720×900 للطول (4:5) — لو سيبتها فاضية، صورة الكمبيوتر هتظهر على الموبايل برضو"
+        },
+        "image_layout": {
+          "label": "شكل الصورة في الـ Popup",
+          "info": "صاحب المتجر يختار الشكل من هنا — الصورة بالطول بتطوّل الكارت، وعلى الجنب بتوسّعه",
+          "options": {
+            "landscape": "بالعرض فوق العنوان (3:2)",
+            "portrait": "بالطول فوق العنوان (4:5)",
+            "split": "صورة على الجنب والمحتوى جنبها"
+          }
+        },
+        "show_email": {
+          "label": "إظهار حقل الإيميل (اشتراك في النشرة)"
+        },
+        "email_placeholder": {
+          "label": "نص حقل البريد (عربي)"
+        },
+        "email_placeholder_en": {
+          "label": "نص حقل البريد (إنجليزي)"
+        },
+        "button_label": {
+          "label": "نص الزر (عربي)"
+        },
+        "button_label_en": {
+          "label": "نص الزر (إنجليزي)"
+        },
+        "button_link": {
+          "label": "رابط الزر (لما حقل الإيميل يكون مخفي)",
+          "info": "لو حقل الإيميل مخفي، الزر ده هيودي للرابط ده"
+        },
+        "discount_code": {
+          "label": "كود خصم (اختياري)",
+          "info": "لو حطيت كود هيظهر كشارة قابلة للنسخ — سيبه فاضي لو مفيش كود"
+        },
+        "delay_seconds": {
+          "label": "التأخير قبل الظهور (ثواني)"
+        },
+        "show_every_days": {
+          "label": "يظهر مرة كل (يوم)",
+          "info": "لو «إظهار في كل زيارة» متعلم، الرقم ده مش هيتطبق"
+        },
+        "show_every_visit": {
+          "label": "إظهار في كل زيارة",
+          "info": "لو متعلم، الـ Popup هيظهر للزائر كل مرة يفتح الموقع (بعد التأخير) بدل مرة كل 30 يوم"
+        }
+      }
+    },
+    "all": {
+      "enable_section": {
+        "label": "إظهار هذا القسم"
+      },
+      "edition": {
+        "label": "إصدار تصميم القسم",
+        "atelier": "إصدار الأتيليه (Atelier)",
+        "classic": "الإصدار الكلاسيكي (Classic)"
+      },
+      "color_scheme": {
+        "label": "نظام الألوان"
+      },
+      "show_vendor": {
+        "label": "إظهار العلامة"
+      },
+      "show_quick_add": {
+        "label": "تفعيل الإضافة السريعة"
+      }
+    },
+    "header_group": {
+      "name": "الهيدر"
+    },
+    "footer_group": {
+      "name": "التذييل"
+    },
+    "announcement_bar": {
+      "name": "شريط الإعلانات",
+      "settings": {
+        "show_bar": {
+          "label": "إظهار شريط الإعلانات"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "إعلان",
+          "settings": {
+            "text": {
+              "label": "النص",
+              "info": "اتركه فارغاً لعرض رسالة حد الشحن المجاني تلقائياً حسب اللغة والعملة، أو استخدم [threshold] داخل نص مخصص."
+            },
+            "link": {
+              "label": "الرابط"
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "name": "الهيدر",
+      "settings": {
+        "menu": {
+          "label": "قائمة التنقل"
+        },
+        "enable_mega_menu": {
+          "label": "تفعيل القائمة العملاقة المصورة"
+        },
+        "sticky_header": {
+          "label": "تثبيت الهيدر عند التمرير"
+        },
+        "enable_search": {
+          "label": "إظهار زر البحث"
+        },
+        "enable_localization": {
+          "label": "إظهار محدد اللغة والعملة في القائمة"
+        }
+      },
+      "blocks": {
+        "mega_promo": {
+          "name": "بطاقات القائمة العملاقة",
+          "settings": {
+            "promo_1_image": { "label": "صورة البطاقة 1" },
+            "promo_1_eyebrow": { "label": "وسم البطاقة 1" },
+            "promo_1_heading": { "label": "عنوان البطاقة 1" },
+            "promo_1_link": { "label": "رابط البطاقة 1" },
+            "promo_2_image": { "label": "صورة البطاقة 2" },
+            "promo_2_eyebrow": { "label": "وسم البطاقة 2" },
+            "promo_2_heading": { "label": "عنوان البطاقة 2" },
+            "promo_2_link": { "label": "رابط البطاقة 2" }
+          }
+        }
+      }
+    },
+    "cart_drawer": {
+      "name": "درج الحقيبة"
+    },
+    "capsule_rail": {
+      "name": "خزانة الأتيليه المعلقة",
+      "presets": {
+        "name": "خزانة الأتيليه المعلقة"
+      },
+      "settings": {
+        "kicker": {
+          "label": "العنوان المصغر"
+        },
+        "kicker_extra": {
+          "label": "النص الإضافي للعنوان المصغر"
+        },
+        "heading": {
+          "label": "العنوان الرئيسي"
+        },
+        "subheading": {
+          "label": "العنوان الفرعي"
+        },
+        "intro_text": {
+          "label": "نص التوجيه"
+        },
+        "collection": {
+          "label": "المجموعة",
+          "info": "تُستخدم عند عدم إضافة بلوكات فردية."
+        },
+        "autoplay": {
+          "label": "تفعيل الحركة التلقائية الهادئة"
+        }
+      },
+      "blocks": {
+        "garment": {
+          "name": "قطعة ملابس",
+          "settings": {
+            "product": {
+              "label": "المنتج"
+            },
+            "side_image": {
+              "label": "صورة جانبية معلّقة",
+              "info": "صورة مفرّغة PNG/WebP للجانب. تعود للصورة الأولى إن تُركت فارغة."
+            },
+            "front_image": {
+              "label": "صورة أمامية معلّقة"
+            },
+            "back_image": {
+              "label": "صورة خلفية معلّقة (اختياري)"
+            },
+            "is_tee": {
+              "label": "استخدام نسب تعليق التيشيرت"
+            }
+          }
+        }
+      }
+    },
+    "runway": {
+      "name": "منصة الإطلالات",
+      "presets": {
+        "name": "منصة الإطلالات"
+      },
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "subheading": {
+          "label": "الوصف"
+        },
+        "desktop_style": {
+          "label": "نمط العرض على الكمبيوتر"
+        },
+        "mobile_style": {
+          "label": "نمط العرض على الهاتف"
+        },
+        "style": {
+          "ring": "حلقة ثلاثية الأبعاد",
+          "cinema": "صف سينمائي",
+          "classic": "مسار كلاسيكي"
+        },
+        "walk_feel": {
+          "label": "إحساس الحركة"
+        },
+        "feel": {
+          "soft": "ناعم",
+          "balanced": "متوازن",
+          "snappy": "سريع"
+        },
+        "depth_blur": {
+          "label": "تضبيب العمق"
+        },
+        "motion_blur": {
+          "label": "تضبيب الحركة"
+        },
+        "autoplay": {
+          "label": "تشغيل تلقائي للإطلالات"
+        },
+        "autoplay_speed": {
+          "label": "عدد الثواني لكل إطلالة"
+        },
+        "after_add": {
+          "label": "بعد الإضافة للحقيبة",
+          "drawer": "فتح درج الحقيبة",
+          "stay": "البقاء على المنصة"
+        },
+        "bundle_discount": {
+          "label": "نسبة خصم الباقة المعروضة (%)",
+          "info": "ملصق توضيحي يطابق خصم Shopify التلقائي."
+        }
+      },
+      "blocks": {
+        "look": {
+          "name": "إطلالة",
+          "settings": {
+            "title": {
+              "label": "اسم الإطلالة"
+            },
+            "model_image": {
+              "label": "صورة العارض المفرّغة",
+              "info": "صورة كاملة بخلفية شفافة WebP/PNG."
+            },
+            "product_1": {
+              "label": "القطعة 1"
+            },
+            "pin_1_x": {
+              "label": "موضع دبوس 1 أفقيًا"
+            },
+            "pin_1_y": {
+              "label": "موضع دبوس 1 عموديًا"
+            },
+            "product_2": {
+              "label": "القطعة 2"
+            },
+            "pin_2_x": {
+              "label": "موضع دبوس 2 أفقيًا"
+            },
+            "pin_2_y": {
+              "label": "موضع دبوس 2 عموديًا"
+            },
+            "product_3": {
+              "label": "القطعة 3"
+            },
+            "pin_3_x": {
+              "label": "موضع دبوس 3 أفقيًا"
+            },
+            "pin_3_y": {
+              "label": "موضع دبوس 3 عموديًا"
+            },
+            "header_colorways": {
+              "content": "أزرار تبديل الألوان والقطع على العارض (اختياري)"
+            },
+            "swatch_1_color": {
+              "label": "لون الزر الأساسي"
+            },
+            "swatch_1_label": {
+              "label": "اسم اللون أو الإطلالة الأساسية"
+            },
+            "header_alt_2": {
+              "content": "الزر البديل 2 (اختياري)"
+            },
+            "alt_2_image": {
+              "label": "صورة العارض للإطلالة 2",
+              "info": "صورة نفس العارض وهو يرتدي اللون أو القطعة البديلة (شفافة WebP/PNG)."
+            },
+            "alt_2_color": {
+              "label": "لون الزر 2"
+            },
+            "alt_2_label": {
+              "label": "اسم اللون 2"
+            },
+            "alt_2_product": {
+              "label": "منتج القطعة الأولى للون 2",
+              "info": "يستبدل بطاقة القطعة 1 والدبوس وسعر الطقم تلقائياً عند اختيار هذا اللون."
+            },
+            "header_alt_3": {
+              "content": "الزر البديل 3 (اختياري)"
+            },
+            "alt_3_image": {
+              "label": "صورة العارض للإطلالة 3"
+            },
+            "alt_3_color": {
+              "label": "لون الزر 3"
+            },
+            "alt_3_label": {
+              "label": "اسم اللون 3"
+            },
+            "alt_3_product": {
+              "label": "منتج القطعة الأولى للون 3"
+            },
+            "header_alt_4": {
+              "content": "الزر البديل 4 (اختياري)"
+            },
+            "alt_4_image": {
+              "label": "صورة العارض للإطلالة 4"
+            },
+            "alt_4_color": {
+              "label": "لون الزر 4"
+            },
+            "alt_4_label": {
+              "label": "اسم اللون 4"
+            },
+            "alt_4_product": {
+              "label": "منتج القطعة الأولى للون 4"
+            }
+          }
+        }
+      }
+    },
+    "footwear_orbit": {
+      "name": "منصة المدار النحتي",
+      "presets": {
+        "name": "منصة المدار النحتي"
+      },
+      "settings": {
+        "heading": {
+          "label": "اسم القسم"
+        },
+        "kicker": {
+          "label": "عنوان نافذة التفاصيل"
+        },
+        "collection": {
+          "label": "مجموعة الأحذية",
+          "info": "تُستخدم عند عدم إضافة بلوكات فردية."
+        },
+        "autoplay": {
+          "label": "تشغيل تلقائي للمدار"
+        }
+      },
+      "blocks": {
+        "footwear": {
+          "name": "قطعة حذاء",
+          "settings": {
+            "product": {
+              "label": "المنتج"
+            },
+            "cutout_image": {
+              "label": "صورة جانبية مفرّغة",
+              "info": "صورة جانبية 1000×570 متجهة لليسار."
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "name": "التذييل",
+      "settings": {
+        "show_newsletter": {
+          "label": "إظهار النشرة البريدية"
+        },
+        "newsletter_kicker": {
+          "label": "العنوان المصغر للنشرة"
+        },
+        "newsletter_heading": {
+          "label": "عنوان النشرة"
+        },
+        "newsletter_description": {
+          "label": "وصف النشرة"
+        },
+        "footer_logo": {
+          "label": "شعار مخصص للفوتر فقط (اختياري)"
+        },
+        "show_social": {
+          "label": "إظهار قنوات التواصل الاجتماعي"
+        },
+        "show_instagram": {
+          "label": "إظهار إنستغرام (Instagram)"
+        },
+        "show_tiktok": {
+          "label": "إظهار تيك توك (TikTok)"
+        },
+        "show_facebook": {
+          "label": "إظهار فيسبوك (Facebook)"
+        },
+        "show_pinterest": {
+          "label": "إظهار بينتيريست (Pinterest)"
+        },
+        "show_youtube": {
+          "label": "إظهار يوتيوب (YouTube)"
+        },
+        "show_x": {
+          "label": "إظهار إكس (X)"
+        },
+        "show_column_headings": {
+          "label": "إظهار عناوين أعمدة الروابط"
+        },
+        "contact_label": {
+          "label": "نص زر التواصل"
+        },
+        "contact_url": {
+          "label": "رابط زر التواصل (اختياري)"
+        },
+        "show_pillars": {
+          "label": "إظهار ركائز خدمة الأتيليه"
+        },
+        "show_monument": {
+          "label": "إظهار توقيع العلامة المعماري"
+        },
+        "monument_text": {
+          "label": "نص التوقيع المعماري",
+          "info": "يستخدم اسم المتجر إن تُرك فارغًا."
+        },
+        "monument_subtext": {
+          "label": "النص الفرعي للتوقيع"
+        },
+        "show_localization": {
+          "label": "إظهار محدد اللغة والعملة"
+        },
+        "show_policies": {
+          "label": "إظهار سياسات المتجر"
+        },
+        "show_payment_icons": {
+          "label": "إظهار أيقونات الدفع"
+        },
+        "show_back_to_top": {
+          "label": "إظهار زر العودة للأعلى"
+        }
+      },
+      "blocks": {
+        "link_list": {
+          "name": "عمود قائمة",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "menu": {
+              "label": "القائمة"
+            }
+          }
+        },
+        "brand_info": {
+          "name": "معلومات العلامة",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "description": {
+              "label": "الوصف"
+            },
+            "contact_email": {
+              "label": "بريد التواصل المباشر"
+            }
+          }
+        }
+      }
+    },
+    "main_product": {
+      "name": "تفاصيل المنتج",
+      "blocks": {
+        "vendor": {
+          "name": "العلامة التجارية"
+        },
+        "title": {
+          "name": "الاسم"
+        },
+        "price": {
+          "name": "السعر والتقسيط"
+        },
+        "sku": {
+          "name": "الرمز SKU"
+        },
+        "variant_picker": {
+          "name": "محدد الخيارات"
+        },
+        "quantity_selector": {
+          "name": "محدد الكمية"
+        },
+        "buy_buttons": {
+          "name": "أزرار الشراء",
+          "settings": {
+            "show_dynamic_checkout": {
+              "label": "إظهار أزرار الدفع السريع"
+            },
+            "show_gift_card_recipient": {
+              "label": "عرض نموذج إهداء بطاقة الهدية"
+            }
+          }
+        },
+        "pickup_availability": {
+          "name": "الاستلام من الفرع"
+        },
+        "description": {
+          "name": "الوصف"
+        },
+        "collapsible_tab": {
+          "name": "قسم قابل للطي",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "content": {
+              "label": "المحتوى"
+            },
+            "page": {
+              "label": "محتوى من صفحة"
+            }
+          }
+        },
+        "share": {
+          "name": "مشاركة"
+        },
+        "size_guide": {
+          "name": "دليل المقاسات والقصّة",
+          "settings": {
+            "label": {
+              "label": "نص الزر"
+            },
+            "page": {
+              "label": "صفحة دليل مقاسات مخصصة"
+            }
+          }
+        },
+        "complementary": {
+          "name": "المنتجات المكمّلة",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            },
+            "products_to_show": {
+              "label": "أقصى عدد للمنتجات"
+            }
+          }
+        },
+        "inventory_status": {
+          "name": "حالة المخزون",
+          "settings": {
+            "threshold": { "label": "حد المخزون المنخفض" }
+          }
+        },
+        "atelier_commitments": {
+          "name": "ضمانات الدار",
+          "settings": {
+            "item_1": { "label": "نص الميزة الأولى 01" },
+            "item_2": { "label": "نص الميزة الثانية 02" },
+            "item_3": { "label": "نص الميزة الثالثة 03" }
+          }
+        }
+      },
+      "settings": {
+        "enable_zoom": {
+          "label": "تفعيل تكبير معرض الصور بملء الشاشة"
+        },
+        "enable_sticky_bar": {
+          "label": "تفعيل شريط الإضافة الثابت على الهاتف"
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "منتجات مقترحة",
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        },
+        "products_to_show": {
+          "label": "الحد الأقصى للقطع"
+        }
+      }
+    },
+    "main_collection_banner": {
+      "name": "رأس المجموعة",
+      "settings": {
+        "show_description": {
+          "label": "إظهار وصف المجموعة"
+        },
+        "show_image": {
+          "label": "إظهار صورة المجموعة"
+        }
+      }
+    },
+    "main_collection_product_grid": {
+      "name": "شبكة منتجات المجموعة",
+      "settings": {
+        "products_per_page": {
+          "label": "عدد المنتجات بالصفحة"
+        },
+        "columns_desktop": {
+          "label": "عدد الأعمدة على الكمبيوتر"
+        },
+        "enable_filtering": {
+          "label": "تفعيل التصفية"
+        },
+        "enable_sorting": {
+          "label": "تفعيل الترتيب"
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "قائمة المجموعات",
+      "settings": {
+        "title": {
+          "label": "العنوان"
+        }
+      }
+    },
+    "main_search": {
+      "name": "نتائج البحث"
+    },
+    "main_cart": {
+      "name": "عناصر الحقيبة"
+    },
+    "featured_collection": {
+      "name": "مجموعة مميزة",
+      "presets": {
+        "name": "مجموعة مميزة"
+      },
+      "settings": {
+        "kicker": {
+          "label": "عنوان مصغر"
+        },
+        "heading": {
+          "label": "العنوان"
+        },
+        "collection": {
+          "label": "المجموعة"
+        },
+        "products_to_show": {
+          "label": "الحد الأقصى للقطع"
+        },
+        "show_view_all": {
+          "label": "إظهار رابط عرض الكل"
+        }
+      }
+    },
+    "editorial_banner": {
+      "name": "بانر تحريري مقسّم",
+      "presets": {
+        "name": "بانر تحريري مقسّم"
+      },
+      "settings": {
+        "layout": {
+          "label": "موضع الصورة",
+          "image_first": "الصورة أولًا",
+          "image_last": "الصورة ثانيًا"
+        },
+        "image": {
+          "label": "الصورة"
+        },
+        "kicker": {
+          "label": "عنوان مصغر"
+        },
+        "heading": {
+          "label": "العنوان"
+        },
+        "body": {
+          "label": "النص"
+        },
+        "button_label": {
+          "label": "نص الزر"
+        },
+        "button_link": {
+          "label": "رابط الزر"
+        }
+      }
+    },
+    "rich_text": {
+      "name": "نص منسق",
+      "presets": {
+        "name": "نص منسق"
+      },
+      "settings": {
+        "alignment": {
+          "label": "المحاذاة",
+          "start": "بداية السطر",
+          "center": "توسيط"
+        }
+      },
+      "blocks": {
+        "heading": {
+          "name": "عنوان",
+          "settings": {
+            "heading": {
+              "label": "العنوان"
+            }
+          }
+        },
+        "text": {
+          "name": "نص",
+          "settings": {
+            "text": {
+              "label": "المحتوى"
+            }
+          }
+        },
+        "button": {
+          "name": "زر",
+          "settings": {
+            "label": {
+              "label": "النص"
+            },
+            "link": {
+              "label": "الرابط"
+            }
+          }
+        }
+      }
+    },
+    "main_page": {
+      "name": "محتوى الصفحة"
+    },
+    "contact_form": {
+      "name": "نموذج التواصل",
+      "presets": {
+        "name": "نموذج التواصل"
+      },
+      "settings": {
+        "heading": {
+          "label": "العنوان"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "مقالات المدونة"
+    },
+    "main_article": {
+      "name": "محتوى المقال"
+    },
+    "main_404": {
+      "name": "صفحة 404"
+    },
+    "main_password": {
+      "name": "صفحة كلمة المرور",
+      "settings": {
+        "background_image": { "label": "صورة الخلفية" },
+        "heading": { "label": "عنوان مخصص" },
+        "subheading": { "label": "رسالة مخصصة" },
+        "show_newsletter": { "label": "إظهار نموذج الاشتراك عند الافتتاح" }
+      }
+    },
+    "main_auth": {
+      "settings": {
+        "editorial_image": {
+          "label": "صورة العرض التحريري"
+        },
+        "image_position": {
+          "label": "موضع لوحة العرض (ديسكتوب)",
+          "start": "البداية (يمين في العربي)",
+          "end": "النهاية (يسار في العربي)"
+        },
+        "showcase_eyebrow": {
+          "label": "عنوان فرعي أعلى اللوحة (اختياري)"
+        },
+        "showcase_heading": {
+          "label": "عنوان لوحة العرض (اختياري)"
+        },
+        "showcase_text": {
+          "label": "وصف لوحة العرض (اختياري)"
+        }
+      }
+    },
+    "main_login": {
+      "name": "تسجيل دخول العميل"
+    },
+    "main_register": {
+      "name": "تسجيل حساب عميل"
+    },
+    "main_account": {
+      "name": "حساب العميل"
+    },
+    "main_order": {
+      "name": "تفاصيل طلب العميل"
+    },
+    "main_addresses": {
+      "name": "عناوين العميل"
+    },
+    "main_reset_password": {
+      "name": "إعادة تعيين كلمة المرور"
+    },
+    "main_activate_account": {
+      "name": "تفعيل الحساب"
+    },
+    "atelier_departments": {
+      "name": "فهرس أقسام الدار",
+      "presets": {
+        "name": "فهرس أقسام الدار"
+      },
+      "settings": {
+        "kicker": { "label": "عنوان مصغر" },
+        "heading": { "label": "العنوان الرئيسي" }
+      },
+      "blocks": {
+        "department": {
+          "name": "قسم",
+          "settings": {
+            "title": { "label": "اسم القسم" },
+            "subtitle": { "label": "الوصف المختصر" },
+            "collection": { "label": "المجموعة" },
+            "image": { "label": "صورة المعاينة" },
+            "link": { "label": "رابط مخصص" }
+          }
+        }
+      }
+    },
+    "atelier_craft": {
+      "name": "تشريح الخامات والحرفية",
+      "presets": {
+        "name": "تشريح الخامات والحرفية"
+      },
+      "settings": {
+        "image": { "label": "صورة التشريح" },
+        "kicker": { "label": "عنوان مصغر" },
+        "heading": { "label": "العنوان الرئيسي" },
+        "subheading": { "label": "الوصف" }
+      },
+      "blocks": {
+        "spec": {
+          "name": "مواصفة تفصيلية",
+          "settings": {
+            "title": { "label": "العنوان" },
+            "metric": { "label": "الرمز / المعيار" },
+            "text": { "label": "التفاصيل" },
+            "pos_x": { "label": "موضع النقطة أفقيًا" },
+            "pos_y": { "label": "موضع النقطة عموديًا" }
+          }
+        }
+      }
+    },
+    "atelier_marquee": {
+      "name": "شريط الدار المتحرك",
+      "presets": {
+        "name": "شريط الدار المتحرك"
+      },
+      "settings": {
+        "speed": { "label": "مدة الدورة" }
+      },
+      "blocks": {
+        "phrase": {
+          "name": "عنصر الشريط",
+          "settings": {
+            "text": { "label": "النص" }
+          }
+        }
+      }
+    },
+    "atelier_lookbook": {
+      "name": "أكورديون الكبسولة",
+      "presets": {
+        "name": "أكورديون الكبسولة"
+      },
+      "settings": {
+        "kicker": { "label": "عنوان تمهيدي" },
+        "heading": { "label": "العنوان" },
+        "subheading": { "label": "الوصف الفرعي" }
+      },
+      "blocks": {
+        "panel": {
+          "name": "لوحة عرض",
+          "settings": {
+            "title": { "label": "عنوان اللوحة" },
+            "tag": { "label": "وسم التصنيف" },
+            "product": { "label": "القطعة المميزة" },
+            "image": { "label": "صورة مخصصة" },
+            "link": { "label": "رابط مخصص" }
+          }
+        }
+      }
+    },
+    "atelier_video": {
+      "name": "فيلم الحملة",
+      "presets": { "name": "فيلم الحملة" },
+      "settings": {
+        "video": { "label": "فيديو" },
+        "cover_image": { "label": "صورة الغلاف" },
+        "kicker": { "label": "عنوان تمهيدي" },
+        "heading": { "label": "العنوان" },
+        "subheading": { "label": "الوصف الفرعي" },
+        "button_label": { "label": "نص الزر" },
+        "button_link": { "label": "رابط الزر" }
+      }
+    },
+    "atelier_collage": {
+      "name": "كولاج تسوقي",
+      "presets": { "name": "كولاج تسوقي" },
+      "settings": {
+        "kicker": { "label": "عنوان تمهيدي" },
+        "heading": { "label": "العنوان" }
+      },
+      "blocks": {
+        "tile": {
+          "name": "لوحة كولاج",
+          "settings": {
+            "product": { "label": "القطعة" },
+            "image": { "label": "صورة مخصصة" },
+            "tag": { "label": "وسم اللوحة" },
+            "heading": { "label": "عنوان مخصص" },
+            "link": { "label": "رابط مخصص" }
+          }
+        }
+      }
+    },
+    "atelier_care": {
+      "name": "العناية والشحن",
+      "presets": { "name": "العناية والشحن" },
+      "settings": {
+        "kicker": { "label": "عنوان تمهيدي" },
+        "heading": { "label": "العنوان" },
+        "subheading": { "label": "الوصف الفرعي" }
+      },
+      "blocks": {
+        "item": {
+          "name": "سؤال العناية",
+          "settings": {
+            "question": { "label": "السؤال" },
+            "answer": { "label": "الإجابة" }
+          }
+        }
+      }
+    }
+  }
+}

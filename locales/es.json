@@ -1,0 +1,560 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "meta": {
+      "tags": "Etiqueta \"{{ tags }}\"",
+      "page": "Pagina {{ page }}"
+    },
+    "breadcrumbs": {
+      "home": "Inicio"
+    },
+    "pagination": {
+      "label": "Paginacion",
+      "page": "Pagina {{ number }}",
+      "next": "Siguiente",
+      "previous": "Anterior"
+    },
+    "search": {
+      "search": "Buscar",
+      "placeholder": "Buscar prendas, calzado, colecciones",
+      "reset": "Limpiar"
+    },
+    "continue_shopping": "Seguir comprando",
+    "share": {
+      "share_label": "Compartir",
+      "copied": "Enlace copiado"
+    },
+    "password_page": {
+      "opening_soon": "Proxima apertura",
+      "login_form_password_label": "Contrasena",
+      "login_form_password_placeholder": "Introduce la contrasena",
+      "login_form_submit": "Entrar",
+      "login_form_error": "Contrasena incorrecta. Intentalo de nuevo."
+    },
+    "studio_switcher": {
+      "trigger": "Estudio",
+      "aria_open": "Abrir selector de Edición y Movimiento Studio",
+      "title": "Edición Studio y Movimiento",
+      "subtitle": "Vista previa exclusiva para el equipo en el editor de Shopify. Guarda en la barra lateral.",
+      "preset_atelier": "Todo Atelier",
+      "preset_classic": "Todo Clásico",
+      "group_editions": "Escaparates Doble Edición",
+      "group_sections": "Módulos Editoriales y Navegación",
+      "group_fx": "Efectos de Movimiento Couture",
+      "sec_rail": "Riel Cápsula",
+      "sec_runway": "Siluetas / Pasarela",
+      "sec_orbit": "Órbita Calzado",
+      "sec_footer": "Pie de página",
+      "sec_mega": "Megamenú Visual",
+      "sec_marquee": "Cinta Atelier",
+      "sec_depts": "Índice de Departamentos",
+      "sec_lookbook": "Lookbook Acordeón",
+      "sec_craft": "Anatomía de Materiales",
+      "sec_collage": "Collage Comprable",
+      "sec_care": "Cuidado y Envío",
+      "fx_kinetic": "Titulares Cinéticos",
+      "fx_glare": "Brillo de Estudio",
+      "fx_magnet": "Controles Magnéticos",
+      "fx_reticle": "Retícula en Escena",
+      "mode_atelier": "Atelier",
+      "mode_classic": "Clásico",
+      "mode_on": "Activo",
+      "mode_off": "Oculto"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "Ir al contenido",
+    "close": "Cerrar",
+    "loading": "Cargando...",
+    "breadcrumbs": "Ruta de navegacion",
+    "pause_autoplay": "Pausar reproduccion",
+    "resume_autoplay": "Reanudar reproduccion",
+    "toggle_autoplay": "Alternar reproduccion",
+    "toggle_color_mode": "Alternar modo oscuro"
+  },
+  "localization": {
+    "country_label": "Pais / moneda",
+    "language_label": "Idioma",
+    "update_country": "Actualizar pais",
+    "update_language": "Actualizar idioma"
+  },
+  "customer": {
+    "account_fallback": "Cuenta",
+    "log_in": "Iniciar sesion",
+    "log_out": "Cerrar sesión",
+    "account": {
+      "title": "Cuenta",
+      "details": "Detalles de la cuenta",
+      "view_addresses": "Ver direcciones",
+      "return": "Volver a la cuenta"
+    },
+    "orders": {
+      "title": "Historial de pedidos",
+      "order_number": "Pedido",
+      "date": "Fecha",
+      "payment_status": "Estado del pago",
+      "fulfillment_status": "Estado del envío",
+      "total": "Total",
+      "none": "Aún no has realizado ningún pedido."
+    },
+    "order": {
+      "title": "Pedido {{ name }}",
+      "date_html": "Realizado el {{ date }}",
+      "cancelled_html": "Pedido cancelado el {{ date }}",
+      "cancelled_reason": "Motivo: {{ reason }}",
+      "product": "Producto",
+      "sku": "SKU",
+      "price": "Precio",
+      "quantity": "Cantidad",
+      "total": "Total",
+      "fulfilled_at_html": "Enviado el {{ date }}",
+      "track_shipment": "Rastrear envío",
+      "subtotal": "Subtotal",
+      "discount": "Descuento",
+      "shipping": "Envío",
+      "tax": "Impuestos",
+      "billing_address": "Dirección de facturación",
+      "payment_status": "Estado del pago",
+      "shipping_address": "Dirección de envío",
+      "fulfillment_status": "Estado del envío"
+    },
+    "login_page": {
+      "title": "Iniciar sesión",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "sign_in": "Entrar",
+      "forgot_password": "¿Olvidaste tu contraseña?",
+      "create_account": "Crear cuenta",
+      "submit": "Enviar",
+      "cancel": "Cancelar",
+      "guest_title": "Continuar como invitado",
+      "guest_continue": "Continuar"
+    },
+    "recover_password": {
+      "title": "Restablecer contraseña",
+      "subtext": "Te enviaremos un correo para restablecer tu contraseña.",
+      "success": "Te hemos enviado un enlace para actualizar tu contraseña."
+    },
+    "register": {
+      "title": "Crear cuenta",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "submit": "Crear"
+    },
+    "auth": {
+      "eyebrow": "Acceso Atelier",
+      "login_heading": "Bienvenido de nuevo.",
+      "login_subtext": "Inicia sesión para seguir tus pedidos, direcciones guardadas y lanzamientos privados.",
+      "register_heading": "Únete a la casa.",
+      "register_subtext": "Crea una cuenta para un pago más rápido, direcciones guardadas e historial completo de pedidos.",
+      "perk_orders": "Seguimiento e historial de pedidos",
+      "perk_addresses": "Libreta de direcciones guardadas",
+      "perk_checkout": "Pago agilizado en todos tus dispositivos",
+      "show_password": "Mostrar contraseña",
+      "hide_password": "Ocultar contraseña",
+      "password_hint": "Mínimo 5 caracteres",
+      "password_ready": "Longitud de contraseña válida",
+      "back_to_sign_in": "Volver a iniciar sesión",
+      "no_account": "¿Nuevo aquí?",
+      "have_account": "¿Ya tienes cuenta?"
+    },
+    "addresses": {
+      "title": "Direcciones",
+      "add_new": "Añadir nueva dirección",
+      "first_name": "Nombre",
+      "last_name": "Apellidos",
+      "company": "Empresa",
+      "address1": "Dirección 1",
+      "address2": "Dirección 2",
+      "city": "Ciudad",
+      "country": "País / Región",
+      "province": "Provincia / Estado",
+      "zip": "Código postal",
+      "phone": "Teléfono",
+      "set_default": "Establecer como dirección predeterminada",
+      "add": "Guardar dirección",
+      "cancel": "Cancelar",
+      "default": "Predeterminada",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "delete_confirm": "¿Seguro que deseas eliminar esta dirección?",
+      "update": "Actualizar dirección"
+    },
+    "reset_password": {
+      "title": "Restablecer contraseña",
+      "subtext": "Introduce una nueva contraseña para tu cuenta.",
+      "password": "Contraseña",
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Restablecer"
+    },
+    "activate_account": {
+      "title": "Activar cuenta",
+      "subtext": "Crea una contraseña para activar tu cuenta.",
+      "password": "Contraseña",
+      "password_confirm": "Confirmar contraseña",
+      "submit": "Activar cuenta",
+      "cancel": "Rechazar invitación"
+    }
+  },
+  "onboarding": {
+    "product_title": "Prenda de atelier de ejemplo"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "Anadir a la bolsa",
+      "add_to_cart_with_title": "Anadir {{ title }} a la bolsa",
+      "added_to_cart": "Anadido a la bolsa",
+      "choose_options": "Elegir talla",
+      "sold_out": "Agotado",
+      "on_sale": "Oferta",
+      "try_me": "Pruébatelo",
+      "unavailable": "No disponible",
+      "size": "Talla",
+      "shoe_size": "Talla de calzado",
+      "select_size": "Selecciona una talla",
+      "one_size": "TU",
+      "sku": "Referencia",
+      "view_full_details": "Ver detalles completos",
+      "purchase_options": "Opciones de compra",
+      "one_time_purchase": "Compra unica",
+      "price": {
+        "from_price_html": "Desde {{ price }}",
+        "regular_price": "Precio habitual",
+        "sale_price": "Precio rebajado",
+        "unit_price": "Precio por unidad"
+      },
+      "quantity": {
+        "label": "Cantidad",
+        "increase": "Aumentar cantidad de {{ product }}",
+        "decrease": "Reducir cantidad de {{ product }}"
+      },
+      "media": {
+        "gallery_viewer": "Galeria del producto",
+        "load_image": "Ver imagen {{ index }}",
+        "zoom": "Ampliar",
+        "open_zoom": "Abrir imagen {{ index }} a pantalla completa"
+      },
+      "pickup_availability": {
+        "view_store_info": "Ver informacion de tienda",
+        "check_other_stores": "Comprobar en otras tiendas",
+        "pick_up_available": "Recogida disponible",
+        "pick_up_unavailable": "Recogida no disponible",
+        "pick_up_available_at_html": "Recogida disponible en <strong>{{ location_name }}</strong>",
+        "pick_up_unavailable_at_html": "Recogida no disponible en <strong>{{ location_name }}</strong>"
+      },
+      "size_guide": {
+        "trigger": "Guía de tallas",
+        "title": "Guía de tallas",
+        "units": "Unidad de medida",
+        "apparel": "Medidas de prendas (corte atelier)",
+        "footwear": "Equivalencia de calzado",
+        "accessories": "Accesorios y marroquinería",
+        "chest": "Pecho",
+        "shoulder": "Hombros",
+        "length": "Largo",
+        "foot_length": "Largo del pie",
+        "belt_waist": "Contorno de cinturón",
+        "bag_width": "Ancho del bolso",
+        "strap_drop": "Caída de correa"
+      },
+      "complementary_heading": "Completa la silueta",
+      "recommendations_heading": "También te puede interesar",
+      "quick_view": "Vista rápida",
+      "inventory_in_stock": "En stock, listo para envío desde el atelier",
+      "inventory_low_stock": "Edición limitada: quedan {{ count }} en el atelier",
+      "inventory_out_of_stock": "No disponible actualmente en esta talla",
+      "trust_returns": "Devoluciones en 30 días y cambio de talla sin cargo."
+    },
+    "facets": {
+      "apply": "Aplicar",
+      "clear_all": "Borrar todo",
+      "filter_button": "Filtrar",
+      "filter_by_label": "Filtrar",
+      "from": "Desde",
+      "to": "Hasta",
+      "sort_by_label": "Ordenar por",
+      "sort_button": "Ordenar",
+      "product_count_simple": {
+        "one": "{{ count }} prenda",
+        "other": "{{ count }} prendas"
+      },
+      "product_count": {
+        "one": "{{ product_count }} de {{ count }} prenda",
+        "other": "{{ product_count }} de {{ count }} prendas"
+      },
+      "grid_density": "Columnas de cuadrícula"
+    }
+  },
+  "sections": {
+    "announcement_bar": {
+      "label": "Anuncio",
+      "free_shipping_threshold": "Envio internacional gratuito en pedidos desde {{ amount }}",
+      "default_fallback": "Envio internacional con seguimiento desde el atelier"
+    },
+    "header": {
+      "menu": "Menu",
+      "main_navigation": "Navegacion principal",
+      "mobile_navigation": "Navegacion movil",
+      "catalog": "Catalogo",
+      "departments": "Departamentos",
+      "bag": "Bolsa",
+      "cart_count": {
+        "one": "Abrir bolsa con {{ count }} articulo",
+        "other": "Abrir bolsa con {{ count }} articulos"
+      },
+      "view_all": "Ver todo {{ title }}"
+    },
+    "capsule_rail": {
+      "aria_label": "Riel de capsula",
+      "stage_label": "Desliza las prendas o usa las flechas",
+      "piece_details": "Detalles de la prenda",
+      "product_view": "Vista del producto",
+      "view_front": "Frente",
+      "view_back": "Espalda",
+      "onboarding_hint": "Selecciona una coleccion o anade bloques en el editor.",
+      "default_kicker": "NUEVA COLECCIÓN",
+      "default_kicker_extra": "ATELIER CÁPSULA",
+      "default_heading": "Hecha para moverse.",
+      "default_subheading": "Capas cotidianas, en movimiento.",
+      "default_intro": ""
+    },
+    "runway": {
+      "aria_label": "Ajustes de Silueta Atelier",
+      "default_kicker": "ARCHIVO DE SILUETAS",
+      "stage_label": "Usa las flechas o desliza para cambiar de silueta",
+      "look_word": "Silueta",
+      "look_number": "Silueta {{ number }}: {{ title }}",
+      "view_look": "Inspeccionar silueta: {{ title }}",
+      "view_look_generic": "Inspeccionar silueta",
+      "previous_look": "Silueta anterior",
+      "next_look": "Silueta siguiente",
+      "cursor_drag": "Arrastrar",
+      "cursor_view": "Zoom",
+      "tap_pin_hint": "",
+      "in_this_look": "Dossier de ajuste",
+      "pieces_count": {
+        "one": "{{ count }} prenda",
+        "other": "{{ count }} prendas"
+      },
+      "complete_the_look": "Silueta seleccionada",
+      "bundle_note": "Lleva las {{ count }} prendas y ahorra un {{ percent }}%",
+      "add_full_look": "Anadir prendas elegidas",
+      "full_look_added": "Conjunto anadido a la bolsa",
+      "choose_options": "Elige talla para: [items]",
+      "look_finish": "Acabado",
+      "choose_finish": "Elige el color del conjunto",
+      "default_heading": "Ajustes de Silueta.",
+      "default_subheading": "Abrigos, sastrería, calzado y marroquinería en proporción precisa."
+    },
+    "footwear_orbit": {
+      "aria_label": "Objetos escultóricos y calzado",
+      "stage_label": "Escaparate escultórico. Arrastra o usa las flechas.",
+      "view_details": "Inspeccionar pieza",
+      "previous_shoe": "Pieza anterior",
+      "next_shoe": "Pieza siguiente",
+      "drag_hint": "",
+      "onboarding_hint": "Selecciona una colección de calzado o accesorios en el editor.",
+      "default_kicker": "ATELIER ESCULTÓRICO"
+    },
+    "atelier_departments": {
+      "default_kicker": "ARCHIVO DE LA CASA",
+      "default_heading": "Prendas, calzado y marroquinería",
+      "default_item": "Departamento Atelier"
+    },
+    "atelier_craft": {
+      "default_kicker": "ANATOMÍA DE MATERIALES",
+      "default_heading": "Artesanía textil y cuero natural",
+      "default_spec_title": "Construcción de atelier calibrada",
+      "default_spec_body": "Punto pesado, piel de grano completo y herrajes cepillados diseñados para perdurar."
+    },
+    "atelier_marquee": {
+      "default_1": "PRENDAS DE VESTIR Y ABRIGOS DE ATELIER",
+      "default_2": "CALZADO ESCULTÓRICO Y BOLSOS DE PIEL",
+      "default_3": "ENVÍO INTERNACIONAL CON SEGUIMIENTO"
+    },
+    "atelier_lookbook": {
+      "default_kicker": "PORTAFOLIO DE ARCHIVO",
+      "default_heading": "Estudios de cápsula de temporada",
+      "default_subheading": "Cinco estudios de temporada en punto pesado, abrigo y piel plena flor.",
+      "inspect_piece": "Ver pieza",
+      "default_tag": "EDICIÓN ATELIER"
+    },
+    "atelier_video": {
+      "default_kicker": "FILM DE TEMPORADA",
+      "default_heading": "Movimiento en tejido y volumen",
+      "default_subheading": "Algodón orgánico de alto gramaje, abrigos de sastrería y calzado escultórico filmados en estudio.",
+      "default_cta": "Ver catálogo"
+    },
+    "atelier_collage": {
+      "default_kicker": "SELECCIÓN DE LA CASA",
+      "default_heading": "Prendas, calzado y marroquinería"
+    },
+    "atelier_care": {
+      "default_kicker": "ATENCIÓN Y CUIDADO DE PRENDAS",
+      "default_heading": "Materiales, tallas y envío mundial",
+      "default_subheading": "Cuidado de tejidos pesados y piel natural, medidas exactas y envíos internacionales.",
+      "q_1": "¿Cómo debo cuidar el algodón orgánico 480 GSM y la piel?",
+      "a_1": "Lava el algodón del revés en frío y seca en plano. Limpia la piel con un paño suave seco y guárdala en su funda protectora.",
+      "q_2": "¿Cómo funciona el envío internacional y aduanas?",
+      "a_2": "Los pedidos salen del estudio en 2 días laborables con seguimiento en vivo y documentación aduanera.",
+      "q_3": "¿Cómo elijo talla en prendas, calzado y cinturones?",
+      "a_3": "Las prendas tienen caída amplia de atelier; las dimensiones exactas en centímetros y pulgadas figuran en cada artículo.",
+      "q_4": "¿Cuál es la política de devoluciones y cambios?",
+      "a_4": "Las piezas sin usar con sus etiquetas originales pueden devolverse o cambiarse en un plazo de 30 días."
+    },
+    "featured_collection": {
+      "view_all": "Ver todo"
+    },
+    "collection_template": {
+      "empty": "Ninguna prenda coincide con los filtros activos."
+    },
+    "cart": {
+      "title": "Bolsa",
+      "empty": "Tu bolsa esta vacia.",
+      "empty_sub": "Explora nuestras capsulas de temporada y calzado escultorico.",
+      "remove": "Eliminar",
+      "remove_title": "Eliminar {{ title }}",
+      "note": "Nota del pedido",
+      "note_placeholder": "Instrucciones de entrega o dedicatoria",
+      "estimated_total": "Total estimado",
+      "checkout": "Finalizar compra",
+      "update": "Actualizar",
+      "view_cart": "Ver bolsa completa",
+      "cart_error": "Error al actualizar tu bolsa. Intentalo de nuevo.",
+      "cart_quantity_error_html": "Solo puedes anadir [quantity] unidades de esta prenda.",
+      "free_shipping_remaining_html": "Anade <strong>{{ amount }}</strong> para envio mensajeria gratuito.",
+      "free_shipping_unlocked": "Envio internacional gratuito desbloqueado.",
+      "taxes_included_and_shipping_policy_html": "Impuestos incluidos. <a href=\"{{ link }}\">Envio</a> calculado al pagar.",
+      "taxes_included_but_shipping_at_checkout": "Impuestos incluidos. Envio y descuentos calculados al pagar.",
+      "taxes_and_shipping_policy_at_checkout_html": "Impuestos, descuentos y <a href=\"{{ link }}\">envio</a> calculados al pagar.",
+      "taxes_and_shipping_at_checkout": "Impuestos, descuentos y envio calculados al pagar.",
+      "headings": {
+        "product": "Prenda",
+        "quantity": "Cantidad",
+        "total": "Total"
+      }
+    },
+    "footer": {
+      "navigation": "Navegacion pie de pagina",
+      "email_label": "Correo electronico",
+      "email_placeholder": "Introduce tu correo electronico",
+      "subscribe": "Unirse",
+      "newsletter_success": "Gracias. Te has suscrito a {{ shop_name }}.",
+      "newsletter_footnote": "Recibe avisos de lanzamientos de temporada. Baja disponible en cualquier momento.",
+      "direct_contact": "Contacto directo",
+      "back_to_top": "Arriba",
+      "payment": "Metodos de pago",
+      "default_newsletter_kicker": "Lista privada",
+      "default_newsletter_heading": "Únete al Círculo Atelier",
+      "default_newsletter_description": "Acceso anticipado a cápsulas de temporada, ediciones de pasarela y archivo.",
+      "colophon_label": "COLOFON ATELIER // EDICION GLOBAL",
+      "social_heading": "Canales Oficiales",
+      "social_subtext": "Sigue estudios de pasarela, pruebas de taller y lanzamientos de temporada.",
+      "pillar_1_title": "Mensajeria Internacional",
+      "pillar_1_text": "Envio internacional con seguimiento y gestion aduanera.",
+      "pillar_2_title": "Pago Multidivisa",
+      "pillar_2_text": "Pagos cifrados con tarjetas globales y billeteras digitales.",
+      "pillar_3_title": "Medidas de Taller",
+      "pillar_3_text": "Tallas calibradas en prendas, calzado y marroquineria.",
+      "contact_us": "Contactanos",
+      "all_rights_reserved": "Todos los derechos reservados.",
+      "contact_desk_title": "Contactar con el Taller",
+      "contact_desk_subtitle": "Atencion directa del estudio para tallas, pedidos y consultas privadas.",
+      "legal_heading": "Atencion y Politicas",
+      "col_rail": "Riel Capsula",
+      "col_runway": "Pruebas de Silueta",
+      "col_footwear": "Calzado Orbit",
+      "col_departments": "Departamentos",
+      "col_lookbook": "Lookbook",
+      "col_care": "Cuidado y Envios"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "Pagina no encontrada",
+      "subtext": "No encontramos la pagina solicitada."
+    },
+    "collections": {
+      "title": "Colecciones"
+    },
+    "search": {
+      "title": "Resultados de busqueda",
+      "no_results": "Sin resultados para \"{{ terms }}\".",
+      "suggestions": "Sugerencias",
+      "products": "Prendas",
+      "article_badge": "Journal",
+      "page_badge": "Pagina",
+      "search_for": "Buscar \"{{ terms }}\"",
+      "results_with_count": {
+        "one": "{{ count }} resultado para \"{{ terms }}\"",
+        "other": "{{ count }} resultados para \"{{ terms }}\""
+      }
+    },
+    "contact": {
+      "form": {
+        "name": "Nombre",
+        "name_placeholder": "Tu nombre",
+        "email": "Correo electronico",
+        "email_placeholder": "email@example.com",
+        "phone": "Telefono",
+        "phone_placeholder": "+34 000 000 000",
+        "comment": "Mensaje",
+        "comment_placeholder": "Como puede ayudarte nuestro equipo?",
+        "send": "Enviar mensaje",
+        "post_success": "Gracias por escribirnos. Responderemos en un plazo de dos dias laborables."
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "back_to_blog": "Volver a {{ title }}",
+      "comments": {
+        "one": "{{ count }} comentario",
+        "other": "{{ count }} comentarios"
+      },
+      "comment_form_title": "Dejar un comentario",
+      "name": "Nombre",
+      "email": "Correo electronico",
+      "message": "Comentario",
+      "post": "Publicar",
+      "success": "Tu comentario ha sido publicado.",
+      "success_moderated": "Tu comentario se publicara tras revision."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "Aqui tienes tu tarjeta regalo de {{ value }} para {{ shop }}",
+      "subtext": "Tu tarjeta regalo",
+      "gift_card_code": "Codigo de tarjeta regalo",
+      "expired": "Caducada",
+      "copy_code": "Copiar codigo",
+      "copy_code_success": "Codigo copiado",
+      "add_to_apple_wallet": "Anadir a Apple Wallet",
+      "shop_link": "Visitar tienda",
+      "print_gift_card": "Imprimir"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "Quiero enviarlo como regalo",
+      "email_label": "Correo del destinatario",
+      "email": "destinatario@example.com",
+      "name_label": "Nombre del destinatario (opcional)",
+      "name": "Nombre completo",
+      "message_label": "Mensaje (opcional)",
+      "message": "Escribe una nota personal",
+      "max_characters": "Máximo {{ max_chars }} caracteres",
+      "send_on_label": "Enviar el (opcional)"
+    }
+  }
+}

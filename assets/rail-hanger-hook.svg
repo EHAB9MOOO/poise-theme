@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 52" fill="none">
+  <defs>
+    <!-- 3D Cylindrical Brushed Champagne-Chrome Clasp Over Rod (y = 3..16.5) -->
+    <linearGradient id="claspMetal" x1="12.5" y1="3" x2="19.8" y2="16.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6b6158"/>
+      <stop offset=".24" stop-color="#f8f3ec"/>
+      <stop offset=".46" stop-color="#ffffff"/>
+      <stop offset=".72" stop-color="#b8aba0"/>
+      <stop offset="1" stop-color="#5c524a"/>
+    </linearGradient>
+    <!-- Lower Swivel Stem Emerging From Beneath Rod (y = 20..33.5) -->
+    <linearGradient id="stemMetal" x1="14.2" y1="26" x2="17.8" y2="26" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#5e544c"/>
+      <stop offset=".35" stop-color="#f6f0e8"/>
+      <stop offset=".72" stop-color="#a79b8e"/>
+      <stop offset="1" stop-color="#4f463f"/>
+    </linearGradient>
+    <!-- Turned Swivel Collar / Ferrule -->
+    <linearGradient id="collarBrass" x1="11.5" y1="34" x2="20.5" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#68584a"/>
+      <stop offset=".36" stop-color="#f5eadc"/>
+      <stop offset=".68" stop-color="#bfa992"/>
+      <stop offset="1" stop-color="#54463a"/>
+    </linearGradient>
+    <!-- Sculpted Walnut Hanger Crown -->
+    <linearGradient id="walnutCrown" x1="16" y1="36.5" x2="16" y2="47.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6e4b35"/>
+      <stop offset=".38" stop-color="#8b6045"/>
+      <stop offset=".78" stop-color="#5a3b28"/>
+      <stop offset="1" stop-color="#3e281b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="walnutSheen" x1="8" y1="38" x2="24" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4b3020" stop-opacity=".65"/>
+      <stop offset=".45" stop-color="#c49573" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#3d2619" stop-opacity=".65"/>
+    </linearGradient>
+  </defs>
+
+  <!--
+    Physical 3D Rod Window:
+    The horizontal rail rod (.rail-line) spans y = 8.0 .. 20.0.
+    1) Upper clasp wraps from behind top edge (y=8.2) over the crown (y=3.4) and clasps down the UPPER-FRONT face to y=15.8.
+    2) y = 16.4 .. 20.0 is intentionally open so the lower front face of .rail-line passes uninterrupted IN FRONT OF the rear hanger stem.
+    3) At y = 20.0, the lower swivel stem emerges from underneath the rod with realistic cast shadow, collar, and walnut crown.
+  -->
+
+  <!-- Soft contact shadow cast by front hook tip onto the upper-front face of the rod -->
+  <ellipse cx="16.5" cy="15.8" rx="3.1" ry="1.35" fill="#1e1512" fill-opacity=".34"/>
+  <ellipse cx="15.8" cy="8.2" rx="3.4" ry="1.1" fill="#1e1512" fill-opacity=".24"/>
+
+  <!-- Upper 3D Hook Clasp gripping over top crest & front-upper face of the rod -->
+  <path d="M14.3 8.1 C14.3 4.8 15.2 3.4 16.2 3.4 C17.5 3.4 18.1 5.4 17.6 9.8 C17.3 12.4 16.8 14.2 16.3 15.4" stroke="url(#claspMetal)" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Specular studio catchlight along hook crest and front clasp -->
+  <path d="M15.0 6.8 C15.2 4.5 15.8 3.8 16.4 3.9 C17.1 4.1 17.3 6.0 16.9 9.8 C16.7 11.8 16.4 13.4 16.1 14.6" stroke="#ffffff" stroke-opacity=".78" stroke-width=".85" stroke-linecap="round"/>
+  <!-- Machined rounded chrome ball tip resting on front face of the rod -->
+  <circle cx="16.25" cy="15.45" r="1.75" fill="url(#claspMetal)"/>
+  <circle cx="15.85" cy="15.05" r=".55" fill="#ffffff" fill-opacity=".85"/>
+
+  <!-- Lower Swivel Stem emerging from UNDERNEATH the rod (y = 20.0 .. 33.0) -->
+  <path d="M16 20.1 V33.0" stroke="url(#stemMetal)" stroke-width="3.1" stroke-linecap="butt"/>
+  <!-- Rod underside ambient occlusion shadow on the stem -->
+  <rect x="14.2" y="20.0" width="3.6" height="3.2" fill="#1b1310" fill-opacity=".46"/>
+  <!-- Vertical specular highlight on cylindrical steel stem -->
+  <path d="M15.35 22.2 V32.0" stroke="#ffffff" stroke-opacity=".62" stroke-width=".75" stroke-linecap="round"/>
+
+  <!-- Turned Champagne-Brass Swivel Collar & Flange -->
+  <rect x="12.6" y="32.2" width="6.8" height="3.6" rx="1.2" fill="url(#collarBrass)"/>
+  <rect x="11.6" y="35.1" width="8.8" height="1.9" rx=".9" fill="url(#collarBrass)"/>
+  <line x1="13.4" y1="33.0" x2="18.6" y2="33.0" stroke="#ffffff" stroke-opacity=".68" stroke-width=".65" stroke-linecap="round"/>
+
+  <!-- Sculpted Soft-Shouldered Dark-Walnut Hanger Crown bridging seamlessly into garment necklines -->
+  <path d="M12.6 36.8 C13.8 36.5 18.2 36.5 19.4 36.8 C21.5 39.2 23.4 42.1 24.4 44.4 C21.2 46.2 10.8 46.2 7.6 44.4 C8.6 42.1 10.5 39.2 12.6 36.8 Z" fill="url(#walnutCrown)"/>
+  <path d="M13.0 37.3 C16.0 39.5 19.6 41.8 23.2 44.0" stroke="url(#walnutSheen)" stroke-width="1.0" stroke-linecap="round"/>
+  <path d="M19.0 37.3 C16.0 39.5 12.4 41.8 8.8 44.0" stroke="#2c1b11" stroke-opacity=".35" stroke-width=".9" stroke-linecap="round"/>
+</svg>

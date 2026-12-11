@@ -1,0 +1,262 @@
+{{ 'section-receipt-printer.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign is_ar = false
+  if request.locale.iso_code contains 'ar'
+    assign is_ar = true
+  endif
+  assign feed = section.settings.feed_motion | default: 'stepped'
+  assign order_no = section.settings.order_number | default: 'PQ-1042'
+  assign show_cart = false
+  if section.settings.data_source == 'cart' and cart.item_count > 0
+    assign show_cart = true
+  endif
+-%}
+
+{%- if is_ar -%}
+  {%- assign label_processing = 'جارٍ تجهيز طلبك' -%}
+  {%- assign label_printing = 'جارٍ طباعة الإيصال' -%}
+  {%- assign label_complete = 'اكتمل الطلب' -%}
+  {%- assign label_order = 'طلب' -%}
+  {%- assign label_date = 'التاريخ' -%}
+  {%- assign label_total = 'الإجمالي' -%}
+  {%- assign label_thanks = 'شكراً لتسوقك مع POISE' -%}
+  {%- assign label_replay = 'إعادة الطباعة' -%}
+  {%- assign label_start = 'اطبع الإيصال' -%}
+  {%- assign label_empty = 'سلتك فارغة — أضف شيئاً لترى إيصالك هنا.' -%}
+  {%- assign label_browse = 'تصفح المتجر' -%}
+  {%- assign label_mute = 'كتم الصوت' -%}
+  {%- assign label_screen_sub = 'طابعة إيصالات الأتيليه' -%}
+{%- else -%}
+  {%- assign label_processing = 'Processing your order' -%}
+  {%- assign label_printing = 'Printing your receipt' -%}
+  {%- assign label_complete = 'Order complete' -%}
+  {%- assign label_order = 'Order' -%}
+  {%- assign label_date = 'Date' -%}
+  {%- assign label_total = 'Total' -%}
+  {%- assign label_thanks = 'Thank you for shopping with POISE' -%}
+  {%- assign label_replay = 'Replay the print' -%}
+  {%- assign label_start = 'Print the receipt' -%}
+  {%- assign label_empty = 'Your bag is empty — add something to see your receipt here.' -%}
+  {%- assign label_browse = 'Browse the store' -%}
+  {%- assign label_mute = 'Mute sound' -%}
+  {%- assign label_screen_sub = 'Atelier Receipt Printer' -%}
+{%- endif -%}
+
+<div class="pp-section color-{{ section.settings.color_scheme }}">
+  <div class="pp-section-inner">
+    {%- if section.settings.data_source == 'cart' and cart.item_count == 0 -%}
+      <div class="pp-empty">
+        <p>{{ label_empty }}</p>
+        <a class="pp-empty-link" href="{{ routes.all_products_collection_url }}">{{ label_browse }}</a>
+      </div>
+    {%- else -%}
+      <div
+        class="pp-root"
+        data-pp-root
+        data-autoplay="{{ section.settings.auto_play }}"
+        data-feed="{{ feed }}"
+        data-locale="{{ request.locale.iso_code }}"
+        data-order="{{ order_no }}"
+        data-sound="{{ section.settings.sound_enabled }}"
+        data-stage="processing"
+        data-theme="auto"
+        id="ReceiptPrinter-{{ section.id }}"
+        role="region"
+        aria-label="Receipt printer"
+      >
+        <div class="pp-machine">
+          <div class="pp-header">
+            <div class="pp-screen">
+              <div class="pp-screen-word">POISE</div>
+              <div class="pp-screen-sub">{{ label_screen_sub }}</div>
+            </div>
+            <div class="pp-status-row">
+              <div class="pp-status">
+                <span aria-hidden="true" class="pp-status-icon">
+                  <span class="pp-spinner" data-pp-icon-working></span>
+                  <span class="pp-check" data-pp-icon-done hidden>
+                    <svg aria-hidden="true" fill="none" height="12" viewBox="0 0 12 12" width="12">
+                      <path d="M2 6.5 4.8 9 10 3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+                    </svg>
+                  </span>
+                </span>
+                <div
+                  aria-live="polite"
+                  class="pp-status-text"
+                  data-label-complete="{{ label_complete }}"
+                  data-label-printing="{{ label_printing }}"
+                  data-label-processing="{{ label_processing }}"
+                  data-pp-status-text
+                  role="status"
+                >{{ label_processing }}</div>
+              </div>
+              {%- if section.settings.sound_enabled -%}
+                <button
+                  aria-label="{{ label_mute }}"
+                  aria-pressed="true"
+                  class="pp-mute"
+                  data-pp-mute
+                  type="button"
+                >
+                  <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 24 24" width="16">
+                    <path d="M11 5 6 9H3v6h3l5 4V5z" stroke="currentColor" stroke-linejoin="round" stroke-width="2" />
+                    <path class="pp-mute-waves" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-linecap="round" stroke-width="2" />
+                    <line class="pp-mute-slash" stroke="currentColor" stroke-linecap="round" stroke-width="2" x1="4" x2="20" y1="4" y2="20" />
+                  </svg>
+                </button>
+              {%- endif -%}
+            </div>
+          </div>
+          <div aria-hidden="true" class="pp-slot"></div>
+        </div>
+
+        <div class="pp-output">
+          <div aria-hidden="true" class="pp-output-shadow" data-pp-shadow hidden></div>
+          <div aria-hidden="true" class="pp-paper-wrap pp-feed--hidden" data-pp-wrap>
+            <article class="pp-paper" data-pp-paper>
+              <div class="pp-receipt" dir="{% if is_ar %}rtl{% else %}ltr{% endif %}">
+                <div class="pp-receipt-head">
+                  <div class="pp-receipt-brand">POISE</div>
+                  <div class="pp-receipt-sub">by Kord Studio</div>
+                  <div class="pp-dash"></div>
+                  <div class="pp-row">
+                    <span>{{ label_order }}</span>
+                    <span>{{ order_no }}</span>
+                  </div>
+                  <div class="pp-row">
+                    <span>{{ label_date }}</span>
+                    <span>{{ 'now' | date: '%d/%m/%Y' }}</span>
+                  </div>
+                </div>
+                <div class="pp-dash"></div>
+                {%- if show_cart -%}
+                  {%- for item in cart.items -%}
+                    <div class="pp-row">
+                      <span>{%- if item.quantity > 1 -%}{{ item.quantity }} × {% endif -%}{{ item.title }}</span>
+                      <span>{{ item.final_line_price | money }}</span>
+                    </div>
+                  {%- endfor -%}
+                  <div class="pp-dash"></div>
+                  <div class="pp-row pp-total">
+                    <span>{{ label_total }}</span>
+                    <span>{{ cart.total_price | money }}</span>
+                  </div>
+                {%- else -%}
+                  <div class="pp-row">
+                    <span>Obsidian Heavyweight Hoodie</span>
+                    <span>$199.00</span>
+                  </div>
+                  <div class="pp-row">
+                    <span>Noir Boxy T-Shirt</span>
+                    <span>$69.00</span>
+                  </div>
+                  <div class="pp-row">
+                    <span>VELTRIQ STRATA 03</span>
+                    <span>$255.00</span>
+                  </div>
+                  <div class="pp-dash"></div>
+                  <div class="pp-row pp-total">
+                    <span>{{ label_total }}</span>
+                    <span>$523.00</span>
+                  </div>
+                {%- endif -%}
+                <div class="pp-dash"></div>
+                <div aria-hidden="true" class="pp-barcode" data-pp-barcode></div>
+                <div class="pp-receipt-foot">{{ label_thanks }}</div>
+                <div class="pp-receipt-foot pp-receipt-foot--dim">clientcare@poise-atelier.com</div>
+              </div>
+            </article>
+          </div>
+          <div aria-hidden="true" class="pp-seal" data-pp-seal hidden>
+            <svg aria-hidden="true" fill="none" height="16" viewBox="0 0 12 12" width="16">
+              <path d="M2 6.5 4.8 9 10 3.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" />
+            </svg>
+          </div>
+        </div>
+
+        {%- unless section.settings.auto_play -%}
+          <button class="pp-start" data-pp-start type="button">{{ label_start }}</button>
+        {%- endunless -%}
+        {%- if section.settings.show_reprint -%}
+          <button class="pp-reprint" data-pp-reprint hidden type="button">{{ label_replay }}</button>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+<script src="{{ 'section-receipt-printer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "Receipt Printer",
+  "tag": "section",
+  "class": "section-receipt-printer",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Receipt data"
+    },
+    {
+      "type": "select",
+      "id": "data_source",
+      "label": "Receipt data",
+      "options": [
+        { "value": "demo", "label": "Demo order (3 POISE pieces)" },
+        { "value": "cart", "label": "Live cart" }
+      ],
+      "default": "demo"
+    },
+    {
+      "type": "text",
+      "id": "order_number",
+      "label": "Order number",
+      "default": "PQ-1042"
+    },
+    {
+      "type": "header",
+      "content": "Motion & sound"
+    },
+    {
+      "type": "select",
+      "id": "feed_motion",
+      "label": "Paper feed",
+      "options": [
+        { "value": "stepped", "label": "Stepped (line by line)" },
+        { "value": "smooth", "label": "Smooth glide" }
+      ],
+      "default": "stepped"
+    },
+    {
+      "type": "checkbox",
+      "id": "sound_enabled",
+      "label": "Play printer sounds",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "auto_play",
+      "label": "Start automatically",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reprint",
+      "label": "Show replay button",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Receipt Printer"
+    }
+  ]
+}
+{% endschema %}

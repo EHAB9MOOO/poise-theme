@@ -1,0 +1,109 @@
+{%- if section.settings.enable_section != false -%}
+{{ 'section-atelier-editorial.css' | asset_url | stylesheet_tag }}
+
+<atelier-marquee
+  class="vq-marquee color-{{ section.settings.color_scheme }}"
+  data-vq-slot="marquee"
+  style="--marquee-speed: {{ section.settings.speed }}s;"
+>
+  <div class="vq-marquee__bar">
+    <div class="vq-marquee__viewport">
+      {%- for pass in (1..2) -%}
+        <div class="vq-marquee__track" {% if pass == 2 %}aria-hidden="true"{% endif %}>
+          {%- if section.blocks.size > 0 -%}
+            {%- assign marquee_brand = settings.brand_name | default: shop.name -%}
+            {%- for block in section.blocks -%}
+              {%- assign item_text = block.settings.text | default: marquee_brand -%}
+              <span class="vq-marquee__item" {% if pass == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                <span class="vq-marquee__tick" aria-hidden="true">0{{ forloop.index }}</span>
+                <span dir="auto">{{ item_text | escape }}</span>
+              </span>
+            {%- endfor -%}
+          {%- else -%}
+            <span class="vq-marquee__item">
+              <span class="vq-marquee__tick" aria-hidden="true">01</span>
+              <span dir="auto">{{ 'sections.atelier_marquee.default_1' | t }}</span>
+            </span>
+            <span class="vq-marquee__item">
+              <span class="vq-marquee__tick" aria-hidden="true">02</span>
+              <span dir="auto">{{ 'sections.atelier_marquee.default_2' | t }}</span>
+            </span>
+            <span class="vq-marquee__item">
+              <span class="vq-marquee__tick" aria-hidden="true">03</span>
+              <span dir="auto">{{ 'sections.atelier_marquee.default_3' | t }}</span>
+            </span>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <button
+      type="button"
+      class="vq-marquee__pause"
+      data-marquee-toggle
+      aria-pressed="true"
+      aria-label="{{ 'accessibility.pause_autoplay' | t }}"
+      data-pause-label="{{ 'accessibility.pause_autoplay' | t | escape }}"
+      data-resume-label="{{ 'accessibility.resume_autoplay' | t | escape }}"
+    >
+      &#8545;
+    </button>
+  </div>
+</atelier-marquee>
+
+<script src="{{ 'section-atelier-editorial.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.atelier_marquee.name",
+  "tag": "section",
+  "class": "section-atelier-marquee",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "min": 14,
+      "max": 46,
+      "step": 2,
+      "unit": "s",
+      "default": 26,
+      "label": "t:sections.atelier_marquee.settings.speed.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "phrase",
+      "name": "t:sections.atelier_marquee.blocks.phrase.name",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.atelier_marquee.blocks.phrase.settings.text.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.atelier_marquee.presets.name"
+    }
+  ]
+}
+{% endschema %}

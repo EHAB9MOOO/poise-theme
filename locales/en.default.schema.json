@@ -1,0 +1,1208 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "settings_schema": {
+    "logo": {
+      "name": "Brand, Logo & Favicon",
+      "settings": {
+        "brand_name": {
+          "label": "Display brand name",
+          "info": "Updates header, footer, copyright, and account pages. Uses your Shopify store name if left blank."
+        },
+        "logo_image": {
+          "label": "Primary logo (Header & light surfaces)",
+          "info": "PNG or SVG with transparent background recommended."
+        },
+        "logo_inverted": {
+          "label": "Light logo (Footer & dark mode)",
+          "info": "Used automatically in the dark footer, sign-in showcase, and dark mode header."
+        },
+        "invert_logo_on_dark": {
+          "label": "Auto-invert primary logo on dark surfaces (if no light logo uploaded)"
+        },
+        "logo_width": {
+          "label": "Desktop header logo width"
+        },
+        "logo_width_mobile": {
+          "label": "Mobile header logo width"
+        },
+        "footer_logo_width": {
+          "label": "Footer logo width"
+        },
+        "favicon": {
+          "label": "Favicon image",
+          "info": "Scaled down to 32 x 32 px."
+        }
+      }
+    },
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "background": {
+          "label": "Background"
+        },
+        "background_gradient": {
+          "label": "Background gradient"
+        },
+        "text": {
+          "label": "Text"
+        },
+        "text_muted": {
+          "label": "Muted text"
+        },
+        "button": {
+          "label": "Button background"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "accent": {
+          "label": "Accent"
+        },
+        "border": {
+          "label": "Borders"
+        }
+      }
+    },
+    "typography": {
+      "name": "Typography",
+      "settings": {
+        "header_headings": {
+          "content": "Headings"
+        },
+        "type_header_font": {
+          "label": "Heading font",
+          "info": "Served from Shopify's font library."
+        },
+        "heading_scale": {
+          "label": "Heading size scale"
+        },
+        "header_body": {
+          "content": "Body"
+        },
+        "type_body_font": {
+          "label": "Body font",
+          "info": "Served from Shopify's font library."
+        },
+        "body_scale": {
+          "label": "Body size scale"
+        }
+      }
+    },
+    "layout": {
+      "name": "Layout & Motion",
+      "settings": {
+        "page_width": {
+          "label": "Page width"
+        },
+        "spacing_sections": {
+          "label": "Space between sections"
+        },
+        "enable_motion": {
+          "label": "Enable showcase animations",
+          "info": "Always respects visitor prefers-reduced-motion settings."
+        },
+        "default_color_mode": {
+          "label": "Default color mode on entry",
+          "info": "Every new visit starts in this mode regardless of device dark-mode settings.",
+          "options": {
+            "light": "Daytime / Light mode",
+            "dark": "Night / Dark mode"
+          }
+        },
+        "enable_color_mode_toggle": {
+          "label": "Show light / dark mode switch",
+          "info": "Displays a sun/moon toggle in the header and saves each visitor's preference."
+        },
+        "enable_kinetic_headings": {
+          "label": "Enable kinetic word-mask headings"
+        },
+        "enable_studio_glare": {
+          "label": "Enable studio specular glare on cards"
+        },
+        "enable_magnetic_buttons": {
+          "label": "Enable magnetic stage controls"
+        },
+        "enable_stage_reticle": {
+          "label": "Enable stage tailor crosshair"
+        }
+      }
+    },
+    "cart": {
+      "name": "Shopping Bag",
+      "settings": {
+        "cart_type": {
+          "label": "Bag type",
+          "drawer": {
+            "label": "Slide-out drawer"
+          },
+          "page": {
+            "label": "Dedicated cart page"
+          }
+        },
+        "show_vendor": {
+          "label": "Show vendor"
+        },
+        "show_cart_note": {
+          "label": "Enable order note"
+        },
+        "show_accelerated_checkout": {
+          "label": "Show accelerated checkout buttons"
+        },
+        "free_shipping_threshold": {
+          "label": "Complimentary shipping threshold",
+          "info": "Enter whole units of your store default currency (e.g. 250 for $250). Set to 0 to disable across all currencies, including per-currency overrides."
+        },
+        "free_shipping_currency_thresholds": {
+          "label": "Per-currency shipping thresholds (Markets)",
+          "info": "Optional comma-separated ISO:amount overrides for Shopify Markets (e.g. EUR:230, GBP:200, SAR:950, EGP:12000). Currencies without an override hide the bar."
+        }
+      }
+    },
+    "search": {
+      "name": "Search",
+      "settings": {
+        "predictive_search_enabled": {
+          "label": "Enable predictive search suggestions"
+        },
+        "predictive_search_show_vendor": {
+          "label": "Show vendor in suggestions"
+        },
+        "predictive_search_show_price": {
+          "label": "Show price in suggestions"
+        }
+      }
+    },
+    "social_media": {
+      "name": "Social Media",
+      "settings": {
+        "social_instagram_link": {
+          "label": "Instagram URL"
+        },
+        "social_tiktok_link": {
+          "label": "TikTok URL"
+        },
+        "social_pinterest_link": {
+          "label": "Pinterest URL"
+        },
+        "social_youtube_link": {
+          "label": "YouTube URL"
+        },
+        "social_x_link": {
+          "label": "X URL"
+        },
+        "social_facebook_link": {
+          "label": "Facebook URL"
+        }
+      }
+    },
+    "currency_format": {
+      "name": "Currency Format",
+      "settings": {
+        "currency_code_enabled": {
+          "label": "Show currency codes"
+        }
+      }
+    },
+    "seo": {
+      "name": "SEO, AEO & AI Discovery",
+      "settings": {
+        "seo_brand_tagline": {
+          "label": "Brand slogan / specialty tagline",
+          "info": "Embedded into Organization Schema and fallback meta descriptions."
+        },
+        "seo_brand_description": {
+          "label": "Authoritative brand summary (SEO & AI)",
+          "info": "Concise factual overview of your brand for Google, ChatGPT, Perplexity, and Gemini."
+        },
+        "seo_knows_about": {
+          "label": "Domain authority topics (comma-separated)",
+          "info": "Populates Schema.org knowsAbout so search and AI engines classify your catalog."
+        },
+        "seo_contact_email": {
+          "label": "Public customer support email (Schema ContactPoint)"
+        },
+        "seo_return_days": {
+          "label": "Return window in days (Google Shopping Schema)",
+          "info": "Outputs MerchantReturnPolicy on product offers. Set to 0 to omit."
+        },
+        "seo_allow_ai_crawlers": {
+          "label": "Allow AI search crawlers (ChatGPT, Perplexity, Claude, Gemini)",
+          "info": "Controls AI answer-engine indexing rules in robots.txt while keeping cart and account private."
+        }
+      }
+    }
+  },
+  "sections": {
+    "poise_popup": {
+      "name": "POISE Popup",
+      "settings": {
+        "show_popup": {
+          "label": "Show popup",
+          "info": "The popup is off by default. Turn it on when ready."
+        },
+        "brand_name": {
+          "label": "Brand name",
+          "info": "Name displayed above the heading."
+        },
+        "popup_heading": {
+          "label": "Heading (Arabic)"
+        },
+        "popup_heading_en": {
+          "label": "Heading (English)"
+        },
+        "popup_subheading": {
+          "label": "Message (Arabic)"
+        },
+        "popup_subheading_en": {
+          "label": "Message (English)"
+        },
+        "popup_image": {
+          "label": "Desktop image",
+          "info": "Use 840 × 560 for landscape or 840 × 1050 for portrait and split layouts."
+        },
+        "popup_image_mobile": {
+          "label": "Mobile image",
+          "info": "Leave blank to use the desktop image."
+        },
+        "image_layout": {
+          "label": "Image layout",
+          "info": "Choose the image placement and crop.",
+          "options": {
+            "landscape": "Landscape above the content (3:2)",
+            "portrait": "Portrait above the content (4:5)",
+            "split": "Image alongside the content"
+          }
+        },
+        "show_email": {
+          "label": "Show email signup"
+        },
+        "email_placeholder": {
+          "label": "Email placeholder (Arabic)"
+        },
+        "email_placeholder_en": {
+          "label": "Email placeholder (English)"
+        },
+        "button_label": {
+          "label": "Button label (Arabic)"
+        },
+        "button_label_en": {
+          "label": "Button label (English)"
+        },
+        "button_link": {
+          "label": "Button link",
+          "info": "Used when email signup is hidden."
+        },
+        "discount_code": {
+          "label": "Discount code",
+          "info": "Leave blank to hide the copyable code."
+        },
+        "delay_seconds": {
+          "label": "Delay before showing (seconds)"
+        },
+        "show_every_days": {
+          "label": "Show again after (days)",
+          "info": "Ignored when Show on every visit is on."
+        },
+        "show_every_visit": {
+          "label": "Show on every visit",
+          "info": "Show after the configured delay on every visit."
+        }
+      }
+    },
+    "all": {
+      "enable_section": {
+        "label": "Display this section"
+      },
+      "edition": {
+        "label": "Section edition",
+        "atelier": "Atelier Edition (Couture)",
+        "classic": "Classic Edition (Original)"
+      },
+      "color_scheme": {
+        "label": "Color scheme"
+      },
+      "show_vendor": {
+        "label": "Show vendor"
+      },
+      "show_quick_add": {
+        "label": "Enable quick add"
+      }
+    },
+    "header_group": {
+      "name": "Header"
+    },
+    "footer_group": {
+      "name": "Footer"
+    },
+    "announcement_bar": {
+      "name": "Announcement bar",
+      "settings": {
+        "show_bar": {
+          "label": "Show announcement bar"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Announcement",
+          "settings": {
+            "text": {
+              "label": "Text",
+              "info": "Leave blank to display the localized complimentary shipping threshold automatically, or use [threshold] inside custom copy."
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "menu": {
+          "label": "Navigation menu"
+        },
+        "enable_mega_menu": {
+          "label": "Enable visual mega menu"
+        },
+        "sticky_header": {
+          "label": "Sticky header"
+        },
+        "enable_search": {
+          "label": "Show search button"
+        },
+        "enable_localization": {
+          "label": "Show language & country selector in menu drawer"
+        }
+      },
+      "blocks": {
+        "mega_promo": {
+          "name": "Mega menu promos",
+          "settings": {
+            "promo_1_image": { "label": "Promo 1 image" },
+            "promo_1_eyebrow": { "label": "Promo 1 tag" },
+            "promo_1_heading": { "label": "Promo 1 title" },
+            "promo_1_link": { "label": "Promo 1 link" },
+            "promo_2_image": { "label": "Promo 2 image" },
+            "promo_2_eyebrow": { "label": "Promo 2 tag" },
+            "promo_2_heading": { "label": "Promo 2 title" },
+            "promo_2_link": { "label": "Promo 2 link" }
+          }
+        }
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer"
+    },
+    "capsule_rail": {
+      "name": "Atelier Suspension Rack",
+      "presets": {
+        "name": "Atelier Suspension Rack"
+      },
+      "settings": {
+        "kicker": {
+          "label": "Kicker label"
+        },
+        "kicker_extra": {
+          "label": "Secondary kicker label"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "subheading": {
+          "label": "Subheading"
+        },
+        "intro_text": {
+          "label": "Instruction caption"
+        },
+        "collection": {
+          "label": "Collection",
+          "info": "Used when no individual garment blocks are added."
+        },
+        "autoplay": {
+          "label": "Enable gentle rail drift"
+        }
+      },
+      "blocks": {
+        "garment": {
+          "name": "Garment piece",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "side_image": {
+              "label": "Hanging side cutout",
+              "info": "Transparent PNG/WebP hanging side profile. Falls back to product media 1."
+            },
+            "front_image": {
+              "label": "Hanging front cutout"
+            },
+            "back_image": {
+              "label": "Hanging back cutout (optional)"
+            },
+            "is_tee": {
+              "label": "Use tee hanger proportions"
+            }
+          }
+        }
+      }
+    },
+    "runway": {
+      "name": "Runway Looks",
+      "presets": {
+        "name": "Runway Looks"
+      },
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "subheading": {
+          "label": "Subheading"
+        },
+        "desktop_style": {
+          "label": "Desktop runway choreography"
+        },
+        "mobile_style": {
+          "label": "Mobile runway choreography"
+        },
+        "style": {
+          "ring": "3D Ring",
+          "cinema": "Cinema Line",
+          "classic": "Classic Track"
+        },
+        "walk_feel": {
+          "label": "Motion feel"
+        },
+        "feel": {
+          "soft": "Soft",
+          "balanced": "Balanced",
+          "snappy": "Snappy"
+        },
+        "depth_blur": {
+          "label": "Depth of field blur"
+        },
+        "motion_blur": {
+          "label": "Motion blur"
+        },
+        "autoplay": {
+          "label": "Autoplay looks"
+        },
+        "autoplay_speed": {
+          "label": "Seconds per look"
+        },
+        "after_add": {
+          "label": "After adding to bag",
+          "drawer": "Open bag drawer",
+          "stay": "Stay on runway"
+        },
+        "bundle_discount": {
+          "label": "Display bundle savings (%)",
+          "info": "Visual label matching your Shopify automatic discount."
+        }
+      },
+      "blocks": {
+        "look": {
+          "name": "Runway look",
+          "settings": {
+            "title": {
+              "label": "Look title"
+            },
+            "model_image": {
+              "label": "Model cutout image",
+              "info": "Transparent full-body WebP/PNG cutout."
+            },
+            "product_1": {
+              "label": "Piece 1"
+            },
+            "pin_1_x": {
+              "label": "Piece 1 pin X"
+            },
+            "pin_1_y": {
+              "label": "Piece 1 pin Y"
+            },
+            "product_2": {
+              "label": "Piece 2"
+            },
+            "pin_2_x": {
+              "label": "Piece 2 pin X"
+            },
+            "pin_2_y": {
+              "label": "Piece 2 pin Y"
+            },
+            "product_3": {
+              "label": "Piece 3"
+            },
+            "pin_3_x": {
+              "label": "Piece 3 pin X"
+            },
+            "pin_3_y": {
+              "label": "Piece 3 pin Y"
+            },
+            "header_colorways": {
+              "content": "Pre-Dressed Colorway & Outfit Swatches"
+            },
+            "swatch_1_color": {
+              "label": "Primary swatch color"
+            },
+            "swatch_1_label": {
+              "label": "Primary color / outfit label"
+            },
+            "header_alt_2": {
+              "content": "Outfit Swatch 2 (Optional)"
+            },
+            "alt_2_image": {
+              "label": "Look 2 cutout image",
+              "info": "Same model wearing piece 2 in transparent WebP/PNG."
+            },
+            "alt_2_color": {
+              "label": "Swatch 2 color"
+            },
+            "alt_2_label": {
+              "label": "Swatch 2 label"
+            },
+            "alt_2_product": {
+              "label": "Swatch 2 Piece 1 product",
+              "info": "Swaps Piece 1 card, pins and bundle total when chosen."
+            },
+            "header_alt_3": {
+              "content": "Outfit Swatch 3 (Optional)"
+            },
+            "alt_3_image": {
+              "label": "Look 3 cutout image"
+            },
+            "alt_3_color": {
+              "label": "Swatch 3 color"
+            },
+            "alt_3_label": {
+              "label": "Swatch 3 label"
+            },
+            "alt_3_product": {
+              "label": "Swatch 3 Piece 1 product"
+            },
+            "header_alt_4": {
+              "content": "Outfit Swatch 4 (Optional)"
+            },
+            "alt_4_image": {
+              "label": "Look 4 cutout image"
+            },
+            "alt_4_color": {
+              "label": "Swatch 4 color"
+            },
+            "alt_4_label": {
+              "label": "Swatch 4 label"
+            },
+            "alt_4_product": {
+              "label": "Swatch 4 Piece 1 product"
+            }
+          }
+        }
+      }
+    },
+    "footwear_orbit": {
+      "name": "Sculptural Orbit Pedestal",
+      "presets": {
+        "name": "Sculptural Orbit Pedestal"
+      },
+      "settings": {
+        "heading": {
+          "label": "Section label"
+        },
+        "kicker": {
+          "label": "Detail modal kicker"
+        },
+        "collection": {
+          "label": "Footwear collection",
+          "info": "Used when no individual footwear blocks are added."
+        },
+        "autoplay": {
+          "label": "Autoplay orbit"
+        }
+      },
+      "blocks": {
+        "footwear": {
+          "name": "Footwear piece",
+          "settings": {
+            "product": {
+              "label": "Product"
+            },
+            "cutout_image": {
+              "label": "Lateral side cutout",
+              "info": "1000x570 transparent lateral profile facing left."
+            }
+          }
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer",
+      "settings": {
+        "show_newsletter": {
+          "label": "Show newsletter signup"
+        },
+        "newsletter_kicker": {
+          "label": "Newsletter kicker"
+        },
+        "newsletter_heading": {
+          "label": "Newsletter heading"
+        },
+        "newsletter_description": {
+          "label": "Newsletter description"
+        },
+        "footer_logo": {
+          "label": "Custom footer logo override (optional)"
+        },
+        "show_social": {
+          "label": "Show social media channels"
+        },
+        "show_instagram": {
+          "label": "Show Instagram"
+        },
+        "show_tiktok": {
+          "label": "Show TikTok"
+        },
+        "show_facebook": {
+          "label": "Show Facebook"
+        },
+        "show_pinterest": {
+          "label": "Show Pinterest"
+        },
+        "show_youtube": {
+          "label": "Show YouTube"
+        },
+        "show_x": {
+          "label": "Show X (Twitter)"
+        },
+        "show_column_headings": {
+          "label": "Show link column headings"
+        },
+        "contact_label": {
+          "label": "Contact CTA button label"
+        },
+        "contact_url": {
+          "label": "Contact CTA destination (optional)"
+        },
+        "show_pillars": {
+          "label": "Show atelier service pillars"
+        },
+        "show_monument": {
+          "label": "Show architectural brand signature"
+        },
+        "monument_text": {
+          "label": "Brand signature text",
+          "info": "Defaults to store name if left blank."
+        },
+        "monument_subtext": {
+          "label": "Brand signature subtext"
+        },
+        "show_localization": {
+          "label": "Show language & country selector"
+        },
+        "show_policies": {
+          "label": "Show store policies"
+        },
+        "show_payment_icons": {
+          "label": "Show payment icons"
+        },
+        "show_back_to_top": {
+          "label": "Show back-to-top button"
+        }
+      },
+      "blocks": {
+        "link_list": {
+          "name": "Menu column",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        },
+        "brand_info": {
+          "name": "Brand information",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "description": {
+              "label": "Description"
+            },
+            "contact_email": {
+              "label": "Direct contact email"
+            }
+          }
+        }
+      }
+    },
+    "main_product": {
+      "name": "Product information",
+      "blocks": {
+        "vendor": {
+          "name": "Vendor"
+        },
+        "title": {
+          "name": "Title"
+        },
+        "price": {
+          "name": "Price & Installments"
+        },
+        "sku": {
+          "name": "SKU"
+        },
+        "variant_picker": {
+          "name": "Variant picker"
+        },
+        "quantity_selector": {
+          "name": "Quantity selector"
+        },
+        "buy_buttons": {
+          "name": "Buy buttons",
+          "settings": {
+            "show_dynamic_checkout": {
+              "label": "Show dynamic checkout buttons"
+            },
+            "show_gift_card_recipient": {
+              "label": "Show gift card recipient form"
+            }
+          }
+        },
+        "pickup_availability": {
+          "name": "Pickup availability"
+        },
+        "description": {
+          "name": "Description"
+        },
+        "collapsible_tab": {
+          "name": "Collapsible row",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "content": {
+              "label": "Content"
+            },
+            "page": {
+              "label": "Content from page"
+            }
+          }
+        },
+        "share": {
+          "name": "Share"
+        },
+        "size_guide": {
+          "name": "Size & fit guide",
+          "settings": {
+            "label": {
+              "label": "Trigger label"
+            },
+            "page": {
+              "label": "Custom size guide page"
+            }
+          }
+        },
+        "complementary": {
+          "name": "Complementary products",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "products_to_show": {
+              "label": "Maximum products to show"
+            }
+          }
+        },
+        "inventory_status": {
+          "name": "Inventory status",
+          "settings": {
+            "threshold": { "label": "Low stock threshold" }
+          }
+        },
+        "atelier_commitments": {
+          "name": "Service commitments",
+          "settings": {
+            "item_1": { "label": "Commitment 01 text" },
+            "item_2": { "label": "Commitment 02 text" },
+            "item_3": { "label": "Commitment 03 text" }
+          }
+        }
+      },
+      "settings": {
+        "enable_zoom": {
+          "label": "Enable fullscreen gallery zoom"
+        },
+        "enable_sticky_bar": {
+          "label": "Enable sticky mobile add-to-bag bar"
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Related products",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "products_to_show": {
+          "label": "Maximum products to show"
+        }
+      }
+    },
+    "main_collection_banner": {
+      "name": "Collection banner",
+      "settings": {
+        "show_description": {
+          "label": "Show collection description"
+        },
+        "show_image": {
+          "label": "Show collection image"
+        }
+      }
+    },
+    "main_collection_product_grid": {
+      "name": "Collection product grid",
+      "settings": {
+        "products_per_page": {
+          "label": "Products per page"
+        },
+        "columns_desktop": {
+          "label": "Desktop columns"
+        },
+        "enable_filtering": {
+          "label": "Enable filtering"
+        },
+        "enable_sorting": {
+          "label": "Enable sorting"
+        }
+      }
+    },
+    "main_list_collections": {
+      "name": "Collections list",
+      "settings": {
+        "title": {
+          "label": "Heading"
+        }
+      }
+    },
+    "main_search": {
+      "name": "Search results"
+    },
+    "main_cart": {
+      "name": "Cart items"
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "presets": {
+        "name": "Featured collection"
+      },
+      "settings": {
+        "kicker": {
+          "label": "Kicker"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "collection": {
+          "label": "Collection"
+        },
+        "products_to_show": {
+          "label": "Maximum products to show"
+        },
+        "show_view_all": {
+          "label": "Show 'View all' link"
+        }
+      }
+    },
+    "editorial_banner": {
+      "name": "Editorial split banner",
+      "presets": {
+        "name": "Editorial split banner"
+      },
+      "settings": {
+        "layout": {
+          "label": "Media placement",
+          "image_first": "Image first",
+          "image_last": "Image second"
+        },
+        "image": {
+          "label": "Image"
+        },
+        "kicker": {
+          "label": "Kicker"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "body": {
+          "label": "Body"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        }
+      }
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "presets": {
+        "name": "Rich text"
+      },
+      "settings": {
+        "alignment": {
+          "label": "Alignment",
+          "start": "Start",
+          "center": "Center"
+        }
+      },
+      "blocks": {
+        "heading": {
+          "name": "Heading",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            }
+          }
+        },
+        "text": {
+          "name": "Text",
+          "settings": {
+            "text": {
+              "label": "Content"
+            }
+          }
+        },
+        "button": {
+          "name": "Button",
+          "settings": {
+            "label": {
+              "label": "Label"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      }
+    },
+    "main_page": {
+      "name": "Page content"
+    },
+    "contact_form": {
+      "name": "Contact form",
+      "presets": {
+        "name": "Contact form"
+      },
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        }
+      }
+    },
+    "main_blog": {
+      "name": "Blog posts"
+    },
+    "main_article": {
+      "name": "Article content"
+    },
+    "main_404": {
+      "name": "404 page"
+    },
+    "main_password": {
+      "name": "Password page",
+      "settings": {
+        "background_image": { "label": "Background image" },
+        "heading": { "label": "Custom heading" },
+        "subheading": { "label": "Custom message" },
+        "show_newsletter": { "label": "Show launch newsletter signup" }
+      }
+    },
+    "main_auth": {
+      "settings": {
+        "editorial_image": {
+          "label": "Editorial showcase image"
+        },
+        "image_position": {
+          "label": "Showcase position (desktop)",
+          "start": "Start (left in LTR)",
+          "end": "End (right in LTR)"
+        },
+        "showcase_eyebrow": {
+          "label": "Showcase eyebrow (optional)"
+        },
+        "showcase_heading": {
+          "label": "Showcase heading (optional)"
+        },
+        "showcase_text": {
+          "label": "Showcase description (optional)"
+        }
+      }
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer registration"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    },
+    "main_activate_account": {
+      "name": "Activate account"
+    },
+    "atelier_departments": {
+      "name": "Atelier Department Index",
+      "presets": {
+        "name": "Atelier Department Index"
+      },
+      "settings": {
+        "kicker": { "label": "Kicker" },
+        "heading": { "label": "Heading" }
+      },
+      "blocks": {
+        "department": {
+          "name": "Department",
+          "settings": {
+            "title": { "label": "Department title" },
+            "subtitle": { "label": "Subtitle" },
+            "collection": { "label": "Collection" },
+            "image": { "label": "Preview image" },
+            "link": { "label": "Custom link" }
+          }
+        }
+      }
+    },
+    "atelier_craft": {
+      "name": "Material & Craft Anatomy",
+      "presets": {
+        "name": "Material & Craft Anatomy"
+      },
+      "settings": {
+        "image": { "label": "Anatomy image" },
+        "kicker": { "label": "Kicker" },
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Description" }
+      },
+      "blocks": {
+        "spec": {
+          "name": "Callout specification",
+          "settings": {
+            "title": { "label": "Title" },
+            "metric": { "label": "Code / metric" },
+            "text": { "label": "Details" },
+            "pos_x": { "label": "Marker X position" },
+            "pos_y": { "label": "Marker Y position" }
+          }
+        }
+      }
+    },
+    "atelier_marquee": {
+      "name": "Atelier Seam Ribbon",
+      "presets": {
+        "name": "Atelier Seam Ribbon"
+      },
+      "settings": {
+        "speed": { "label": "Cycle duration" }
+      },
+      "blocks": {
+        "phrase": {
+          "name": "Ribbon item",
+          "settings": {
+            "text": { "label": "Text" }
+          }
+        }
+      }
+    },
+    "atelier_lookbook": {
+      "name": "Accordion Lookbook",
+      "presets": {
+        "name": "Accordion Lookbook"
+      },
+      "settings": {
+        "kicker": { "label": "Kicker" },
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" }
+      },
+      "blocks": {
+        "panel": {
+          "name": "Lookbook panel",
+          "settings": {
+            "title": { "label": "Panel title" },
+            "tag": { "label": "Category tag" },
+            "product": { "label": "Featured piece" },
+            "image": { "label": "Custom image" },
+            "link": { "label": "Custom link" }
+          }
+        }
+      }
+    },
+    "atelier_video": {
+      "name": "Runway Film",
+      "presets": { "name": "Runway Film" },
+      "settings": {
+        "video": { "label": "Video" },
+        "cover_image": { "label": "Cover image" },
+        "kicker": { "label": "Kicker" },
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" },
+        "button_label": { "label": "Button label" },
+        "button_link": { "label": "Button link" }
+      }
+    },
+    "atelier_collage": {
+      "name": "Shoppable Collage",
+      "presets": { "name": "Shoppable Collage" },
+      "settings": {
+        "kicker": { "label": "Kicker" },
+        "heading": { "label": "Heading" }
+      },
+      "blocks": {
+        "tile": {
+          "name": "Collage plate",
+          "settings": {
+            "product": { "label": "Product" },
+            "image": { "label": "Custom image" },
+            "tag": { "label": "Plate tag" },
+            "heading": { "label": "Custom title" },
+            "link": { "label": "Custom link" }
+          }
+        }
+      }
+    },
+    "atelier_care": {
+      "name": "Care & Dispatch",
+      "presets": { "name": "Care & Dispatch" },
+      "settings": {
+        "kicker": { "label": "Kicker" },
+        "heading": { "label": "Heading" },
+        "subheading": { "label": "Subheading" }
+      },
+      "blocks": {
+        "item": {
+          "name": "Care question",
+          "settings": {
+            "question": { "label": "Question" },
+            "answer": { "label": "Answer" }
+          }
+        }
+      }
+    }
+  }
+}

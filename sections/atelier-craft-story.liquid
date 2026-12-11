@@ -1,0 +1,196 @@
+{%- if section.settings.enable_section != false -%}
+{{ 'section-atelier-editorial.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign craft_heading = section.settings.heading
+  if craft_heading == blank
+    assign craft_heading = 'sections.atelier_craft.default_heading' | t | replace: '&amp;', '&'
+  endif
+  assign craft_kicker = section.settings.kicker
+  if craft_kicker == blank
+    assign craft_kicker = 'sections.atelier_craft.default_kicker' | t | replace: '&amp;', '&'
+  endif
+-%}
+
+<section class="vq-section vq-craft color-{{ section.settings.color_scheme }}" data-vq-slot="craft" aria-label="{{ craft_heading | escape }}">
+  <div class="vq-container">
+    <atelier-craft class="vq-craft-grid">
+      <div class="vq-craft-visual">
+        <div class="vq-craft-frame">
+          {%- if section.settings.image != blank -%}
+            {{
+              section.settings.image
+              | image_url: width: 1100
+              | image_tag:
+                widths: '540, 800, 1100',
+                sizes: '(min-width: 990px) 46vw, 100vw',
+                width: 900,
+                height: 1100,
+                loading: 'lazy',
+                decoding: 'async',
+                alt: craft_heading | escape
+            }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+          {%- endif -%}
+
+          {%- for block in section.blocks -%}
+            <button
+              type="button"
+              class="vq-craft-marker{% if forloop.first %} is-active{% endif %}"
+              data-craft-pin="{{ forloop.index0 }}"
+              style="left: {{ block.settings.pos_x }}%; top: {{ block.settings.pos_y }}%;"
+              aria-label="0{{ forloop.index }}: {{ block.settings.title | default: craft_heading | escape }}"
+              aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span>0{{ forloop.index }}</span>
+            </button>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="vq-craft-specs">
+        <p class="vq-kicker" dir="auto">{{ craft_kicker | escape }}</p>
+        <h2 class="vq-section__title" dir="auto">{{ craft_heading | escape }}</h2>
+        {%- if section.settings.subheading != blank -%}
+          <p class="vq-craft-lead" dir="auto">{{ section.settings.subheading | escape }}</p>
+        {%- endif -%}
+
+        <div class="vq-craft-tabs" role="tablist" aria-label="{{ craft_heading | escape }}">
+          {%- for block in section.blocks -%}
+            {%- liquid
+              assign spec_title = block.settings.title
+              if spec_title == blank
+                assign spec_title = 'sections.atelier_craft.default_spec_title' | t
+              endif
+              assign spec_body = block.settings.text
+              if spec_body == blank
+                assign spec_body = 'sections.atelier_craft.default_spec_body' | t
+              endif
+            -%}
+            <div class="vq-craft-card{% if forloop.first %} is-active{% endif %}" data-craft-card="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+              <button
+                type="button"
+                class="vq-craft-card__head"
+                role="tab"
+                data-craft-tab="{{ forloop.index0 }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+              >
+                <span class="vq-craft-card__idx">0{{ forloop.index }}</span>
+                <span class="vq-craft-card__title" dir="auto">{{ spec_title | escape }}</span>
+                {%- if block.settings.metric != blank -%}
+                  <span class="vq-craft-card__metric" dir="auto">{{ block.settings.metric | escape }}</span>
+                {%- endif -%}
+              </button>
+              <div class="vq-craft-card__body" {% unless forloop.first %}hidden{% endunless %}>
+                <p dir="auto">{{ spec_body | escape }}</p>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+      </div>
+    </atelier-craft>
+  </div>
+</section>
+
+<script src="{{ 'section-atelier-editorial.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.atelier_craft.name",
+  "tag": "div",
+  "class": "section-atelier-craft",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.atelier_craft.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.atelier_craft.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.atelier_craft.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:sections.atelier_craft.settings.subheading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "spec",
+      "name": "t:sections.atelier_craft.blocks.spec.name",
+      "limit": 5,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.atelier_craft.blocks.spec.settings.title.label"
+        },
+        {
+          "type": "text",
+          "id": "metric",
+          "label": "t:sections.atelier_craft.blocks.spec.settings.metric.label"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:sections.atelier_craft.blocks.spec.settings.text.label"
+        },
+        {
+          "type": "range",
+          "id": "pos_x",
+          "min": 10,
+          "max": 90,
+          "step": 2,
+          "unit": "%",
+          "default": 48,
+          "label": "t:sections.atelier_craft.blocks.spec.settings.pos_x.label"
+        },
+        {
+          "type": "range",
+          "id": "pos_y",
+          "min": 10,
+          "max": 90,
+          "step": 2,
+          "unit": "%",
+          "default": 36,
+          "label": "t:sections.atelier_craft.blocks.spec.settings.pos_y.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.atelier_craft.presets.name",
+      "blocks": [
+        { "type": "spec", "settings": { "pos_x": 46, "pos_y": 28 } },
+        { "type": "spec", "settings": { "pos_x": 54, "pos_y": 54 } },
+        { "type": "spec", "settings": { "pos_x": 48, "pos_y": 78 } }
+      ]
+    }
+  ]
+}
+{% endschema %}

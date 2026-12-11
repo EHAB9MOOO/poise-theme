@@ -1,0 +1,129 @@
+{%- liquid
+  assign ar = false
+  if rail_lang == 'ar'
+    assign ar = true
+  endif
+  assign labels_en = 'Olive puffer|Leather jacket|Tailored blazer|Ivory shirt|Burgundy dress|Tailored trousers' | split: '|'
+  assign labels_ar = 'جاكت بامب زيتوني|جاكت جلد|بليزر|قميص عاجي|فستان نبيتي|بنطلون كلاسيك' | split: '|'
+  assign blocks = section.blocks | where: 'type', 'new_piece'
+  assign garments = section.blocks | where: 'type', 'garment'
+  assign artwork = images['kord-rail-views-pilot.png']
+-%}
+{%- capture pieces -%}
+  {%- for block in blocks -%}
+    {%- liquid
+      assign p = block.settings.product
+      assign design = block.settings.design | plus: 0
+      assign garment = nil
+      if p != blank
+        for candidate in garments
+          if candidate.settings.product.id == p.id
+            assign garment = candidate
+            break
+          endif
+        endfor
+      endif
+      assign front_image = block.settings.front_image | default: garment.settings.front_image | default: p.featured_image
+      assign side_image = block.settings.side_image | default: garment.settings.side_image | default: p.images[1] | default: front_image
+      assign name = p.title | default: block.settings.title
+      assign back_url = ''
+      assign side_url = nil
+      if p != blank or front_image != blank
+        assign design = 0
+        if name == blank
+          assign name = front_image.alt
+          if name == blank
+            if ar
+              assign name = 'قطعة جديدة'
+            else
+              assign name = 'New piece'
+            endif
+          endif
+        endif
+        if front_image != blank
+          assign front_url = front_image | image_url: width: 1100
+          assign side_url = side_image | image_url: width: 900
+        else
+          assign front_url = 'product-1' | placeholder_svg_tag | base64_encode | prepend: 'data:image/svg+xml;base64,'
+        endif
+        assign back_image = garment.settings.back_image | default: p.images[2]
+        if back_image != blank
+          assign back_url = back_image | image_url: width: 1100
+        endif
+      elsif design > 0 and design <= 6
+        assign idx = design | minus: 1
+        if name == blank or name == labels_en[idx]
+          assign name = labels_en[idx]
+          if ar
+            assign name = labels_ar[idx]
+          endif
+        endif
+        assign crop = idx | times: 20
+        assign left = artwork.width | times: idx | divided_by: 6 | floor
+        assign next_idx = idx | plus: 1
+        assign right = artwork.width | times: next_idx | divided_by: 6 | floor
+        assign width = right | minus: left
+        assign top = artwork.height | divided_by: 2 | floor
+        assign height = artwork.height | minus: top
+        assign front_url = artwork | image_url: crop: 'region', crop_left: left, crop_top: top, crop_width: width, crop_height: height, width: width
+        assign side_url = artwork | image_url: crop: 'region', crop_left: left, crop_top: 0, crop_width: width, crop_height: top, width: width
+        if block.settings.side_image != blank
+          assign side_url = block.settings.side_image | image_url: width: 900
+        endif
+      else
+        continue
+      endif
+      assign side_url = side_url | default: front_url
+    -%}
+    {%- capture record -%}
+      {"name":{{ name | json }},"type":{{ p.type | json }},"url":{{ p.url | json }},
+       "side":{{ side_url | json }},"front":{{ front_url | json }},"back":{% if back_url != blank %}{{ back_url | json }}{% else %}null{% endif %},
+       "previewPrice":{{ block.settings.preview_price | json }},"variants":{% render 'capsule-rail-variants', product: p %}}
+    {%- endcapture -%}
+    <button type="button" class="piece kord-editorial-piece" data-design="{% if design > 0 %}{{ design }}{% else %}product{% endif %}"
+      data-piece-record="{{ record | strip | escape }}" {{ block.shopify_attributes }}
+      aria-haspopup="dialog" aria-expanded="false" aria-pressed="false"{% if design > 0 %} style="--crop:{{ crop }}%"{% endif %}>
+      <span class="kord-editorial-stage" aria-hidden="true">
+        <svg class="kord-editorial-hook" viewBox="0 0 16 26" preserveAspectRatio="none" fill="none" focusable="false">
+          <path d="M3.5 3C4.3 1.7 5.7 1.1 7.3 1.1c3.1 0 5.2 2.8 5 6-.2 3-1.7 5.2-3.2 7.3C8.2 15.7 8 17.2 8 19v6" stroke="#564d42" stroke-width="1.65" stroke-linecap="round"/>
+          <path d="M4.6 2.1c.8-.6 1.6-.8 2.6-.8 2.6 0 4.5 2.2 4.6 4.9M9 14.1c-.96 1.5-1.25 3-1.25 4.9v4.4" stroke="#d7cabb" stroke-width=".55" stroke-linecap="round"/>
+          <ellipse cx="8" cy="25.3" rx="1.5" ry=".75" fill="#706252"/>
+        </svg>
+        <span class="kord-editorial-view">
+          {%- if design > 0 and block.settings.side_image == blank -%}
+            <span class="kord-editorial-side"></span>
+          {%- else -%}
+            <img class="kord-editorial-side kord-custom-view" src="{{ side_url | escape }}" width="320" height="480" draggable="false" alt="">
+          {%- endif -%}
+          {%- if design > 0 -%}
+            <span class="kord-editorial-front"></span>
+          {%- else -%}
+            <img class="kord-editorial-front kord-custom-view" src="{{ front_url | escape }}" width="320" height="480" draggable="false" alt="">
+          {%- endif -%}
+        </span>
+      </span>
+      <span class="kord-editorial-label">{{ name | escape }}</span>
+    </button>
+  {%- endfor -%}
+{%- endcapture -%}
+{%- assign pieces = pieces | strip -%}
+{%- if pieces != blank -%}
+  <capsule-rail data-new-pieces data-autoplay="false" data-one-size="{{ 'products.product.one_size' | t | escape }}"
+    data-no-price="{% if ar %}السعر غير متاح{% else %}Price not available{% endif %}">
+    <section class="kord-editorial-rail" dir="{% if ar %}rtl{% else %}ltr{% endif %}" aria-label="{% if ar %}القطع الجديدة{% else %}New pieces{% endif %}">
+      <header>
+        <h2>{% if ar %}القطع الجديدة{% else %}New pieces{% endif %}</h2>
+        <p>{% if ar %}اضغط على القطعة عشان تشوف صورتها وسعرها.{% else %}Select a garment to see its photo and price.{% endif %}</p>
+      </header>
+      <div class="rail-stage" tabindex="0" role="region" aria-label="{{ 'sections.capsule_rail.stage_label' | t }}" data-rail-stage>
+        <div class="rail-line" aria-hidden="true"></div>
+        <div class="rail-items" data-rail-items style="--kord-art:url('{{ 'kord-rail-views-pilot.png' | file_img_url: '1774x' }}')"></div>
+      </div>
+      {{ controls }}
+      <template data-rail-designs>{{ pieces }}</template>
+    </section>
+    {% render 'capsule-rail-product-sheet', rail_panel_id: section.id %}
+  </capsule-rail>
+{%- elsif request.design_mode -%}
+  <p>{% if ar %}أضف بلوك New piece واختر منتجًا أو صورة لعرض أول قطعة.{% else %}Add a New piece block and choose a product or front image to display your first garment.{% endif %}</p>
+{%- endif -%}

@@ -1,0 +1,113 @@
+{{ 'section-pages.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container vq-page-narrow">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="vq-section__title">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+
+    {%- form 'contact', id: 'ContactForm', class: 'vq-contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="vq-form-status vq-form-status--success" role="status" tabindex="-1" autofocus>
+          {%- render 'icon', name: 'check', size: 16 -%}
+          <span>{{ 'templates.contact.form.post_success' | t }}</span>
+        </div>
+      {%- elsif form.errors -%}
+        <div class="vq-form-status vq-form-status--error" role="alert" tabindex="-1" autofocus>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+
+      <div class="vq-contact-form__row">
+        <div class="vq-field">
+          <label for="ContactForm-name">{{ 'templates.contact.form.name' | t }}</label>
+          <input
+            id="ContactForm-name"
+            type="text"
+            name="contact[name]"
+            autocomplete="name"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            placeholder="{{ 'templates.contact.form.name_placeholder' | t }}"
+            class="vq-input"
+          >
+        </div>
+
+        <div class="vq-field">
+          <label for="ContactForm-email">{{ 'templates.contact.form.email' | t }} <span aria-hidden="true">*</span></label>
+          <input
+            id="ContactForm-email"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            required
+            aria-required="true"
+            placeholder="{{ 'templates.contact.form.email_placeholder' | t }}"
+            class="vq-input"
+          >
+        </div>
+      </div>
+
+      <div class="vq-field">
+        <label for="ContactForm-phone">{{ 'templates.contact.form.phone' | t }}</label>
+        <input
+          id="ContactForm-phone"
+          type="tel"
+          name="contact[phone]"
+          autocomplete="tel"
+          pattern="[0-9\-+\s()]*"
+          value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+          placeholder="{{ 'templates.contact.form.phone_placeholder' | t }}"
+          class="vq-input"
+        >
+      </div>
+
+      <div class="vq-field">
+        <label for="ContactForm-body">{{ 'templates.contact.form.comment' | t }} <span aria-hidden="true">*</span></label>
+        <textarea
+          id="ContactForm-body"
+          rows="6"
+          name="contact[body]"
+          required
+          aria-required="true"
+          placeholder="{{ 'templates.contact.form.comment_placeholder' | t }}"
+          class="vq-textarea"
+        >{{ form.body }}</textarea>
+      </div>
+
+      <button type="submit" class="vq-btn vq-btn--primary">
+        {{ 'templates.contact.form.send' | t }}
+      </button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.contact_form.name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "Contact the Atelier",
+      "label": "t:sections.contact_form.settings.heading.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact_form.presets.name"
+    }
+  ]
+}
+{% endschema %}

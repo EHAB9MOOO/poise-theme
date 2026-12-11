@@ -1,0 +1,893 @@
+{%- if section.settings.enable_section != false -%}
+{%- liquid
+  assign rail_key = section.id | split: '__' | last
+  assign rail_lang = request.locale.iso_code | slice: 0, 2
+  assign rail_choice = section.settings.displayed_rail | default: 'atelier'
+  assign rail_panel_id = section.id
+  assign rail_garments = section.blocks | where: 'type', 'garment'
+  assign rail_manual = rail_garments
+  assign rail_products = section.settings.collection.products
+  assign rail_long = false
+  assign selected_category = nil
+
+  unless rail_choice == 'atelier' or rail_choice == 'editorial'
+    assign category_label = rail_choice
+    if rail_choice == 'category'
+      assign category_label = section.settings.category_name | handleize
+    endif
+    assign categories = section.blocks | where: 'type', 'rail_category'
+    for category in categories
+      assign category_key = category.id | split: '__' | last
+      assign label = category.settings.heading | default: category.settings.collection.title | handleize
+      assign matches_category = false
+      if category_label != blank and label == category_label
+        assign matches_category = true
+      elsif rail_choice == 'hoodies' and category_key == 'rail_hoodies'
+        assign matches_category = true
+      elsif rail_choice == 't-shirts' and category_key == 'rail_tees'
+        assign matches_category = true
+      endif
+      if matches_category and category.settings.show_rail
+        assign products = category.settings.products | default: category.settings.collection.products
+        if products.size > 0
+          assign selected_category = category
+          assign rail_manual = nil
+          assign rail_products = products
+          assign rail_long = category.settings.long_rail
+          break
+        endif
+      endif
+    endfor
+  endunless
+-%}
+<div class="kord-rail-picker" {% if rail_key == 'capsule_rail' %}id="rail"{% endif %}>
+{%- if request.design_mode and selected_category == blank and rail_choice != 'atelier' and rail_choice != 'editorial' -%}
+  <p role="status">{% if rail_lang == 'ar' %}فعّل فئة الرايل واختر منتجاتها من إعدادات البلوك. يظهر رايل الأتيليه حتى تصبح الفئة جاهزة.{% else %}Enable the matching rail category and choose its products in the block settings. The Atelier Rail is shown until the category is ready.{% endif %}</p>
+{%- endif -%}
+{%- capture atelier_rail_controls -%}
+<div class="controls">
+  <button type="button" class="rail-ctrl-btn" data-rail-prev aria-label="{{ 'general.pagination.previous' | t }}">
+    <svg width="16" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 6H1M6 1L1 6l5 5"/></svg>
+  </button>
+  <div class="rail-progress" aria-hidden="true">
+    <span data-rail-progress></span>
+  </div>
+  <button type="button" class="rail-ctrl-btn rail-ctrl-btn--motion" data-rail-motion aria-label="{{ 'accessibility.pause_autoplay' | t }}" aria-pressed="true">&#8545;</button>
+  <button type="button" class="rail-ctrl-btn" data-rail-next aria-label="{{ 'general.pagination.next' | t }}">
+    <svg width="16" height="12" viewBox="0 0 20 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h18M14 1l5 5-5 5"/></svg>
+  </button>
+</div>
+{%- endcapture -%}
+{%- unless rail_choice == 'editorial' -%}
+{%- liquid
+  assign rail_edition = section.settings.edition
+  if rail_edition == blank
+    assign rail_edition = 'atelier'
+  endif
+  assign items_count = 0
+  assign first_rail_img = nil
+  assign first_rail_title = ''
+  assign first_rail_price = ''
+  assign brand_prefix = ''
+  if settings.brand_name != blank
+    assign brand_prefix = settings.brand_name | append: ' '
+  endif
+  if rail_manual.size > 0
+    for block in rail_manual
+      if block.settings.product != blank
+        assign items_count = items_count | plus: 1
+        if first_rail_img == nil
+          assign first_rail_img = block.settings.front_image
+          if first_rail_img == blank
+            assign first_rail_img = block.settings.product.featured_media
+          endif
+          assign first_rail_title = block.settings.product.title
+          if brand_prefix != ''
+            assign first_rail_title = first_rail_title | replace: 'VELTRIQ ', brand_prefix
+          endif
+          assign fv = block.settings.product.selected_or_first_available_variant
+          if settings.currency_code_enabled
+            assign first_rail_price = fv.price | default: block.settings.product.price | money_with_currency
+          else
+            assign first_rail_price = fv.price | default: block.settings.product.price | money
+          endif
+        endif
+      endif
+    endfor
+  elsif rail_products.size > 0
+    assign items_count = rail_products.size
+    assign first_rail_prod = rail_products.first
+    if first_rail_prod != blank
+      assign first_rail_img = first_rail_prod.featured_media
+      assign first_rail_title = first_rail_prod.title
+      if brand_prefix != ''
+        assign first_rail_title = first_rail_title | replace: 'VELTRIQ ', brand_prefix
+      endif
+      assign fv = first_rail_prod.selected_or_first_available_variant
+      if settings.currency_code_enabled
+        assign first_rail_price = fv.price | default: first_rail_prod.price | money_with_currency
+      else
+        assign first_rail_price = fv.price | default: first_rail_prod.price | money
+      endif
+    endif
+  endif
+
+  assign rail_kicker = section.settings.kicker
+  if rail_kicker == blank
+    assign rail_kicker = 'sections.capsule_rail.default_kicker' | t
+  endif
+  assign rail_kicker_extra = section.settings.kicker_extra
+  if rail_kicker_extra == blank
+    assign rail_kicker_extra = 'sections.capsule_rail.default_kicker_extra' | t
+  endif
+  assign rail_heading = section.settings.heading
+  if rail_heading == blank
+    assign rail_heading = 'sections.capsule_rail.default_heading' | t
+  endif
+  assign rail_subheading = section.settings.subheading
+  if rail_subheading == blank
+    assign rail_subheading = 'sections.capsule_rail.default_subheading' | t
+  endif
+  assign rail_intro = section.settings.intro_text
+  if rail_intro == blank
+    assign rail_intro = 'sections.capsule_rail.default_intro' | t
+  endif
+-%}
+
+{%- capture rail_catalog_script -%}
+  <script type="application/json" data-rail-catalog>
+    [
+      {%- assign printed = 0 -%}
+      {%- if rail_manual.size > 0 -%}
+        {%- for block in rail_manual -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p != blank -%}
+            {%- if printed > 0 -%},{%- endif -%}
+            {%- assign printed = printed | plus: 1 -%}
+            {%- assign side_img = block.settings.side_image | default: p.images[0] | default: p.featured_image -%}
+            {%- assign front_img = block.settings.front_image | default: p.images[1] | default: p.featured_image -%}
+            {%- assign back_img = block.settings.back_image | default: p.images[2] -%}
+            {%- assign p_title = p.title -%}
+            {%- if brand_prefix != '' -%}
+              {%- assign p_title = p_title | replace: 'VELTRIQ ', brand_prefix -%}
+            {%- endif -%}
+            {
+              "name": {{ p_title | json }},
+              "type": {{ p.type | default: p.vendor | json }},
+              "url": {{ p.url | json }},
+              "isTee": {{ block.settings.is_tee | json }},
+              "side": {{ side_img | image_url: width: 900 | json }},
+              "front": {{ front_img | image_url: width: 1100 | json }},
+              "back": {%- if back_img -%}{{ back_img | image_url: width: 1100 | json }}{%- else -%}null{%- endif -%},
+              "variants": {% render 'capsule-rail-variants', product: p %}
+            }
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif rail_products.size > 0 -%}
+        {%- for p in rail_products limit: 12 -%}
+          {%- if printed > 0 -%},{%- endif -%}
+          {%- assign printed = printed | plus: 1 -%}
+          {%- assign side_img = p.images[0] | default: p.featured_image -%}
+          {%- assign front_img = p.images[1] | default: p.featured_image -%}
+          {%- assign back_img = p.images[2] -%}
+          {%- assign rail_is_tee = false -%}
+          {%- for existing_garment in rail_garments -%}
+            {%- if existing_garment.settings.product.id == p.id -%}
+              {%- assign side_img = existing_garment.settings.side_image | default: side_img -%}
+              {%- assign front_img = existing_garment.settings.front_image | default: front_img -%}
+              {%- assign back_img = existing_garment.settings.back_image | default: back_img -%}
+              {%- assign rail_is_tee = existing_garment.settings.is_tee -%}
+              {%- break -%}
+            {%- endif -%}
+          {%- endfor -%}
+          {%- assign p_title = p.title -%}
+          {%- if brand_prefix != '' -%}
+            {%- assign p_title = p_title | replace: 'VELTRIQ ', brand_prefix -%}
+          {%- endif -%}
+          {
+            "name": {{ p_title | json }},
+            "type": {{ p.type | default: p.vendor | json }},
+            "url": {{ p.url | json }},
+            "isTee": {{ rail_is_tee | json }},
+            "side": {{ side_img | image_url: width: 900 | json }},
+            "front": {{ front_img | image_url: width: 1100 | json }},
+            "back": {%- if back_img -%}{{ back_img | image_url: width: 1100 | json }}{%- else -%}null{%- endif -%},
+            "variants": {% render 'capsule-rail-variants', product: p %}
+          }
+        {%- endfor -%}
+      {%- endif -%}
+    ]
+  </script>
+{%- endcapture -%}
+
+{%- assign rail_ssr_hero = '' -%}
+
+{%- capture rail_atelier_markup -%}
+<capsule-rail
+  id="CapsuleRail-{{ rail_panel_id }}"
+  class="color-{{ section.settings.color_scheme }}"
+  data-vq-slot="rail"{% if rail_long %} data-kord-long-rail{% endif %}
+  data-vq-edition="atelier"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-one-size="{{ 'products.product.one_size' | t | escape }}"
+  style="--rail-hook-url: url('{{ 'rail-hanger-hook.svg' | asset_url }}');"
+>
+  <section
+    id="RailPanel-{{ rail_panel_id }}"
+    class="rail-demo"
+    aria-label="{{ rail_heading | escape }}"
+  >
+    {%- if rail_kicker != blank -%}
+      <div class="rail-header-strip">
+        <p class="rail-kicker" dir="auto">
+          {{ rail_kicker | escape }}
+          {%- if rail_kicker_extra != blank -%}
+            <span class="kicker-extra"> &nbsp; &middot; &nbsp; {{ rail_kicker_extra | escape }}</span>
+          {%- endif -%}
+        </p>
+      </div>
+    {%- endif -%}
+
+    {%- if items_count > 0 -%}
+      <div
+        class="rail-stage"
+        tabindex="0"
+        role="region"
+        aria-label="{{ 'sections.capsule_rail.stage_label' | t }}"
+        data-vq-parallax="0.08" data-rail-stage
+      >
+        <div class="rail-ruler" aria-hidden="true">
+          <span>00</span><span>10</span><span>20</span><span>30</span>
+          <span class="rail-ruler__center" data-rail-reticle>ATELIER 01</span>
+          <span>40</span><span>50</span><span>60</span><span>70</span>
+        </div>
+        <div class="rail-line" aria-hidden="true"></div>
+        <div class="rail-spotlight-zone" aria-hidden="true"></div>
+        <div class="rail-items" data-rail-items>{{ rail_ssr_hero }}</div>
+      </div>
+
+      <div class="rail-caption">
+        <div class="caption-intro">
+          {%- if rail_intro != blank -%}
+            <p dir="auto">{{ rail_intro | escape }}</p>
+          {%- endif -%}
+          {{ atelier_rail_controls }}
+        </div>
+
+        <div class="rail-focus-dock" data-rail-focus-dock>
+          <div class="rail-focus-dock__meta">
+            <span class="rail-focus-dock__idx" data-rail-dock-idx>01 / {{ items_count | prepend: '0' | slice: -2, 2 }}</span>
+            <strong class="rail-focus-dock__name" data-rail-dock-name>{{ first_rail_title | escape }}</strong>
+            <span class="rail-focus-dock__price" data-rail-dock-price>{{ first_rail_price }}</span>
+          </div>
+          <button type="button" class="selection-cta" data-rail-selected-cta>
+            {{ 'sections.capsule_rail.piece_details' | t }} <span aria-hidden="true">&#8599;</span>
+          </button>
+        </div>
+
+        <div class="caption-title">
+          {%- if rail_heading != blank -%}
+            {%- if section.index == 1 -%}
+              <h1 dir="auto">{{ rail_heading | escape }}</h1>
+            {%- else -%}
+              <h2 dir="auto">{{ rail_heading | escape }}</h2>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if rail_subheading != blank -%}
+            <p dir="auto">{{ rail_subheading | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      {% render 'capsule-rail-product-sheet', rail_panel_id: rail_panel_id %}
+
+      {{ rail_catalog_script }}
+    {%- else -%}
+      <div class="rail-placeholder-stage">
+        {%- for i in (1..5) -%}
+          <div class="rail-placeholder-card">
+            {{ 'product-' | append: i | placeholder_svg_tag: 'vq-placeholder-svg' }}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="rail-caption">
+        <div class="caption-intro">
+          <p>{{ 'sections.capsule_rail.onboarding_hint' | t }}</p>
+        </div>
+        <div class="caption-title">
+          <h2>{{ section.settings.heading | escape }}</h2>
+          <p>{{ section.settings.subheading | escape }}</p>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</capsule-rail>
+{%- endcapture -%}
+
+{%- capture rail_classic_markup -%}
+<capsule-rail-classic
+  id="CapsuleRailClassic-{{ rail_panel_id }}"
+  class="color-{{ section.settings.color_scheme }}"
+  data-vq-slot="rail"{% if rail_long %} data-kord-long-rail{% endif %}
+  data-vq-edition="classic"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-one-size="{{ 'products.product.one_size' | t | escape }}"
+  style="--rail-hook-url: url('{{ 'rail-hanger-hook.svg' | asset_url }}');"
+>
+  <section
+    id="RailPanel-{{ rail_panel_id }}"
+    class="rail-demo"
+    aria-label="{{ rail_heading | escape }}"
+  >
+    {%- if rail_kicker != blank -%}
+      <p class="rail-kicker" dir="auto">
+        {{ rail_kicker | escape }}
+        {%- if rail_kicker_extra != blank -%}
+          <span class="kicker-extra"> &nbsp; &middot; &nbsp; {{ rail_kicker_extra | escape }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {%- if items_count > 0 -%}
+      <div
+        class="rail-stage"
+        tabindex="0"
+        role="region"
+        aria-label="{{ 'sections.capsule_rail.stage_label' | t }}"
+        data-rail-stage
+      >
+        <div class="rail-line" aria-hidden="true"></div>
+        <div class="rail-items" data-rail-items>{{ rail_ssr_hero }}</div>
+      </div>
+
+      <div class="rail-caption">
+        <div class="caption-intro">
+          {%- if rail_intro != blank -%}
+            <p dir="auto">{{ rail_intro | escape }}</p>
+          {%- endif -%}
+          <div class="rail-progress" aria-hidden="true">
+            <span data-rail-progress></span>
+          </div>
+          <div class="controls">
+            <button type="button" data-rail-prev aria-label="{{ 'general.pagination.previous' | t }}">&larr;</button>
+            <button type="button" data-rail-next aria-label="{{ 'general.pagination.next' | t }}">&rarr;</button>
+            <button type="button" data-rail-motion aria-label="{{ 'accessibility.pause_autoplay' | t }}" aria-pressed="true">&#8545;</button>
+          </div>
+          <button type="button" class="selection-cta" data-rail-selected-cta hidden>
+            {{ 'sections.capsule_rail.piece_details' | t }} <span aria-hidden="true">&#8599;</span>
+          </button>
+        </div>
+
+        <div class="caption-title">
+          {%- if rail_heading != blank -%}
+            {%- if section.index == 1 -%}
+              <h1 dir="auto">{{ rail_heading | escape }}</h1>
+            {%- else -%}
+              <h2 dir="auto">{{ rail_heading | escape }}</h2>
+            {%- endif -%}
+          {%- endif -%}
+          {%- if rail_subheading != blank -%}
+            <p dir="auto">{{ rail_subheading | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+
+      <dialog class="rail-detail" data-rail-detail aria-labelledby="RailClassicTitle-{{ rail_panel_id }}">
+        <button
+          type="button"
+          class="detail-close"
+          data-rail-detail-close
+          aria-label="{{ 'accessibility.close' | t }}"
+        >
+          {{ 'accessibility.close' | t }} <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div class="detail-grid">
+          <div class="detail-image">
+            <img data-rail-detail-image alt="" width="800" height="1000">
+          </div>
+
+          <div class="detail-info">
+            <p class="detail-kicker" data-rail-detail-number>01 / 06</p>
+            <h2 id="RailClassicTitle-{{ rail_panel_id }}" data-rail-detail-title></h2>
+            <div class="detail-price-wrap">
+              <p class="detail-price" data-rail-detail-price></p>
+              <s class="detail-compare" data-rail-detail-compare hidden></s>
+            </div>
+
+            <div class="view-tabs" role="tablist" aria-label="{{ 'sections.capsule_rail.product_view' | t }}">
+              <button type="button" data-rail-front-tab role="tab" aria-selected="true">
+                {{ 'sections.capsule_rail.view_front' | t }}
+              </button>
+              <button type="button" data-rail-back-tab role="tab" aria-selected="false">
+                {{ 'sections.capsule_rail.view_back' | t }}
+              </button>
+            </div>
+
+            <p class="size-label">{{ 'products.product.size' | t }}</p>
+            <div class="size-row" role="group" aria-label="{{ 'products.product.select_size' | t }}" data-rail-sizes></div>
+
+            <button type="button" class="add-to-bag-btn" data-rail-add>
+              {{ 'products.product.add_to_cart' | t }}
+            </button>
+            <p class="detail-error" role="alert" data-rail-error></p>
+
+            <div class="detail-meta">
+              <span data-rail-detail-type></span>
+              <a href="#" class="detail-product-link" data-rail-product-link>
+                {{ 'products.product.view_full_details' | t }}
+              </a>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      {{ rail_catalog_script }}
+    {%- else -%}
+      <div class="rail-placeholder-stage">
+        {%- for i in (1..5) -%}
+          <div class="rail-placeholder-card">
+            {{ 'product-' | append: i | placeholder_svg_tag: 'vq-placeholder-svg' }}
+          </div>
+        {%- endfor -%}
+      </div>
+      <div class="rail-caption">
+        <div class="caption-intro">
+          <p>{{ 'sections.capsule_rail.onboarding_hint' | t }}</p>
+        </div>
+        <div class="caption-title">
+          <h2>{{ section.settings.heading | escape }}</h2>
+          <p>{{ section.settings.subheading | escape }}</p>
+        </div>
+      </div>
+    {%- endif -%}
+  </section>
+</capsule-rail-classic>
+{%- endcapture -%}
+
+
+  {%- if rail_edition == 'classic' -%}
+    {{ 'section-capsule-rail-classic.css' | asset_url | stylesheet_tag }}
+  {%- else -%}
+    {{ 'section-capsule-rail.css' | asset_url | stylesheet_tag }}
+  {%- endif -%}
+  <div{% if selected_category %} {{ selected_category.shopify_attributes }}{% endif %}>
+    {%- if rail_edition == 'classic' -%}{{ rail_classic_markup }}{%- else -%}{{ rail_atelier_markup }}{%- endif -%}
+  </div>
+  {%- if request.design_mode -%}
+    {%- if rail_edition == 'classic' -%}
+      <template data-vq-tpl="rail" data-vq-tpl-edition="atelier" data-css="{{ 'section-capsule-rail.css' | asset_url }}" data-js="{{ 'section-capsule-rail.js' | asset_url }}">{{ rail_atelier_markup }}</template>
+    {%- else -%}
+      <template data-vq-tpl="rail" data-vq-tpl-edition="classic" data-css="{{ 'section-capsule-rail-classic.css' | asset_url }}" data-js="{{ 'section-capsule-rail-classic.js' | asset_url }}">{{ rail_classic_markup }}</template>
+    {%- endif -%}
+  {%- endif -%}
+{%- else -%}
+{{ 'section-capsule-rail.css' | asset_url | stylesheet_tag }}
+{% render 'new-pieces-rail', section: section, rail_lang: rail_lang, controls: atelier_rail_controls %}
+{%- endunless -%}
+
+</div>
+<style>
+.kord-editorial-rail{background:radial-gradient(ellipse at 50% 24%,#f6ead6,#e6d0b1 85%);color:#30241c;text-align:center;padding:26px clamp(12px,4vw,56px) 24px;overflow:hidden}
+.kord-editorial-rail header p{margin:0;font-size:.83rem;line-height:1.4}.kord-editorial-rail header p:first-child{font-size:.73rem;letter-spacing:.12em;text-transform:uppercase}.kord-editorial-rail header h2{font:inherit;font-size:clamp(1.65rem,3.8vw,3rem);line-height:1.12;margin:8px 0}
+.kord-editorial-rail {
+  --design-width: clamp(156px, 15vw, 210px);
+  --design-stage-height: calc(var(--design-width) * 1.5 + 90px);
+}
+.kord-editorial-rail .rail-stage {
+  container-type: inline-size;
+  overflow: clip;
+  height: var(--design-stage-height);
+  min-height: var(--design-stage-height);
+  max-height: none;
+}
+.kord-editorial-rail .rail-line {
+  top: 45px;
+  height: 7px;
+  border-radius: 7px;
+  background: linear-gradient(#907358, #3d2e22 50%, #2b2119 78%, #49372a);
+}
+.kord-editorial-rail .rail-item { width: var(--design-width); height: auto; }
+.kord-editorial-rail .piece {
+  width: 100%;
+  height: auto;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  transform-origin: 50% 2px;
+}
+.kord-editorial-rail .piece::after { display: none; }
+.kord-editorial-rail .swing { transform-origin: 50% 2px; }
+.kord-editorial-stage {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  align-items: flex-start;
+  justify-content: center;
+  pointer-events: none;
+}
+.kord-editorial-view {
+  display: block;
+  position: relative;
+  width: var(--kord-scale, 100%);
+  aspect-ratio: 2 / 3;
+}
+.kord-editorial-piece:is([data-design="1"],[data-design="2"],[data-design="3"],[data-design="4"]) { --kord-scale: 84%; }
+.kord-editorial-side, .kord-editorial-front {
+  position: absolute;
+  inset: 0;
+  background-image: var(--kord-art);
+  background-size: 600% 200%;
+  background-repeat: no-repeat;
+}
+.kord-editorial-side { background-position: var(--crop) 0%; }
+.kord-editorial-front { background-position: var(--crop) 100%; opacity: 0; }
+.kord-editorial-piece[aria-pressed="true"] .kord-editorial-side { opacity: 0; }
+.kord-editorial-piece[aria-pressed="true"] .kord-editorial-front { opacity: 1; }
+.kord-editorial-label {
+  display: block;
+  padding: 7px 2px;
+  font-size: .84rem;
+  line-height: 1.2;
+  border-bottom: 1px solid transparent;
+}
+.kord-editorial-piece[aria-pressed="true"] .kord-editorial-label {
+  border-color: currentColor;
+  font-weight: 600;
+}
+html[data-color-mode=dark] .kord-editorial-rail{background:radial-gradient(ellipse at 50% 20%,#826954,#514032 85%);color:#fff4de}
+@media(max-width:749px) {
+  .kord-editorial-rail { --design-width: clamp(112px, 32vw, 150px); }
+  .kord-editorial-rail header h2 { font-size: 2rem; }
+}
+@container (width < 750px) {
+  .kord-editorial-rail .rail-line { top: 32px; }
+}
+@media(prefers-reduced-motion:reduce){.kord-editorial-rail .kord-editorial-piece .kord-editorial-view span{transition:none!important}}
+
+.kord-rail-picker [data-kord-long-rail] .rail-demo{height:auto;min-height:640px}.kord-rail-picker [data-kord-long-rail] .rail-stage{flex:0 0 545px;min-height:545px;max-height:none}.kord-rail-picker [data-kord-long-rail] .rail-item{height:480px}
+@media(max-width:749px){.kord-rail-picker [data-kord-long-rail] .rail-demo{min-height:0}.kord-rail-picker [data-kord-long-rail] .rail-stage{flex-basis:420px;min-height:420px}.kord-rail-picker [data-kord-long-rail] .rail-item{height:375px}}
+
+.kord-editorial-stage {
+  position: relative;
+  perspective: 720px;
+  perspective-origin: 50% 0;
+  isolation: isolate;
+  --hanger-drop: clamp(15px, calc(var(--design-width) * .112), 23px);
+}
+.kord-editorial-hook {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: calc(var(--hanger-drop) * .68);
+  height: calc(var(--hanger-drop) * 1.04);
+  transform: translateX(-50%);
+  overflow: visible;
+}
+.kord-editorial-view {
+  top: var(--hanger-drop);
+  transform-origin: 50% 0;
+  filter: drop-shadow(1px 4px 3px #3b291a2b);
+}
+.kord-editorial-piece[data-design="1"]{--side-anchor:58.3%;--front-anchor:53.9%;--inertia:510ms;--settle:635ms;--swing:2.15deg}
+.kord-editorial-piece[data-design="2"]{--side-anchor:57.6%;--front-anchor:53.2%;--inertia:480ms;--settle:600ms;--swing:1.65deg}
+.kord-editorial-piece[data-design="3"]{--side-anchor:56.3%;--front-anchor:53.3%;--inertia:455ms;--settle:575ms;--swing:1.55deg}
+.kord-editorial-piece[data-design="4"]{--side-anchor:52%;--front-anchor:53%;--inertia:410ms;--settle:535ms;--swing:2.5deg}
+.kord-editorial-piece[data-design="5"]{--side-anchor:52.5%;--front-anchor:51.9%;--side-wood:8.8%;--front-wood:7.9%;--inertia:510ms;--settle:655ms;--swing:2.65deg}
+.kord-editorial-piece[data-design="6"]{--side-anchor:51%;--front-anchor:51.1%;--side-wood:10%;--front-wood:9.6%;--inertia:470ms;--settle:590ms;--swing:1.7deg}
+/* Register both photographed hanger necks at the swivel while the shoulders and fabric turn together. */
+.kord-editorial-side { --wood-top: var(--side-wood, 11%); }
+.kord-editorial-front { --wood-top: var(--front-wood, 9.9%); }
+.kord-editorial-side, .kord-editorial-front {
+  translate: calc(50% - var(--kord-anchor)) calc(0% - var(--wood-top));
+  transform-origin: var(--kord-anchor) var(--wood-top);
+  backface-visibility: hidden;
+  clip-path: inset(var(--wood-top) 0 0);
+}
+/* Round the narrow wooden neck in profile. The trouser bar has a straight top edge. */
+.kord-editorial-piece:not([data-design="6"]) .kord-editorial-side {
+  mask-image:
+    radial-gradient(ellipse 2.3% 1.7% at var(--kord-anchor) calc(var(--wood-top) + 1.7%), #000 92%, transparent),
+    linear-gradient(transparent calc(var(--wood-top) + 1.6%), #000 calc(var(--wood-top) + 1.7%));
+}
+.kord-editorial-side{--kord-anchor:var(--side-anchor,50%);transform:rotateY(0deg);transition:opacity .14s .085s,transform .26s .085s cubic-bezier(.18,.73,.25,1)}
+.kord-editorial-front{--kord-anchor:var(--front-anchor,50%);transform:rotateY(78deg);transition:opacity .11s .02s,transform .23s cubic-bezier(.52,.12,.73,.37)}
+.kord-editorial-piece[aria-pressed=true] .kord-editorial-side{transform:rotateY(-72deg);transition:opacity .125s .065s,transform .22s cubic-bezier(.55,.12,.63,.74)}
+.kord-editorial-piece[aria-pressed=true] .kord-editorial-front{transform:rotateY(0deg);transition:opacity .16s .09s,transform var(--inertia,460ms) .025s cubic-bezier(.23,.72,.2,1)}
+.kord-editorial-piece[aria-pressed=true] .kord-editorial-view{animation:kord-hook-settle var(--settle,590ms) both}
+@keyframes kord-hook-settle{0%{transform:rotateZ(0)}27%{transform:rotateZ(calc(var(--swing,2deg) * -.46));animation-timing-function:ease-in-out}61%{transform:rotateZ(var(--swing,2deg));animation-timing-function:ease-in-out}84%{transform:rotateZ(calc(var(--swing,2deg) * -.32));animation-timing-function:ease-out}100%{transform:rotateZ(0)}}
+@media(prefers-reduced-motion:reduce){.kord-editorial-rail .kord-editorial-piece .kord-editorial-view{animation:none!important}}
+
+/* Merchant images have independent framing; only the original designs use the sprite coordinates. */
+.kord-editorial-piece[data-design="product"] {
+  --front-anchor: 50%;
+  --side-anchor: 50%;
+  --side-wood: 0%;
+  --front-wood: 0%;
+}
+.kord-editorial-rail .kord-editorial-piece img.kord-custom-view {
+  --wood-top: 0%;
+  --kord-anchor: 50%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center top;
+  mask-image: none;
+  background: none;
+}
+capsule-rail[data-new-pieces] [data-rail-detail] [hidden] { display: none !important; }
+</style>
+{%- endif -%}
+
+{%- comment -%}The editor replaces section HTML in place. Register both editions on its initial page load.{%- endcomment -%}
+{%- if request.design_mode -%}
+  <script src="{{ 'section-capsule-rail.js' | asset_url }}" defer></script>
+  <script src="{{ 'section-capsule-rail-classic.js' | asset_url }}" defer></script>
+{%- elsif section.settings.enable_section != false -%}
+  {%- if rail_choice != 'editorial' and rail_edition == 'classic' -%}
+    <script src="{{ 'section-capsule-rail-classic.js' | asset_url }}" defer></script>
+  {%- else -%}
+    <script src="{{ 'section-capsule-rail.js' | asset_url }}" defer></script>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.capsule_rail.name",
+  "tag": "div",
+  "class": "section-capsule-rail",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "select",
+      "id": "displayed_rail",
+      "label": "Displayed rail",
+      "default": "atelier",
+      "options": [
+        { "value": "atelier", "label": "Atelier Rail" },
+        { "value": "hoodies", "label": "Hoodies" },
+        { "value": "t-shirts", "label": "T-shirts" },
+        { "value": "editorial", "label": "New pieces" },
+        { "value": "category", "label": "Another rail category" }
+      ],
+      "info": "Choose the rail customers see. Manage New pieces with its New piece blocks."
+    },
+    {
+      "type": "text",
+      "id": "category_name",
+      "label": "Rail category name",
+      "info": "Enter the English name from an enabled Rail category block.",
+      "visible_if": "{{ section.settings.displayed_rail == 'category' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "edition",
+      "label": "t:sections.all.edition.label",
+      "default": "atelier",
+      "options": [
+        {
+          "value": "atelier",
+          "label": "t:sections.all.edition.atelier"
+        },
+        {
+          "value": "classic",
+          "label": "t:sections.all.edition.classic"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.capsule_rail.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker_extra",
+      "label": "t:sections.capsule_rail.settings.kicker_extra.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.capsule_rail.settings.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.capsule_rail.settings.subheading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "intro_text",
+      "label": "t:sections.capsule_rail.settings.intro_text.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.capsule_rail.settings.collection.label",
+      "info": "t:sections.capsule_rail.settings.collection.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.capsule_rail.settings.autoplay.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "new_piece",
+      "name": "New piece",
+      "limit": 24,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Uses the Shopify product name, price, sizes and availability."
+        },
+        {
+          "type": "image_picker",
+          "id": "front_image",
+          "label": "Front image",
+          "info": "Optional. Overrides the product or design photo."
+        },
+        {
+          "type": "image_picker",
+          "id": "side_image",
+          "label": "Side image",
+          "info": "Optional. Used while the garment hangs sideways."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Design name",
+          "visible_if": "{{ block.settings.product == blank }}"
+        },
+        {
+          "type": "text",
+          "id": "preview_price",
+          "label": "Display price (include currency)",
+          "info": "For an unlinked design. Linked products use their Shopify price.",
+          "visible_if": "{{ block.settings.product == blank }}"
+        },
+        {
+          "type": "select",
+          "id": "design",
+          "label": "Built-in design",
+          "info": "Used if no product or front image is selected.",
+          "default": "none",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "1",
+              "label": "Olive puffer"
+            },
+            {
+              "value": "2",
+              "label": "Leather jacket"
+            },
+            {
+              "value": "3",
+              "label": "Tailored blazer"
+            },
+            {
+              "value": "4",
+              "label": "Ivory shirt"
+            },
+            {
+              "value": "5",
+              "label": "Burgundy dress"
+            },
+            {
+              "value": "6",
+              "label": "Tailored trousers"
+            }
+          ],
+          "visible_if": "{{ block.settings.product == blank and block.settings.front_image == blank }}"
+        }
+      ]
+    },
+    {
+      "type": "garment",
+      "name": "t:sections.capsule_rail.blocks.garment.name",
+      "limit": 12,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.capsule_rail.blocks.garment.settings.product.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "side_image",
+          "label": "t:sections.capsule_rail.blocks.garment.settings.side_image.label",
+          "info": "t:sections.capsule_rail.blocks.garment.settings.side_image.info"
+        },
+        {
+          "type": "image_picker",
+          "id": "front_image",
+          "label": "t:sections.capsule_rail.blocks.garment.settings.front_image.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "back_image",
+          "label": "t:sections.capsule_rail.blocks.garment.settings.back_image.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "is_tee",
+          "label": "t:sections.capsule_rail.blocks.garment.settings.is_tee.label",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "rail_category",
+      "name": "Rail category",
+      "limit": 8,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_rail",
+          "label": "Show this rail",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Category name (English)",
+          "default": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "heading_ar",
+          "label": "Category name (Arabic)"
+        },
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "product_list",
+          "id": "products",
+          "label": "Pick products instead of a collection",
+          "limit": 12
+        },
+        {
+          "type": "checkbox",
+          "id": "long_rail",
+          "label": "Tall rail for dresses and trousers",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.capsule_rail.presets.name"
+    }
+  ]
+}
+{% endschema %}

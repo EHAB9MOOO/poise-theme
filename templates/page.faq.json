@@ -1,0 +1,79 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "intro": {
+      "type": "rich-text",
+      "blocks": {
+        "h": {
+          "type": "heading",
+          "settings": {
+            "heading": "Client Desk, Garment Care & Worldwide Dispatch"
+          }
+        },
+        "t": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Specifications for textile and calfskin care, international courier duties, calibrated sizing, and studio exchanges.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "h",
+        "t"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "alignment": "start"
+      }
+    },
+    "care_faq": {
+      "type": "atelier-care-faq",
+      "blocks": {
+        "q1": {
+          "type": "item",
+          "settings": {}
+        },
+        "q2": {
+          "type": "item",
+          "settings": {}
+        },
+        "q3": {
+          "type": "item",
+          "settings": {}
+        },
+        "q4": {
+          "type": "item",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4"
+      ],
+      "settings": {
+        "color_scheme": "scheme-2"
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "care_faq",
+    "contact"
+  ]
+}

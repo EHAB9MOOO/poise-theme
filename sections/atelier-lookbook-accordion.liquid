@@ -1,0 +1,215 @@
+{%- if section.settings.enable_section != false -%}
+{{ 'section-atelier-editorial.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign lb_kicker = section.settings.kicker
+  if lb_kicker == blank
+    assign lb_kicker = 'sections.atelier_lookbook.default_kicker' | t
+  endif
+  assign lb_heading = section.settings.heading
+  if lb_heading == blank
+    assign lb_heading = 'sections.atelier_lookbook.default_heading' | t
+  endif
+  assign lb_sub = section.settings.subheading
+  if lb_sub == blank
+    assign lb_sub = 'sections.atelier_lookbook.default_subheading' | t
+  endif
+  assign fallback_pool = collections['all'].products
+-%}
+
+<section id="atelier-lookbook" class="vq-section vq-lookbook color-{{ section.settings.color_scheme }}" data-vq-slot="lookbook" aria-label="{{ lb_heading | escape }}">
+  <div class="vq-container">
+    <div class="vq-lookbook__head">
+      <div>
+        <p class="vq-kicker" dir="auto">{{ lb_kicker | escape }}</p>
+        <h2 class="vq-lookbook__title" dir="auto">{{ lb_heading | escape }}</h2>
+      </div>
+      {%- if lb_sub != blank -%}
+        <p class="vq-lookbook__sub" dir="auto">{{ lb_sub | escape }}</p>
+      {%- endif -%}
+    </div>
+
+    <atelier-lookbook-accordion class="vq-lookbook__deck">
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign p = block.settings.product
+            if p == blank and fallback_pool != blank and fallback_pool.size > 0
+              assign pool_idx = forloop.index0 | modulo: fallback_pool.size
+              assign p = fallback_pool[pool_idx]
+            endif
+
+            assign panel_img = block.settings.image
+            if panel_img == blank and p != blank
+              assign panel_img = p.featured_media
+            endif
+
+            assign panel_title = block.settings.title
+            if panel_title == blank and p != blank
+              assign panel_title = p.title
+              if settings.brand_name != blank
+                assign lb_brand_prefix = settings.brand_name | append: ' '
+                assign panel_title = panel_title | replace: 'VELTRIQ ', lb_brand_prefix
+              endif
+            elsif panel_title == blank
+              assign panel_title = 'sections.atelier_departments.default_item' | t
+            endif
+
+            assign panel_tag = block.settings.tag
+            if panel_tag == blank and p != blank and p.type != blank
+              assign panel_tag = p.type
+            elsif panel_tag == blank
+              assign panel_tag = 'sections.atelier_lookbook.default_tag' | t
+            endif
+
+            assign panel_url = block.settings.link
+            if panel_url == blank and p != blank
+              assign panel_url = p.url
+            endif
+            if panel_url == blank
+              assign panel_url = routes.all_products_collection_url
+            endif
+          -%}
+          <article
+            class="vq-lookbook__panel{% if forloop.first %} is-active{% endif %}"
+            data-acc-panel="{{ forloop.index0 }}"
+            {{ block.shopify_attributes }}
+          >
+            <button
+              type="button"
+              class="vq-lookbook__trigger"
+              data-acc-trigger="{{ forloop.index0 }}"
+              aria-expanded="{% if forloop.first %}true{% else %}false{% endif %}"
+            >
+              <span class="vq-lookbook__idx">0{{ forloop.index }}</span>
+              <span class="vq-lookbook__tag" dir="auto">{{ panel_tag | escape }}</span>
+            </button>
+
+            <span class="vq-lookbook__spine" aria-hidden="true">{{ panel_title | escape }}</span>
+
+            <div class="vq-lookbook__stage">
+              {%- if panel_img != blank -%}
+                {{
+                  panel_img
+                  | image_url: width: 900
+                  | image_tag:
+                    widths: '360, 600, 900',
+                    sizes: '(min-width: 960px) 34vw, 90vw',
+                    width: 720,
+                    height: 900,
+                    loading: 'lazy',
+                    decoding: 'async',
+                    alt: panel_title | escape
+                }}
+              {%- else -%}
+                {{ 'product-' | append: forloop.index | placeholder_svg_tag: 'vq-placeholder-svg' }}
+              {%- endif -%}
+            </div>
+
+            <div class="vq-lookbook__foot">
+              <div>
+                <h3 class="vq-lookbook__panel-title" dir="auto">{{ panel_title | escape }}</h3>
+                {%- if p != blank -%}
+                  <p class="vq-lookbook__panel-meta">{{ p.price | money }}</p>
+                {%- endif -%}
+              </div>
+              <a href="{{ panel_url }}" class="vq-lookbook__cta">
+                <span>{{ 'sections.atelier_lookbook.inspect_piece' | t }}</span>
+                {%- render 'icon', name: 'arrow-up-right', size: 13 -%}
+              </a>
+            </div>
+          </article>
+        {%- endfor -%}
+      {%- endif -%}
+    </atelier-lookbook-accordion>
+  </div>
+</section>
+
+<script src="{{ 'section-atelier-editorial.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.atelier_lookbook.name",
+  "tag": "div",
+  "class": "section-atelier-lookbook",
+  "max_blocks": 6,
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.atelier_lookbook.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.atelier_lookbook.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:sections.atelier_lookbook.settings.subheading.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "t:sections.atelier_lookbook.blocks.panel.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.atelier_lookbook.blocks.panel.settings.title.label"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "t:sections.atelier_lookbook.blocks.panel.settings.tag.label"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.atelier_lookbook.blocks.panel.settings.product.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.atelier_lookbook.blocks.panel.settings.image.label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.atelier_lookbook.blocks.panel.settings.link.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.atelier_lookbook.presets.name",
+      "blocks": [
+        { "type": "panel" },
+        { "type": "panel" },
+        { "type": "panel" },
+        { "type": "panel" },
+        { "type": "panel" }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,81 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section vq-customer color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    <header class="vq-account__head">
+      <div>
+        {%- assign acc_brand = settings.brand_name | default: shop.name -%}
+        <p class="vq-kicker">{{ acc_brand | escape }}</p>
+        <h1 class="vq-section__title">{{ 'customer.account.title' | t }}</h1>
+      </div>
+      <a href="{{ routes.account_logout_url }}" class="vq-link-underline">
+        {{ 'customer.log_out' | t }}
+      </a>
+    </header>
+
+    <div class="vq-account__grid">
+      <div>
+        <h2 class="vq-account__subheading">{{ 'customer.orders.title' | t }}</h2>
+        {%- paginate customer.orders by 12 -%}
+          {%- if customer.orders.size > 0 -%}
+            <div class="vq-table-wrap">
+              <table class="vq-order-table">
+                <thead>
+                  <tr>
+                    <th scope="col">{{ 'customer.orders.order_number' | t }}</th>
+                    <th scope="col">{{ 'customer.orders.date' | t }}</th>
+                    <th scope="col">{{ 'customer.orders.payment_status' | t }}</th>
+                    <th scope="col">{{ 'customer.orders.fulfillment_status' | t }}</th>
+                    <th scope="col">{{ 'customer.orders.total' | t }}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {%- for order in customer.orders -%}
+                    <tr>
+                      <td>
+                        <a href="{{ order.customer_url }}" class="vq-link-underline">
+                          {{ order.name }}
+                        </a>
+                      </td>
+                      <td>{{ order.created_at | time_tag: format: 'date' }}</td>
+                      <td>{{ order.financial_status_label }}</td>
+                      <td>{{ order.fulfillment_status_label }}</td>
+                      <td>{{ order.total_net_amount | money_with_currency }}</td>
+                    </tr>
+                  {%- endfor -%}
+                </tbody>
+              </table>
+            </div>
+            {%- render 'pagination', paginate: paginate -%}
+          {%- else -%}
+            <p>{{ 'customer.orders.none' | t }}</p>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+
+      <aside class="vq-account__card">
+        <h2 class="vq-account__subheading">{{ 'customer.account.details' | t }}</h2>
+        {{ customer.default_address | format_address }}
+        <p>
+          <a href="{{ routes.account_addresses_url }}" class="vq-link-underline">
+            {{ 'customer.account.view_addresses' | t }} ({{ customer.addresses_count }})
+          </a>
+        </p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_account.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

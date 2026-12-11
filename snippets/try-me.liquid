@@ -1,0 +1,1278 @@
+{% comment %}
+  ─────────────────────────────────────────────────────────────────────────────
+  Try Me · zero-cost client-side virtual try-on (Shopify 2.0 snippet)
+  ─────────────────────────────────────────────────────────────────────────────
+  Install (3 lines):
+    1) Theme editor → Online Store → Settings → Code editor →
+       Snippets → New snippet → name it "try-me" → paste this file's contents.
+    2) layout/theme.liquid → just before </body> add:  {% render 'try-me' %}
+    3) Save / Publish. No app, no API key, no server, no monthly cost.
+
+  Guarantees:
+    · Customer camera frames NEVER leave their device (no uploads, no APIs).
+    · The pose model downloads lazily, only when "start camera" is tapped,
+      so your store's page-load speed is unaffected.
+    · Every element is prefixed tm- so nothing collides with your theme.
+    · All failures degrade to manual drag mode with a clear Arabic message.
+  ─────────────────────────────────────────────────────────────────────────────
+{% endcomment %}
+{% raw %}
+<style>
+  /* The launcher sits above the dock (1150) and below store drawers (2000+). */
+  .tm-fab{--tm-fab-bottom:106px;position:fixed;bottom:calc(var(--tm-fab-bottom) + env(safe-area-inset-bottom,0px));right:20px;z-index:1200;background:#141315;color:#f5efe6;border:1px solid #d8b87b;border-radius:999px;padding:14px 22px;font:600 15px/1 system-ui,'Segoe UI',sans-serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .15s}
+  .tm-fab[hidden],body:has(.section-main-product,.vq-pdp,[data-vq-try-me]) .tm-fab{display:none}
+  .tm-fab:hover{transform:translateY(-2px)}
+  html[dir=rtl] .tm-fab,.tm-app[dir=rtl] .tm-fab{right:auto;left:20px}
+  @media (max-width:640px){.tm-fab{--tm-fab-bottom:116px}}
+  @media (max-width:959px){body:has(#PBarNextFrameWrapper,#PBarNextFrame,#preview-bar-iframe) .tm-fab{bottom:calc(var(--tm-fab-bottom) + 58px + env(safe-area-inset-bottom,0px))}}
+  /* Keep the dialog above the current assistant launcher and popup layer (9999). */
+  .tm-modal{position:fixed;inset:0;z-index:10000;background:#0c0b0d;display:none;flex-direction:column;font-family:system-ui,'Segoe UI',Tahoma,sans-serif;color:#f2ede4}
+  .tm-modal.tm-open{display:flex}
+  .tm-sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tm-catalog{position:relative;flex-shrink:0}
+  .tm-focus-name{display:none;position:absolute;inset-inline:12px;top:calc(100% + 4px);z-index:3;padding:6px 10px;border:1px solid #4a4148;border-radius:6px;background:#241f26;color:#f2ede4;font-size:12px;overflow-wrap:anywhere;pointer-events:none}
+  .tm-catalog:has(.tm-item:focus-visible) .tm-focus-name:not([hidden]){display:block}
+  .tm-strip{display:flex;gap:10px;overflow-x:auto;padding:10px 12px;background:#161417;border-bottom:1px solid #2a252b;scrollbar-width:thin}
+  .tm-item{flex:0 0 auto;width:84px;height:96px;border:2px solid #3a333c;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:3px}
+  .tm-item[hidden]{display:none}
+  .tm-item img{max-width:64px;max-height:48px;min-height:0;object-fit:contain}
+  .tm-item span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;width:100%;text-align:center;font-size:11px;line-height:1.12;color:#3c3630;overflow:hidden;overflow-wrap:anywhere}
+  .tm-item.tm-on{border-color:#d8b87b;box-shadow:0 0 0 2px rgba(216,184,123,.35)}
+  .tm-head{display:flex;align-items:center;gap:8px;padding:8px 12px;background:#161417}
+  .tm-title{font-size:13px;font-weight:600;opacity:.85}
+  .tm-status{margin-inline-start:auto;font-size:11px;background:#241f26;border:1px solid #3a333c;border-radius:999px;padding:4px 10px;color:#cbbfa8}
+  .tm-close{flex:0 0 40px;width:40px;height:40px;display:grid;place-items:center;background:none;border:0;color:#cbbfa8;font-size:22px;line-height:1;cursor:pointer;padding:0}
+  .tm-stage{position:relative;flex:1;min-height:280px;overflow:hidden;background:#000;touch-action:none}
+  .tm-stage video,.tm-stage .tm-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:none}
+  .tm-stage video{transform:scaleX(-1)}
+  .tm-garment{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;display:none;object-fit:contain;mix-blend-mode:normal;transition-property:none}
+  .tm-garment:focus-visible{outline:2px solid #d8b87b;outline-offset:-2px}
+  .tm-guide{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transition:opacity .4s}
+  .tm-guide.tm-on{opacity:1}
+  @media (prefers-reduced-motion:reduce){.tm-guide{transition:none!important}}
+  .tm-guide svg{height:78%;max-height:560px}
+  .tm-guide path,.tm-guide circle{fill:rgba(125,201,255,.06);stroke:#7dc9ff;stroke-width:3;stroke-dasharray:12 9;stroke-linecap:round}
+  .tm-guide-cap{position:absolute;bottom:14%;left:0;right:0;text-align:center;font-size:14px;color:#9fd4ff;text-shadow:0 1px 4px #000}
+  .tm-msg{position:absolute;top:10px;left:50%;transform:translateX(-50%);max-width:82%;text-align:center;font-size:12.5px;background:rgba(12,11,13,.82);border:1px solid #3a333c;border-radius:10px;padding:8px 12px;display:none;z-index:2}
+  .tm-msg.tm-on{display:block}
+  .tm-msg.tm-warn{border-color:#d8b87b}
+  .tm-msg.tm-ok{border-color:#5da77c}
+  .tm-bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;background:#161417;border-top:1px solid #2a252b}
+  .tm-btn{background:#241f26;color:#f2ede4;border:1px solid #4a4148;border-radius:8px;padding:9px 14px;font-size:13px;cursor:pointer}
+  .tm-btn:active{transform:translateY(1px)}
+  .tm-btn.tm-hl{border-color:#d8b87b;color:#f0dcae}
+  .tm-sl{display:flex;align-items:center;gap:6px;font-size:12px;color:#cbbfa8}
+  .tm-sl input[type=range]{width:92px;accent-color:#d8b87b}
+  .tm-ck{display:flex;align-items:center;min-height:40px;gap:4px;font-size:12px;color:#cbbfa8;cursor:pointer}
+  .tm-ck-target{position:relative;display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px}
+  .tm-ck input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .tm-ck-mark{display:grid;place-items:center;width:18px;height:18px;border:1px solid #d8b87b;border-radius:4px;pointer-events:none}
+  .tm-ck input:checked+.tm-ck-mark{background:#d8b87b;color:#141315}
+  .tm-ck input:checked+.tm-ck-mark::after{content:"✓"}
+  .tm-ck input:focus-visible+.tm-ck-mark{outline:2px solid #d8b87b;outline-offset:3px}
+  @media (max-height:480px) and (orientation:landscape){
+    .tm-modal{overflow-y:auto}
+    .tm-head,.tm-bar{flex-shrink:0}
+    .tm-head{padding-block:4px}
+    .tm-strip{padding-block:6px}
+    .tm-item{height:82px}
+    .tm-item img{max-height:36px}
+    .tm-stage{min-height:104px}
+    .tm-bar{padding-block:6px;gap:6px 10px}
+  }
+
+  /* Kord Studio · contextual fitting controls */
+  .tm-rail-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;max-inline-size:100%}
+  .tm-rail-entry,.tm-pdp-entry.vq-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-block-size:44px;inline-size:auto;padding:6px 12px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:.76rem;font-weight:650;text-transform:none;letter-spacing:.035em;line-height:1.2;cursor:pointer;white-space:nowrap;box-shadow:none}
+  .tm-rail-entry svg,.tm-pdp-entry svg{inline-size:16px;block-size:16px;flex:none}
+  .tm-rail-entry:hover,.tm-pdp-entry.vq-btn:hover{box-shadow:0 0 0 1px currentColor}
+  .tm-rail-entry:focus-visible,.tm-pdp-entry:focus-visible,.tm-bar button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  .vq-pdp__size-guide-row:has(.tm-pdp-entry){display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
+  .vq-pdp__size-guide-row:has(.tm-pdp-entry) .vq-size-guide-trigger{min-block-size:44px}
+  @media (min-width:960px){
+    body:has(.vq-pdp) .ppas-root,body:has(.vq-pdp) [data-ppas-panel]{left:auto!important;right:auto!important;inset-inline-start:20px!important;inset-inline-end:auto!important}
+  }
+  @media (max-width:959px){.tm-fab{display:none!important}}
+
+  @media (max-width:959px){
+    .vq-studio-fab{left:auto!important;right:auto!important;inset-inline-start:12px!important;inset-inline-end:auto!important}
+    [data-rail-focus-dock]:has(.tm-rail-actions) .rail-focus-dock__name{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  }
+  .tm-head,.tm-bar{flex-shrink:0}
+  .tm-close{flex-basis:44px;inline-size:44px;block-size:44px}
+  .tm-stage{min-height:min(220px,32dvh);background:radial-gradient(ellipse at 50% 42%,#28232a,#0e0c10 75%)}
+  .tm-modal{overflow-y:auto}
+  .tm-bar{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding-block-end:max(10px,env(safe-area-inset-bottom,0px))}
+  .tm-primary-row,.tm-utility-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+  .tm-primary-row .tm-btn{min-block-size:46px;font-weight:650;padding-inline:18px}
+  #tm-start{background:#e3c68d;color:#181318;border-color:#e3c68d}
+  #tm-start:hover{background:#efd6a6}
+  #tm-upload{background:transparent;border-color:#a5957c}
+  #tm-upload.tm-hl{border-color:#f0dcae;box-shadow:0 0 0 1px #f0dcae}
+  .tm-utility-row{border-block-start:1px solid #3a323a;padding-block-start:7px}
+  .tm-utility-row .tm-btn{background:transparent}
+  @media (max-width:640px){
+    .tm-rail-actions{gap:4px 10px}
+    .tm-primary-row>*{flex:1 1 115px}
+    .tm-utility-row .tm-btn,.tm-utility-row .tm-sl,.tm-utility-row .tm-ck{min-block-size:44px}
+  }
+</style>
+
+<div class="tm-app" id="tm-app">
+  <button type="button" class="tm-fab" id="tm-fab" aria-haspopup="dialog" aria-controls="tm-modal" aria-expanded="false">Try Me</button>
+  <div class="tm-modal" id="tm-modal" role="dialog" aria-modal="true" aria-labelledby="tm-title" tabindex="-1">
+    <div class="tm-head">
+      <button type="button" class="tm-close" id="tm-close" aria-label="إغلاق">✕</button>
+      <span class="tm-title" id="tm-title">جرّب القطعة على نفسك</span>
+      <span class="tm-status" id="tm-status" role="status" aria-live="polite" aria-atomic="true">جاهز</span>
+    </div>
+    <div class="tm-catalog">
+      <div class="tm-strip" id="tm-strip" aria-label="products"></div>
+      <div class="tm-focus-name" id="tm-focus-name" dir="auto" aria-hidden="true" hidden></div>
+    </div>
+    <div class="tm-stage" id="tm-stage">
+      <video id="tm-video" playsinline muted></video>
+      <img class="tm-photo" id="tm-photo" alt="">
+      <img class="tm-garment" id="tm-garment" alt="القطعة في المعاينة" tabindex="-1" aria-describedby="tm-key-hint" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
+      <span class="tm-sr-only" id="tm-key-hint">استخدم الأسهم لتحريك القطعة. اضغط Shift مع السهم للتحريك بخطوة أكبر.</span>
+      <div class="tm-guide" id="tm-guide" aria-hidden="true">
+        <svg viewBox="0 0 360 780" aria-hidden="true">
+          <circle cx="180" cy="76" r="42"/>
+          <path d="M112 150 L248 150 M112 150 L104 210 L114 372 L102 545 M248 150 L256 210 L246 372 L258 545 M114 372 L246 372 M114 372 L146 400 L152 716 L196 716 L188 452 M246 372 L214 400 L208 716 L164 716 L172 452"/>
+          <path d="M150 736 L196 736 M164 736 L210 736"/>
+        </svg>
+        <div class="tm-guide-cap" id="tm-guide-cap">ضع جسمك داخل الإطار المتقطع</div>
+      </div>
+      <div class="tm-msg" id="tm-msg" aria-hidden="true"></div>
+      <div class="tm-sr-only" id="tm-announcer" role="status" aria-live="polite" aria-atomic="true"></div>
+    </div>
+    <div class="tm-bar">
+      <div class="tm-primary-row">
+      <button class="tm-btn" id="tm-start">ابدأ الكاميرا</button>
+      <button class="tm-btn" id="tm-upload">رفع صورة</button>
+      </div>
+      <div class="tm-utility-row">
+      <button class="tm-btn" id="tm-snap">تصوير اللقطة</button>
+      <button type="button" class="tm-btn" id="tm-reset">إعادة ضبط</button>
+      <label class="tm-sl"><span id="tm-size-label">الحجم</span><input type="range" id="tm-size" min="50" max="150" value="100"></label>
+      <label class="tm-sl"><span id="tm-opac-label">الشفافية</span><input type="range" id="tm-opac" min="40" max="100" value="100"></label>
+      <label class="tm-ck">
+        <span class="tm-ck-target"><input type="checkbox" id="tm-wbg"><span class="tm-ck-mark" aria-hidden="true"></span></span>
+        <span id="tm-blend-label">خلفية بيضاء (شفافة)</span>
+      </label>
+      </div>
+      <input type="file" id="tm-file" accept="image/*" hidden>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ══════════════════════════ PURE MATH ══════════════════════════
+     DOM-free geometry/classification logic. */
+  /* TM-PURE-START */
+  const TM_PURE = (() => {
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+    // MediaPipe normalized landmark (in the UN-mirrored video image) →
+    // stage pixels. The stage shows the video with object-fit:cover and
+    // horizontally mirrored (selfie view).
+    function normToStage(n, vw, vh, sw, sh) {
+      const s = Math.max(sw / vw, sh / vh);
+      const ox = (sw - vw * s) / 2;
+      const oy = (sh - vh * s) / 2;
+      return { x: sw - (n.x * vw * s + ox), y: n.y * vh * s + oy };
+    }
+
+    function midpoint(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
+
+    // Auto-classify a product title (EN + AR keywords).
+    // Order: shoes → bottom → dress → top (default).
+    function classifyTitle(title, fallback = "top") {
+      const t = (title || "").toLowerCase();
+      const has = (...ws) => ws.some((w) => t.includes(w));
+      if (has("حذاء", "حِذاء", "أحذية", "صندل", "صنادل", "سنيكر", "بوتس", "نعال",
+              "shoe", "footwear", "sandal", "sneaker", "boot", "heel", "slipper", "flip flop")) return "shoes";
+      if (has("بنطلون", "بناطيل", "جينز", "شورت", "تنورة",
+              "pant", "jean", "shorts", "skirt", "trouser")) return "bottom";
+      if (has("فستان", "فساتين", "dress", "gown")) return "dress";
+      if (has("توب", "بلوزة", "قميص", "هودي", "جاكيت", "top", "shirt", "tee", "hoodie", "blouse", "jacket", "sweater")) return "top";
+      return fallback;
+    }
+
+    // Placement rules. anchor = { S,H,K,A in stage px, swPx, T }.
+    function placeGarment(type, a, sizeMul) {
+      const m = clamp(sizeMul || 1, 0.3, 2.5);
+      const sw = a.swPx, T = a.T;
+      let r;
+      if (type === "shoes") {
+        const w = 0.55 * sw * m;
+        r = { x: a.A.x - w / 2, y: a.A.y - 0.15 * w, w: w, h: 0.6 * w };
+      } else if (type === "bottom") {
+        const w = 1.35 * sw * m;
+        const h = 1.05 * Math.max(0.4, a.A.y - a.H.y) * m;
+        r = { x: a.H.x - w / 2, y: a.H.y, w: w, h: h }; // anchored at the hips, growing downward
+      } else if (type === "dress") {
+        const w = 2.25 * sw * m;
+        const h = (a.K.y - a.S.y + 0.5 * T) * m; // to the knees
+        r = { x: a.S.x - w / 2, y: a.S.y - 0.10 * T * m, w: w, h: h };
+      } else { // top
+        const w = 2.25 * sw * m;
+        const h = 1.35 * T * m; // above shoulders → below hips
+        r = { x: a.S.x - w / 2, y: a.S.y - 0.15 * T * m, w: w, h: h };
+      }
+      return r;
+    }
+
+    function lerpVec(a, b, k) { return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; }
+    function lerpRect(c, t, k) {
+      return { x: c.x + (t.x - c.x) * k, y: c.y + (t.y - c.y) * k,
+               w: c.w + (t.w - c.w) * k, h: c.h + (t.h - c.h) * k };
+    }
+
+    // 33 MediaPipe pose landmarks → anchor {S,H,K,A,swPx,T,coreVis} in stage px.
+    // Only the shoulders must be confidently visible; hips/knees/ankles are
+    // measured when visible, otherwise extrapolated from shoulder width.
+    function computeAnchor(lms, vw, vh, sw, sh) {
+      if (!lms || lms.length < 33 || !(vw > 0) || !(vh > 0) || !(sw > 0) || !(sh > 0)) return null;
+      const visOf = (i) => (lms[i] && typeof lms[i].visibility === "number" ? lms[i].visibility : 0);
+      const visS = Math.min(visOf(11), visOf(12));
+      const P = (i) => normToStage(lms[i], vw, vh, sw, sh);
+      const s11 = P(11), s12 = P(12);
+      const swPx = Math.abs(s12.x - s11.x);
+      if (!(swPx > 4) || visS < 0.3) return null; // no usable shoulders
+      const S = midpoint(s11, s12);
+      const mid = (i, j) => midpoint(P(i), P(j));
+      const H = visOf(23) >= 0.5 && visOf(24) >= 0.5 ? mid(23, 24) : { x: S.x, y: S.y + 1.35 * swPx };
+      const K = visOf(25) >= 0.5 && visOf(26) >= 0.5 ? mid(25, 26) : { x: H.x, y: H.y + 1.0 * swPx };
+      const A = visOf(27) >= 0.5 && visOf(28) >= 0.5 ? mid(27, 28) : { x: K.x, y: K.y + 1.0 * swPx };
+      const T = Math.max(20, H.y - S.y); // torso height in px
+      return { S, H, K, A, swPx, T, coreVis: visS };
+    }
+    /* TM-PURE-END */
+    return { clamp, normToStage, midpoint, classifyTitle, placeGarment, lerpVec, lerpRect, computeAnchor };
+  })();
+
+  /* ══════════════════════════ I18N ═══════════════════════════════ */
+  const page = document.documentElement;
+  const language = page.lang || "en";
+  const arabic = /^ar(?:-|$)/i.test(language);
+  const T = arabic ? {
+    open: "جرّب القطعة", title: "جرّب القطعة على نفسك", close: "إغلاق",
+    products: "المنتجات", garment: "القطعة في المعاينة",
+    keyHint: "استخدم الأسهم لتحريك القطعة. اضغط Shift مع السهم للتحريك بخطوة أكبر.",
+    startCamera: "ابدأ الكاميرا", stopCamera: "إيقاف الكاميرا",
+    upload: "رفع صورة", snapshot: "تصوير اللقطة", reset: "إعادة ضبط",
+    size: "الحجم", opacity: "الشفافية", blend: "خلفية بيضاء (شفافة)",
+    item: "قطعة", demo: { top: "تيشيرت", dress: "فستان", bottom: "بنطلون" },
+    ready: "جاهز", trackingOn: "التتبع: نشط", trackingMan: "التتبع: يدوي",
+    camDenied: "لم يُسمح بالكاميرا. يمكنك رفع صورة والتحكم بالموضع يدوياً.",
+    poseFailed: "تعذّر تشغيل التتبع الذكي. يمكنك رفع صورة والتحكم بالقطعة يدوياً.",
+    poseTimeout: "انتهت مهلة تحميل نموذج التتبع. يمكنك رفع صورة والتحكم بالقطعة يدوياً.",
+    manualMode: "وضع يدوي: اسحب القطعة على الصورة وعدّل حجمها من الشريط.",
+    noPerson: "قف في منتصف الإطار داخل الخط المتقطع",
+    productsFallback: "تعذّر جلب منتجات المتجر، ستعرض قطعاً تجريبية.",
+    photoFailed: "تعذّر فتح الصورة. اختر ملف صورة آخر.",
+    snapOk: "تم حفظ اللقطة try-me.png",
+    snapTaint: "المتصفح يمنع تنزيل لقطة تتضمن صوراً من الإنترنت، اللقطة للمعاينة على الشاشة فقط.",
+    snapNoFrame: "لا توجد صورة جاهزة للتصوير بعد.",
+    loadingModel: "جارٍ تحميل نموذج التتبع…"
+  } : {
+    open: "Try Me", title: "Virtual try-on", close: "Close",
+    products: "Products", garment: "Garment in the preview",
+    keyHint: "Use the arrow keys to move the garment. Hold Shift for a larger step.",
+    startCamera: "Start camera", stopCamera: "Stop camera",
+    upload: "Upload photo", snapshot: "Take snapshot", reset: "Reset",
+    size: "Size", opacity: "Opacity", blend: "Hide white background",
+    item: "Garment", demo: { top: "T-shirt", dress: "Dress", bottom: "Trousers" },
+    ready: "Ready", trackingOn: "Tracking: active", trackingMan: "Tracking: manual",
+    camDenied: "Camera unavailable. Upload a photo to position the garment manually.",
+    poseFailed: "Tracking is unavailable. Upload a photo to position the garment manually.",
+    poseTimeout: "Tracking took too long to load. Upload a photo to position the garment manually.",
+    manualMode: "Drag the garment on the photo and use the controls to resize it.",
+    noPerson: "Stand inside the dotted outline",
+    productsFallback: "Store products could not be loaded. Showing sample garments.",
+    photoFailed: "The photo could not be opened. Choose another image file.",
+    snapOk: "Snapshot saved as try-me.png",
+    snapTaint: "The browser cannot download a snapshot with this product image.",
+    snapNoFrame: "There is no photo or camera frame to capture yet.",
+    loadingModel: "Loading the tracking model…"
+  };
+
+  /* ══════════════════════════ DOM WIRING ═════════════════════════ */
+  const $ = (id) => document.getElementById(id);
+  const el = {
+    app: $("tm-app"), fab: $("tm-fab"), modal: $("tm-modal"), strip: $("tm-strip"),
+    status: $("tm-status"), close: $("tm-close"), stage: $("tm-stage"), focusName: $("tm-focus-name"),
+    video: $("tm-video"), photo: $("tm-photo"), garment: $("tm-garment"),
+    guide: $("tm-guide"), guideCap: $("tm-guide-cap"), msg: $("tm-msg"),
+    live: $("tm-announcer"), reset: $("tm-reset"), start: $("tm-start"), upload: $("tm-upload"), snap: $("tm-snap"),
+    size: $("tm-size"), opac: $("tm-opac"), wbg: $("tm-wbg"), file: $("tm-file")
+  };
+
+  el.app.dir = page.dir || document.body.dir || (arabic ? "rtl" : getComputedStyle(page).direction);
+  el.modal.dir = el.app.dir;
+  el.modal.lang = language;
+  el.fab.textContent = T.open;
+  $("tm-title").textContent = T.title;
+  el.close.setAttribute("aria-label", T.close);
+  el.strip.setAttribute("aria-label", T.products);
+  el.garment.alt = T.garment;
+  $("tm-key-hint").textContent = T.keyHint;
+  el.guideCap.textContent = T.noPerson;
+  el.start.textContent = T.startCamera;
+  el.upload.textContent = T.upload;
+  el.snap.textContent = T.snapshot;
+  el.reset.textContent = T.reset;
+  $("tm-size-label").textContent = T.size;
+  $("tm-opac-label").textContent = T.opacity;
+  $("tm-blend-label").textContent = T.blend;
+  el.status.textContent = T.ready;
+
+  const state = {
+    items: [], active: null,
+    manualCenter: { x: 0.5, y: 0.5 },
+    cameraSession: null, running: false, photoMode: false, manual: false,
+    pose: null,
+    anchor: null, swEMA: 0, rect: null,
+    lastVideoTs: 0, fpsEMA: 0
+  };
+
+  function setMsg(text, kind) {
+    el.msg.textContent = text;
+    el.live.textContent = text;
+    el.msg.className = "tm-msg tm-on" + (kind ? " tm-" + kind : "");
+    clearTimeout(setMsg._t);
+    setMsg._t = setTimeout(() => {
+      el.msg.className = "tm-msg";
+      el.live.textContent = "";
+    }, 4200);
+  }
+  function setStatus(text) { el.status.textContent = text; }
+  function showGuide() { el.guide.classList.add("tm-on"); }
+  function hideGuide() { el.guide.classList.remove("tm-on"); }
+
+  /* ── Products: /products.json → 3 built-in demo garments ── */
+  const DEMO_SVG = [
+    { type: "top", svg:
+      "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='640' viewBox='0 0 512 640'><rect width='512' height='640' fill='white'/><path d='M104 128 L214 66 Q256 96 298 66 L408 128 L452 236 L364 258 L364 556 Q256 588 148 556 L148 258 L60 236 Z' fill='#6f8098'/><path d='M214 66 Q256 122 298 66 L312 74 Q256 140 200 74 Z' fill='#5c6b80'/></svg>" },
+    { type: "dress", svg:
+      "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='640' viewBox='0 0 512 640'><rect width='512' height='640' fill='white'/><path d='M190 52 L214 118 L298 118 L322 52 L352 64 L332 132 L298 148 L214 148 L180 132 Z' fill='#a894c2'/><path d='M180 148 L332 148 Q392 430 428 566 Q256 618 84 566 Q120 430 180 148 Z' fill='#b5a2d2'/></svg>" },
+    { type: "bottom", svg:
+      "<svg xmlns='http://www.w3.org/2000/svg' width='512' height='640' viewBox='0 0 512 640'><rect width='512' height='640' fill='white'/><path d='M160 70 L352 70 L368 566 L288 566 L256 320 L224 566 L144 566 Z' fill='#8d9aa9'/><rect x='160' y='70' width='192' height='42' fill='#77848f'/></svg>" }
+  ];
+
+  function demoItems() {
+    return DEMO_SVG.map((d) => ({
+      name: T.demo[d.type], type: d.type,
+      urls: [URL.createObjectURL(new Blob([d.svg], { type: "image/svg+xml" }))],
+      demo: true
+    }));
+  }
+
+  function normalizeImageUrl(candidate) {
+    const source = typeof candidate === "string" ? candidate : candidate?.src;
+    if (typeof source !== "string") return "";
+    const value = source.trim();
+    if (!value || value === "[object Object]") return "";
+    try {
+      const url = new URL(value, document.baseURI);
+      if (/^(https?:|blob:)$/.test(url.protocol) || /^data:image\//i.test(value)) return url.href;
+    } catch (_) { /* malformed URL */ }
+    return "";
+  }
+
+  function productImageUrls(product) {
+    const images = Array.isArray(product.images) ? product.images : [];
+    const media = Array.isArray(product.media) ? product.media : [];
+    const candidates = [product.featured_image, ...images];
+    for (const entry of media) {
+      if (entry && (!entry.media_type || entry.media_type === "image")) {
+        candidates.push(entry.url, entry.image, entry.original?.source, entry.src);
+      }
+    }
+    return [...new Set(candidates.map(normalizeImageUrl).filter(Boolean))];
+  }
+
+  function selectedRailProduct(trigger) {
+    const rail = trigger.closest("capsule-rail");
+    if (!rail) return null;
+    let catalog;
+    try { catalog = JSON.parse(rail.querySelector("[data-rail-catalog]")?.textContent || "[]"); }
+    catch (_) { return null; }
+    if (!Array.isArray(catalog)) return null;
+    const index = Number.parseInt(rail.querySelector("[data-rail-dock-idx]")?.textContent, 10) - 1;
+    const product = catalog[index];
+    if (!product?.name) return null;
+    const urls = [...new Set([product.front, product.side].map(normalizeImageUrl).filter(Boolean))];
+    if (!urls.length) return null;
+    return {
+      name: product.name,
+      handle: (product.url?.match(/\/products\/([^/?#]+)/)?.[1] || "").toLowerCase(),
+      urls,
+      type: TM_PURE.classifyTitle(product.type || "", null) || TM_PURE.classifyTitle(product.name)
+    };
+  }
+
+  function mountContextualActions(root = document) {
+    for (const dock of root.querySelectorAll("capsule-rail [data-rail-focus-dock]")) {
+      if (dock.querySelector("[data-tm-rail-entry]")) continue;
+      const details = dock.querySelector("[data-rail-selected-cta]");
+      if (!details || !selectedRailProduct(details)) continue;
+      const row = document.createElement("div");
+      row.className = "tm-rail-actions";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "tm-rail-entry";
+      button.setAttribute("data-vq-try-me", "");
+      button.setAttribute("data-tm-rail-entry", "");
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", "tm-modal");
+      button.setAttribute("aria-expanded", "false");
+      button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><path d="M12 6.5a2.25 2.25 0 1 1 2.25-2.25c0 1.4-1.2 2-2.25 2.95v1.55M3 17.5 12 11l9 6.5v1.5H3z"/></svg>';
+      const label = document.createElement("span");
+      label.textContent = arabic ? T.open : "Try this piece";
+      button.append(label);
+      details.before(row);
+      row.append(details, button);
+    }
+    for (const product of root.querySelectorAll(".vq-pdp")) {
+      const guide = product.querySelector(".vq-pdp__size-guide-row");
+      const trigger = product.querySelector(".vq-pdp__try-me-btn[data-vq-try-me]");
+      if (!guide || !trigger || guide.contains(trigger)) continue;
+      trigger.classList.remove("vq-btn--full");
+      trigger.classList.add("tm-pdp-entry");
+      guide.append(trigger);
+    }
+  }
+
+  function extractPageProduct(trigger) {
+    if (trigger?.hasAttribute("data-tm-rail-entry")) return selectedRailProduct(trigger);
+    if (!trigger || !trigger.hasAttribute("data-vq-try-me")) return null;
+    const pdp = trigger.closest(".vq-pdp, .section-main-product") || document;
+    const activeImg = pdp.querySelector(".vq-pdp__slide.is-active img");
+    const galleryImgs = [...pdp.querySelectorAll(".vq-pdp__slide img")];
+    const rawUrls = [
+      activeImg?.currentSrc,
+      activeImg?.getAttribute("src"),
+      trigger.dataset.productImage,
+      ...galleryImgs.flatMap((img) => [img.currentSrc, img.getAttribute("src")])
+    ];
+    const urls = [...new Set(rawUrls.map(normalizeImageUrl).filter(Boolean))];
+    if (!urls.length) return null;
+    const title = (trigger.dataset.productTitle || pdp.querySelector(".vq-pdp__title")?.textContent || "").trim() || T.item;
+    const handle = (trigger.dataset.productHandle || location.pathname.match(/\/products\/([^/?#]+)/)?.[1] || "").trim().toLowerCase();
+    const meta = [trigger.dataset.productType, trigger.dataset.productTags].filter(Boolean).join(" ");
+    const type = (meta ? TM_PURE.classifyTitle(meta, null) : null) || TM_PURE.classifyTitle(title);
+    return { name: title, handle, urls, type };
+  }
+
+  function mergePreferredItem(items, preferred) {
+    if (!preferred || !preferred.urls.length) return items;
+    const rest = [];
+    let matched = null;
+    for (const item of items) {
+      if (item.demo) continue;
+      const sameHandle = preferred.handle && item.handle && item.handle === preferred.handle;
+      const sameName = item.name.trim().toLowerCase() === preferred.name.trim().toLowerCase();
+      if (!matched && (sameHandle || sameName)) {
+        matched = {
+          ...item,
+          handle: preferred.handle || item.handle,
+          type: preferred.type || item.type,
+          urls: [...new Set([...preferred.urls, ...item.urls])]
+        };
+      } else {
+        rest.push(item);
+      }
+    }
+    return [matched || { ...preferred, urls: [...preferred.urls] }, ...rest];
+  }
+
+  function productType(product, title) {
+    const types = [product.product_type, product.type];
+    const type = types.find((value) => typeof value === "string" && value.trim()) || "";
+    const tags = Array.isArray(product.tags)
+      ? product.tags.filter((tag) => typeof tag === "string").join(" ")
+      : (typeof product.tags === "string" ? product.tags : "");
+    if (!type && !tags.trim()) return TM_PURE.classifyTitle(title);
+    return TM_PURE.classifyTitle(type, null) || TM_PURE.classifyTitle(tags);
+  }
+
+  function productsUrl() {
+    const root = window.Shopify?.routes?.root;
+    const url = new URL(root || "/", window.location.origin);
+    url.pathname = url.pathname.replace(/\/?$/, "/") + "products.json";
+    url.searchParams.set("limit", "250");
+    if (!root) {
+      const lang = new URLSearchParams(window.location.search).get("lang");
+      if (lang) url.searchParams.set("lang", lang);
+    }
+    return url;
+  }
+
+  let productsLoaded = false;
+  let productRequest = null;
+  let preferredProduct = null;
+
+  function replaceProducts(items, keepStage) {
+    const previous = state.items;
+    const hadFocus = el.strip.contains(document.activeElement);
+    const prevSrc = el.garment.getAttribute("src");
+    state.items = items;
+    renderStrip();
+    const first = items[0] || null;
+    if (keepStage && first && state.active && prevSrc && prevSrc === first.urls[0]) {
+      state.active = first;
+      first._btn.classList.add("tm-on");
+      first._btn.setAttribute("aria-pressed", "true");
+    } else {
+      selectItem(first);
+    }
+    if (hadFocus) (state.active?._btn || el.close).focus({ preventScroll: true });
+    previous.filter((item) => item.demo && !items.includes(item)).forEach((item) => {
+      item.urls.forEach((url) => URL.revokeObjectURL(url));
+    });
+  }
+
+  function loadProducts() {
+    if (productsLoaded || productRequest) return productRequest;
+    productRequest = (async () => {
+      try {
+        const res = await fetch(productsUrl(), { credentials: "same-origin" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        const data = await res.json();
+        const products = Array.isArray(data.products) ? data.products : [];
+        const list = products.filter((p) => p && typeof p === "object").map((p) => {
+          const title = typeof p.title === "string" ? p.title : "";
+          const handle = typeof p.handle === "string" ? p.handle.toLowerCase() : "";
+          return { name: title || T.item, handle, urls: productImageUrls(p), type: productType(p, title) };
+        }).filter((p) => p.urls.length).slice(0, 60);
+        if (!list.length) throw new Error("empty");
+        replaceProducts(mergePreferredItem(list, preferredProduct), Boolean(preferredProduct));
+        productsLoaded = true;
+      } catch (e) {
+        if (preferredProduct) {
+          replaceProducts([preferredProduct, ...demoItems()], true);
+        } else if (!state.items.length) {
+          replaceProducts(demoItems());
+          if (el.modal.classList.contains("tm-open")) setMsg(T.productsFallback, "warn");
+        }
+      }
+    })().finally(() => { productRequest = null; });
+    return productRequest;
+  }
+
+  function renderStrip() {
+    el.strip.innerHTML = "";
+    state.items.forEach((item) => {
+      const b = document.createElement("button");
+      b.className = "tm-item";
+      b.type = "button";
+      b.setAttribute("aria-label", item.name);
+      b.title = item.name;
+      b.setAttribute("aria-pressed", "false");
+      const img = document.createElement("img");
+      img.alt = "";
+      img.addEventListener("error", () => advanceItemImage(item, img));
+      img.src = item.urls[0];
+      const lab = document.createElement("span");
+      lab.dir = "auto";
+      lab.textContent = item.name;
+      b.addEventListener("focus", () => {
+        el.focusName.textContent = item.name;
+        el.focusName.hidden = false;
+      });
+      b.addEventListener("blur", () => { el.focusName.hidden = true; });
+      b.appendChild(img); b.appendChild(lab);
+      b.addEventListener("click", () => selectItem(item));
+      el.strip.appendChild(b);
+      item._btn = b;
+      item._img = img;
+    });
+  }
+
+  function loadGarmentImage(url) {
+    const g = el.garment;
+    // Try CORS first so compatible hosts can be included in snapshots.
+    if (/^(?:https?:)?\/\//i.test(url)) g.crossOrigin = "anonymous";
+    else g.removeAttribute("crossorigin");
+    g.src = url;
+  }
+
+  function advanceItemImage(item, img) {
+    if (!state.items.includes(item) || img.getAttribute("src") !== item.urls[0] ||
+        !img.complete || img.naturalWidth) return;
+    item.urls.shift();
+    if (item.urls.length) {
+      item._img.src = item.urls[0];
+      if (state.active === item) loadGarmentImage(item.urls[0]);
+    } else {
+      const hadFocus = document.activeElement === item._btn;
+      item._btn.hidden = true;
+      if (state.active === item) selectItem(state.items.find((entry) => entry.urls.length));
+      if (hadFocus) (state.active?._btn || el.close).focus({ preventScroll: true });
+    }
+  }
+
+  function selectItem(item) {
+    state.active = item || null;
+    for (const entry of state.items) {
+      const selected = entry === item;
+      entry._btn.classList.toggle("tm-on", selected);
+      entry._btn.setAttribute("aria-pressed", String(selected));
+    }
+    if (!item) {
+      el.garment.removeAttribute("src");
+      applyGarment();
+      return;
+    }
+    loadGarmentImage(item.urls[0]);
+    if (state.anchor?.ok) state.rect = recomputeFromAnchor(item.type);
+    else if (!state.rect) layoutManual();
+    applyGarment();
+  }
+
+  el.garment.addEventListener("error", () => {
+    const g = el.garment, item = state.active;
+    if (!item || g.getAttribute("src") !== item.urls[0] || !g.complete || g.naturalWidth) return;
+    // A host without CORS may still allow the image to display.
+    if (g.crossOrigin === "anonymous") {
+      g.removeAttribute("crossorigin");
+      g.src = item.urls[0];
+    } else {
+      advanceItemImage(item, g);
+    }
+  });
+
+  function sizeFactor() { return el.size.valueAsNumber / 100; }
+  function garmentOpacity() { return el.opac.valueAsNumber / 100; }
+  function blendMode() { return el.wbg.checked ? "multiply" : "normal"; }
+
+  function recomputeFromAnchor(type) {
+    return TM_PURE.placeGarment(type, state.anchor, sizeFactor());
+  }
+
+  function positionManual(x, y, width, height) {
+    const sw = el.stage.clientWidth, sh = el.stage.clientHeight;
+    if (!sw || !sh) return;
+    x = TM_PURE.clamp(x, 0, Math.max(0, sw - width));
+    y = TM_PURE.clamp(y, 0, Math.max(0, sh - height));
+    state.rect = { x, y, w: width, h: height };
+    state.manualCenter = { x: (x + width / 2) / sw, y: (y + height / 2) / sh };
+  }
+
+  function layoutManual() {
+    const sw = el.stage.clientWidth, sh = el.stage.clientHeight;
+    const scale = sizeFactor();
+    // Use the same base in all manual modes and reserve height for the maximum size.
+    const width = sw * 0.42 * scale;
+    const height = Math.min(sw * 0.5, sh / (Number(el.size.max) / 100)) * scale;
+    const center = state.manualCenter;
+    positionManual(center.x * sw - width / 2, center.y * sh - height / 2, width, height);
+  }
+
+  function applyGarment() {
+    const g = el.garment;
+    const trackable = state.anchor && state.anchor.ok;
+    // Visible: idle preview, photo/manual mode, or live tracking. In camera
+    // mode with nobody in frame the garment hides and the guide takes over.
+    const visible = state.active && state.rect &&
+      (state.photoMode || state.manual || trackable || !state.running);
+    g.style.display = visible ? "block" : "none";
+    g.tabIndex = visible && !trackable ? 0 : -1;
+    g.style.mixBlendMode = blendMode();
+    g.style.opacity = String(garmentOpacity());
+    if (state.rect) {
+      g.style.left = state.rect.x + "px";
+      g.style.top = state.rect.y + "px";
+      g.style.width = state.rect.w + "px";
+      g.style.height = state.rect.h + "px";
+      g.style.objectFit = "contain";
+    }
+  }
+
+  /* ── Pose engine: lazy CDN load, GPU→CPU fallback ── */
+  const CDN = {
+    bundle: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs",
+    wasm: "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm",
+    model: "https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task"
+  };
+
+  const POSE_TIMEOUT_MS = 20000;
+
+  function releasePose(resource) {
+    try { resource?.close?.(); } catch (_) { /* continue cleanup */ }
+  }
+
+  async function ensurePose(session) {
+    if (state.pose) return state.pose;
+    let abandoned = false;
+    let timer;
+    const canceled = new Promise((_, reject) => {
+      session.cancelPose = (timedOut = false) => {
+        abandoned = true;
+        const error = new Error("Pose initialization stopped");
+        if (timedOut) error.name = "TimeoutError";
+        reject(error);
+      };
+      timer = setTimeout(() => session.cancelPose(true), POSE_TIMEOUT_MS);
+    });
+
+    async function load() {
+      const mod = await import(CDN.bundle);
+      if (abandoned) return null;
+      const fileset = await mod.FilesetResolver.forVisionTasks(CDN.wasm);
+      let lastError;
+      for (const delegate of ["GPU", "CPU"]) {
+        if (abandoned) return null;
+        try {
+          const engine = await mod.PoseLandmarker.createFromOptions(fileset, {
+            baseOptions: { modelAssetPath: CDN.model, delegate },
+            runningMode: "VIDEO",
+            numPoses: 1,
+            outputSegmentationMasks: false,
+            minPoseDetectionConfidence: 0.4,
+            minPosePresenceConfidence: 0.4,
+            minTrackingConfidence: 0.5
+          });
+          if (abandoned) {
+            releasePose(engine);
+            return null;
+          }
+          return engine;
+        } catch (error) { lastError = error; }
+      }
+      throw lastError || new Error("Pose initialization failed");
+    }
+
+    try {
+      const engine = await Promise.race([load(), canceled]);
+      if (state.cameraSession !== session) {
+        releasePose(engine);
+        return null;
+      }
+      if (!engine) throw new Error("Missing pose engine");
+      return (state.pose = { lm: engine });
+    } finally {
+      clearTimeout(timer);
+      session.cancelPose = null;
+    }
+  }
+
+  function offerManualPhoto(message) {
+    hideGuide();
+    el.upload.classList.add("tm-hl");
+    enterManual(message);
+  }
+
+  // reason = specific message; omit to keep any more specific message already shown.
+  function enterManual(reason) {
+    state.manual = true;
+    state.anchor = null; // manual mode: customer drags the garment
+    layoutManual();
+    setStatus(T.trackingMan);
+    if (reason) setMsg(reason, "warn");
+    applyGarment();
+  }
+
+  /* ── Camera ── */
+  let cameraRequestPending = false;
+
+  async function startCamera() {
+    if (cameraRequestPending || state.cameraSession || !el.modal.classList.contains("tm-open")) return;
+    cancelPhotoUpload();
+    const session = { tracks: new Set(), poseFrame: 0, cancelPose: null };
+    state.cameraSession = session;
+    el.start.disabled = true;
+
+    try {
+      const request = navigator.mediaDevices.getUserMedia({
+        audio: false,
+        video: { facingMode: { ideal: "user" }, width: { ideal: 640 }, height: { ideal: 480 } }
+      });
+      cameraRequestPending = true;
+      const stream = await request.finally(() => { cameraRequestPending = false; });
+      for (const track of stream.getTracks()) session.tracks.add(track);
+      if (state.cameraSession !== session) {
+        for (const track of session.tracks) track.stop();
+        return;
+      }
+
+      clearPhoto();
+      el.video.srcObject = stream;
+      for (const track of stream.getVideoTracks()) {
+        track.addEventListener("ended", () => {
+          if (state.cameraSession === session) stopCamera();
+        }, { once: true });
+      }
+      await el.video.play();
+      if (state.cameraSession !== session) return;
+    } catch (e) {
+      if (state.cameraSession !== session) return;
+      stopCamera();
+      setMsg(T.camDenied, "warn");
+      el.upload.classList.add("tm-hl");
+      return;
+    }
+
+    el.video.style.display = "block";
+    state.running = true;
+    el.start.disabled = false;
+    el.start.textContent = T.stopCamera;
+    state.manual = false;
+    state.anchor = null;
+    applyGarment();
+    showGuide();
+    el.guideCap.textContent = T.noPerson;
+    setStatus(T.loadingModel);
+    try {
+      await ensurePose(session);
+      if (state.cameraSession !== session || state.manual) return;
+      setStatus(T.trackingOn);
+      lastTick = 0;
+      schedulePoseFrame(session);
+    } catch (e) {
+      if (state.cameraSession === session && !state.manual) {
+        offerManualPhoto(e?.name === "TimeoutError" ? T.poseTimeout : T.poseFailed);
+      }
+    }
+  }
+
+  function stopCamera() {
+    const session = state.cameraSession;
+    state.cameraSession = null;
+    if (session) {
+      session.cancelPose?.();
+      cancelAnimationFrame(session.poseFrame);
+      for (const track of session.tracks) track.stop();
+    }
+    el.video.srcObject = null;
+    el.video.style.display = "none";
+    state.running = false;
+    state.manual = state.photoMode;
+    state.anchor = null;
+    layoutManual();
+    applyGarment();
+    hideGuide();
+    el.start.disabled = false;
+    el.start.textContent = T.startCamera;
+    el.upload.classList.remove("tm-hl");
+    setStatus(state.photoMode || state.manual ? T.trackingMan : T.ready);
+  }
+
+  /* ── Detection loop ── */
+  let lastTick = 0;
+  function canTrack(session) {
+    return state.cameraSession === session && state.running && !state.manual && state.pose;
+  }
+
+  function schedulePoseFrame(session) {
+    if (canTrack(session)) session.poseFrame = requestAnimationFrame(() => tick(session));
+  }
+
+  async function tick(session) {
+    session.poseFrame = 0;
+    if (!canTrack(session)) return;
+    const now = performance.now();
+    const v = el.video;
+    if (v.readyState < 2 || now - lastTick < 120) {
+      schedulePoseFrame(session);
+      return;
+    }
+    lastTick = now;
+    const ts = Math.max(Math.round(now), state.lastVideoTs + 1);
+    state.lastVideoTs = ts;
+    const pose = state.pose;
+    let result;
+    try {
+      result = await pose.lm.detectForVideo(v, ts);
+      if (canTrack(session) && state.pose === pose) applyLandmarks(result?.landmarks?.[0]);
+    } catch (error) {
+      if (state.pose === pose) {
+        state.pose = null;
+        releasePose(pose.lm);
+        const active = state.cameraSession;
+        if (active && state.running && !state.manual) {
+          cancelAnimationFrame(active.poseFrame);
+          offerManualPhoto(T.poseFailed);
+        }
+      }
+    } finally {
+      releasePose(result);
+    }
+    schedulePoseFrame(session);
+  }
+
+  function applyLandmarks(lms) {
+    // Nobody reliably in frame: stop tracking (guide reappears) but keep the
+    // last position so the garment doesn't jump when the person re-enters.
+    if (!lms || !lms.length) {
+      if (state.anchor) state.anchor.ok = false;
+      showGuide();
+      applyGarment();
+      return;
+    }
+    const v = el.video;
+    const sw = el.stage.clientWidth, sh = el.stage.clientHeight;
+    const a = TM_PURE.computeAnchor(lms, v.videoWidth, v.videoHeight, sw, sh);
+    if (!a) {
+      if (state.anchor) state.anchor.ok = false;
+      showGuide();
+      applyGarment();
+      return;
+    }
+
+    const k = 0.35;
+    if (!state.anchor) {
+      state.anchor = { S: a.S, H: a.H, K: a.K, A: a.A, swPx: a.swPx, T: a.T, coreVis: a.coreVis };
+      state.swEMA = a.swPx;
+      state.manual = false; // live tracking resumed
+    } else {
+      state.anchor.S = TM_PURE.lerpVec(state.anchor.S, a.S, k);
+      state.anchor.H = TM_PURE.lerpVec(state.anchor.H, a.H, k);
+      state.anchor.K = TM_PURE.lerpVec(state.anchor.K, a.K, k);
+      state.anchor.A = TM_PURE.lerpVec(state.anchor.A, a.A, k);
+      state.swEMA = state.swEMA * 0.85 + a.swPx * 0.15;
+      state.anchor.swPx = state.swEMA;
+      state.anchor.T = a.T;
+      state.anchor.coreVis = a.coreVis;
+    }
+    state.anchor.ok = a.coreVis >= 0.5;
+
+    if (state.anchor.ok) {
+      hideGuide();
+      if (state.active) {
+        const target = recomputeFromAnchor(state.active.type);
+        state.rect = state.rect ? TM_PURE.lerpRect(state.rect, target, k) : target;
+      }
+    } else {
+      showGuide(); // keep the last position; guide invites the person back into frame
+    }
+    applyGarment();
+  }
+
+  /* ── Photo upload mode (manual drag) ── */
+  let photoUrl = null;
+  let pendingPhoto = null;
+
+  function cancelPhotoUpload() {
+    if (!pendingPhoto) return;
+    const { image, url } = pendingPhoto;
+    pendingPhoto = null;
+    image.onload = image.onerror = null;
+    image.removeAttribute("src");
+    URL.revokeObjectURL(url);
+  }
+
+  function clearPhoto() {
+    el.photo.removeAttribute("src");
+    el.photo.style.display = "none";
+    state.photoMode = false;
+    if (photoUrl) {
+      URL.revokeObjectURL(photoUrl);
+      photoUrl = null;
+    }
+  }
+
+  function setPhoto(file) {
+    if (!file || !el.modal.classList.contains("tm-open")) return;
+    el.file.value = "";
+    cancelPhotoUpload();
+    const image = new Image();
+    const upload = { image, url: URL.createObjectURL(file) };
+    pendingPhoto = upload;
+    image.onload = () => {
+      if (pendingPhoto !== upload) return;
+      pendingPhoto = null;
+      image.onload = image.onerror = null;
+      stopCamera();
+
+      // Swap in the image that decoded successfully before releasing the old URL.
+      image.id = el.photo.id;
+      image.className = el.photo.className;
+      image.alt = el.photo.alt;
+      image.style.display = "block";
+      el.photo.replaceWith(image);
+      el.photo = image;
+      if (photoUrl) URL.revokeObjectURL(photoUrl);
+      photoUrl = upload.url;
+
+      state.photoMode = true;
+      enterManual(T.manualMode);
+    };
+    image.onerror = () => {
+      if (pendingPhoto !== upload) return;
+      cancelPhotoUpload();
+      setMsg(T.photoFailed, "warn");
+    };
+    image.src = upload.url;
+  }
+
+  /* ── Manual drag (photo mode / pose-failure fallback) ── */
+  let drag = null;
+  el.stage.addEventListener("pointerdown", (ev) => {
+    if (drag || ev.button !== 0 || !state.rect || (state.running && !state.manual)) return;
+    ev.preventDefault();
+    drag = {
+      id: ev.pointerId, x: ev.clientX, y: ev.clientY, rect: { ...state.rect }
+    };
+    el.stage.setPointerCapture(ev.pointerId);
+  });
+  function moveGarment(start, dx, dy) {
+    positionManual(start.x + dx, start.y + dy, state.rect.w, state.rect.h);
+    applyGarment();
+  }
+
+  el.stage.addEventListener("pointermove", (ev) => {
+    if (!drag || ev.pointerId !== drag.id) return;
+    moveGarment(drag.rect, ev.clientX - drag.x, ev.clientY - drag.y);
+  });
+  for (const eventName of ["pointerup", "pointercancel", "lostpointercapture"]) {
+    el.stage.addEventListener(eventName, (ev) => {
+      if (drag && ev.pointerId === drag.id) drag = null;
+    });
+  }
+
+  const arrowDirections = new Map([
+    ["ArrowLeft", [-1, 0]], ["ArrowRight", [1, 0]],
+    ["ArrowUp", [0, -1]], ["ArrowDown", [0, 1]]
+  ]);
+  el.garment.addEventListener("keydown", (ev) => {
+    const direction = arrowDirections.get(ev.key);
+    if (!direction || el.garment.tabIndex !== 0 || !state.rect) return;
+    ev.preventDefault();
+    const step = ev.shiftKey ? 16 : 4;
+    moveGarment(state.rect, direction[0] * step, direction[1] * step);
+  });
+
+  /* ── Sliders and reset ── */
+  function restoreControls() {
+    el.size.value = "100";
+    el.opac.value = "100";
+    el.wbg.checked = false;
+    state.manualCenter = { x: 0.5, y: 0.5 };
+    drag = null;
+  }
+
+  el.size.addEventListener("input", () => {
+    drag = null;
+    if (state.anchor?.ok) state.rect = recomputeFromAnchor(state.active?.type || "top");
+    else layoutManual();
+    applyGarment();
+  });
+  el.opac.addEventListener("input", applyGarment);
+  el.wbg.addEventListener("change", applyGarment);
+  el.reset.addEventListener("click", () => {
+    restoreControls();
+    if (state.running && !state.manual) {
+      const session = state.cameraSession;
+      session.cancelPose?.();
+      cancelAnimationFrame(session.poseFrame);
+      hideGuide();
+      enterManual();
+    } else {
+      layoutManual();
+      applyGarment();
+    }
+  });
+
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(() => {
+      if (!el.stage.clientWidth || !el.stage.clientHeight || state.anchor?.ok) return;
+      drag = null;
+      layoutManual();
+      applyGarment();
+    }).observe(el.stage);
+  }
+
+  /* ── Snapshot: exact on-screen composite, downloaded as try-me.png ── */
+  function drawCover(ctx, W, H, src, vw, vh) {
+    const s = Math.max(W / vw, H / vh);
+    const dw = vw * s, dh = vh * s;
+    ctx.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  }
+  function snapshot() {
+    const out = document.createElement("canvas");
+    out.width = el.stage.clientWidth || 640;
+    out.height = el.stage.clientHeight || 480;
+    const ctx = out.getContext("2d");
+    if (!ctx) { setMsg(T.snapTaint, "warn"); return; }
+    ctx.fillStyle = getComputedStyle(el.stage).backgroundColor;
+    ctx.fillRect(0, 0, out.width, out.height);
+    let hasFrame = false;
+    try {
+      if (state.photoMode && el.photo.src) {
+        const src = el.photo, vw = src.naturalWidth, vh = src.naturalHeight;
+        if (vw) { drawCover(ctx, out.width, out.height, src, vw, vh); hasFrame = true; }
+      } else if (state.running && el.video.readyState >= 2 && el.video.videoWidth) {
+        // Mirror the frame exactly like the on-screen video (selfie view):
+        // flip in canvas space, and the cover offset stays the plain (W-dw)/2.
+        ctx.save();
+        ctx.translate(out.width, 0);
+        ctx.scale(-1, 1);
+        drawCover(ctx, out.width, out.height, el.video, el.video.videoWidth, el.video.videoHeight);
+        ctx.restore();
+        hasFrame = true;
+      }
+    } catch (e) { /* reported below */ }
+
+    if (!hasFrame) { setMsg(T.snapNoFrame, "warn"); return; }
+
+    const garmentStyle = getComputedStyle(el.garment);
+    if (state.rect && el.garment.naturalWidth && garmentStyle.display !== "none" &&
+        garmentStyle.visibility === "visible" && Number(garmentStyle.opacity) > 0) {
+      try {
+        const r = state.rect;
+        const iw = el.garment.naturalWidth, ih = el.garment.naturalHeight || 1;
+        const s = Math.min(r.w / iw, r.h / ih);
+        const gw = iw * s, gh = ih * s;
+        ctx.save();
+        ctx.globalAlpha = Number(garmentStyle.opacity);
+        if (garmentStyle.mixBlendMode === "multiply") ctx.globalCompositeOperation = "multiply";
+        ctx.drawImage(el.garment, r.x + (r.w - gw) / 2, r.y + (r.h - gh) / 2, gw, gh);
+        ctx.restore();
+      } catch (e) {
+        setMsg(T.snapTaint, "warn");
+        return;
+      }
+    }
+    try {
+      out.toBlob((b) => {
+        if (!b) { setMsg(T.snapTaint, "warn"); return; }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(b);
+        a.download = "try-me.png";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+        setMsg(T.snapOk, "ok");
+      }, "image/png");
+    } catch (e) {
+      setMsg(T.snapTaint, "warn");
+    }
+  }
+
+  /* ── Modal open/close ── */
+  const drawerSelector = "#vq-cart-drawer, #vq-menu-drawer, #vq-search-modal";
+  const competingOverlay = `:is(${drawerSelector}, [data-ppas-panel], [data-ppop-overlay])`;
+  let previousOverflow = "";
+  let modalOpener = null;
+
+  function hasInlineTrigger() {
+    return Boolean(document.querySelector("[data-vq-try-me]"));
+  }
+
+  function setTriggersExpanded(expanded) {
+    el.fab.setAttribute("aria-expanded", String(expanded));
+    document.querySelectorAll("[data-vq-try-me]").forEach((btn) => {
+      btn.setAttribute("aria-expanded", String(expanded));
+    });
+  }
+
+  function openModal(trigger) {
+    if (el.modal.classList.contains("tm-open") || document.querySelector(`${competingOverlay}:not([hidden])`)) return;
+    modalOpener = trigger || el.fab;
+    preferredProduct = extractPageProduct(modalOpener);
+    el.modal.classList.add("tm-open");
+    setTriggersExpanded(true);
+    el.fab.hidden = true;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    if (preferredProduct) {
+      replaceProducts(mergePreferredItem(state.items, preferredProduct));
+    }
+    layoutManual();
+    applyGarment();
+    el.close.focus({ preventScroll: true });
+    loadProducts();
+  }
+
+  el.fab.addEventListener("click", (ev) => openModal(ev.currentTarget));
+  document.addEventListener("click", (ev) => {
+    const trigger = ev.target.closest?.("[data-vq-try-me]");
+    if (!trigger) return;
+    ev.preventDefault();
+    openModal(trigger);
+  });
+
+  function closeModal() {
+    stopCamera();
+    cancelPhotoUpload();
+    clearPhoto();
+    restoreControls();
+    state.manual = false;
+    state.rect = null;
+    applyGarment();
+    el.modal.classList.remove("tm-open");
+    if (!document.querySelector(`:is(${drawerSelector}):not([hidden])`)) {
+      document.body.style.overflow = previousOverflow;
+    }
+    setStatus(T.ready);
+    clearTimeout(setMsg._t);
+    el.msg.className = "tm-msg";
+    el.live.textContent = "";
+    setTriggersExpanded(false);
+    el.fab.hidden = hasInlineTrigger() || Boolean(document.querySelector(`${competingOverlay}:not([hidden])`));
+    if (modalOpener && !modalOpener.hidden && modalOpener.getClientRects().length) {
+      modalOpener.focus({ preventScroll: true });
+    }
+    modalOpener = null;
+  }
+
+  function syncOverlays() {
+    const externalOpen = Boolean(document.querySelector(`${competingOverlay}:not([hidden])`));
+    if (externalOpen && el.modal.classList.contains("tm-open")) closeModal();
+    el.fab.hidden = hasInlineTrigger() || externalOpen || el.modal.classList.contains("tm-open");
+  }
+
+  const overlayObserver = new MutationObserver((changes) => {
+    if (changes.some(({ target }) => target.matches(competingOverlay))) syncOverlays();
+  });
+  overlayObserver.observe(document.body, { subtree: true, attributes: true, attributeFilter: ["hidden"] });
+  mountContextualActions();
+  document.addEventListener("shopify:section:load", (event) => {
+    mountContextualActions(event.target);
+    syncOverlays();
+  });
+  syncOverlays();
+  el.close.addEventListener("click", closeModal);
+  document.addEventListener("keydown", (ev) => {
+    if (!el.modal.classList.contains("tm-open")) return;
+    if (ev.key === "Escape") {
+      ev.preventDefault();
+      closeModal();
+      return;
+    }
+    if (ev.key !== "Tab") return;
+
+    const stops = [...el.modal.querySelectorAll("button, input, [tabindex]")].filter((element) =>
+      element.tabIndex >= 0 && !element.matches(":disabled") &&
+      element.getClientRects().length && getComputedStyle(element).visibility === "visible"
+    );
+    const edge = ev.shiftKey ? stops[0] : stops[stops.length - 1];
+    if (document.activeElement !== edge && stops.includes(document.activeElement)) return;
+    ev.preventDefault();
+    const target = ev.shiftKey ? stops[stops.length - 1] : stops[0];
+    (target || el.modal).focus({ preventScroll: true });
+  });
+  document.addEventListener("focusin", (ev) => {
+    if (el.modal.classList.contains("tm-open") && !el.modal.contains(ev.target) &&
+        !document.querySelector(`${competingOverlay}:not([hidden])`)) {
+      el.close.focus({ preventScroll: true });
+    }
+  });
+
+  /* ── Controls ── */
+  el.start.addEventListener("click", () => {
+    if (state.running) stopCamera();
+    else startCamera();
+  });
+  el.upload.addEventListener("click", () => el.file.click());
+  el.file.addEventListener("change", () => setPhoto(el.file.files && el.file.files[0]));
+  el.snap.addEventListener("click", snapshot);
+})();
+</script>
+{% endraw %}

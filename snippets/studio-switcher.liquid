@@ -1,0 +1,128 @@
+<button
+  type="button"
+  class="vq-studio-fab"
+  data-vq-drawer-open="vq-studio-drawer"
+  aria-controls="vq-studio-drawer"
+  aria-expanded="false"
+  aria-label="{{ 'general.studio_switcher.aria_open' | t }}"
+>
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+    <line x1="4" y1="7" x2="20" y2="7"/>
+    <rect x="8" y="4.5" width="4" height="5" fill="currentColor"/>
+    <line x1="4" y1="17" x2="20" y2="17"/>
+    <rect x="13" y="14.5" width="4" height="5" fill="currentColor"/>
+  </svg>
+  <span class="vq-studio-fab__label">{{ 'general.studio_switcher.trigger' | t }}</span>
+</button>
+
+<div
+  id="vq-studio-drawer"
+  class="vq-drawer vq-drawer--end vq-studio-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="vq-studio-drawer-title"
+  data-vq-studio-drawer
+  hidden
+>
+  <div class="vq-drawer__backdrop" data-vq-drawer-close></div>
+  <div class="vq-drawer__panel vq-studio__panel color-scheme-1">
+    <div class="vq-drawer__header vq-studio__header">
+      <div>
+        <h2 id="vq-studio-drawer-title" class="vq-drawer__title" dir="auto">{{ 'general.studio_switcher.title' | t }}</h2>
+        <p class="vq-studio__subtitle" dir="auto">{{ 'general.studio_switcher.subtitle' | t }}</p>
+      </div>
+      <button type="button" class="vq-icon-btn" data-vq-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon', name: 'close', size: 20 -%}
+      </button>
+    </div>
+
+    <div class="vq-studio__presets" role="group" aria-label="{{ 'general.studio_switcher.title' | t }}">
+      <button type="button" class="vq-studio__preset is-active" data-vq-studio-preset="atelier" aria-pressed="true">
+        {{ 'general.studio_switcher.preset_atelier' | t }}
+      </button>
+      <button type="button" class="vq-studio__preset" data-vq-studio-preset="classic" aria-pressed="false">
+        {{ 'general.studio_switcher.preset_classic' | t }}
+      </button>
+    </div>
+
+    <div class="vq-drawer__body vq-studio__body">
+      <div class="vq-studio__group">
+        <p class="vq-studio__group-title" dir="auto">
+          <span class="vq-studio__idx" aria-hidden="true">01</span>
+          <span>{{ 'general.studio_switcher.group_editions' | t }}</span>
+        </p>
+
+        {%- assign dual_slots = 'rail:sec_rail,runway:sec_runway,orbit:sec_orbit,footer:sec_footer' | split: ',' -%}
+        {%- for pair in dual_slots -%}
+          {%- assign parts = pair | split: ':' -%}
+          {%- assign slot_id = parts[0] -%}
+          {%- assign label_key = 'general.studio_switcher.' | append: parts[1] -%}
+          <div class="vq-studio__row" data-vq-studio-slot-row="{{ slot_id }}">
+            <span class="vq-studio__row-label" dir="auto">{{ label_key | t }}</span>
+            <div class="vq-studio__seg" role="group" aria-label="{{ label_key | t }}">
+              <button type="button" class="vq-studio__seg-btn is-active" data-vq-slot-set="{{ slot_id }}" data-vq-mode="atelier" aria-pressed="true">
+                {{ 'general.studio_switcher.mode_atelier' | t }}
+              </button>
+              <button type="button" class="vq-studio__seg-btn" data-vq-slot-set="{{ slot_id }}" data-vq-mode="classic" aria-pressed="false">
+                {{ 'general.studio_switcher.mode_classic' | t }}
+              </button>
+              <button type="button" class="vq-studio__seg-btn" data-vq-slot-set="{{ slot_id }}" data-vq-mode="off" aria-pressed="false">
+                {{ 'general.studio_switcher.mode_off' | t }}
+              </button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="vq-studio__group">
+        <p class="vq-studio__group-title" dir="auto">
+          <span class="vq-studio__idx" aria-hidden="true">02</span>
+          <span>{{ 'general.studio_switcher.group_sections' | t }}</span>
+        </p>
+
+        <div class="vq-studio__row vq-studio__row--inline" data-vq-studio-mod-row="mega">
+          <span class="vq-studio__row-label" dir="auto">{{ 'general.studio_switcher.sec_mega' | t }}</span>
+          <div class="vq-studio__seg vq-studio__seg--pair" role="group" aria-label="{{ 'general.studio_switcher.sec_mega' | t }}">
+            <button type="button" class="vq-studio__seg-btn is-active" data-vq-mod-set="mega" data-vq-val="on" aria-pressed="true">{{ 'general.studio_switcher.mode_on' | t }}</button>
+            <button type="button" class="vq-studio__seg-btn" data-vq-mod-set="mega" data-vq-val="off" aria-pressed="false">{{ 'general.studio_switcher.mode_off' | t }}</button>
+          </div>
+        </div>
+
+        {%- assign extra_slots = 'marquee:sec_marquee,depts:sec_depts,lookbook:sec_lookbook,craft:sec_craft,collage:sec_collage,care:sec_care' | split: ',' -%}
+        {%- for pair in extra_slots -%}
+          {%- assign parts = pair | split: ':' -%}
+          {%- assign slot_id = parts[0] -%}
+          {%- assign label_key = 'general.studio_switcher.' | append: parts[1] -%}
+          <div class="vq-studio__row vq-studio__row--inline" data-vq-studio-toggle-row="{{ slot_id }}">
+            <span class="vq-studio__row-label" dir="auto">{{ label_key | t }}</span>
+            <div class="vq-studio__seg vq-studio__seg--pair" role="group" aria-label="{{ label_key | t }}">
+              <button type="button" class="vq-studio__seg-btn is-active" data-vq-slot-toggle="{{ slot_id }}" data-vq-val="on" aria-pressed="true">{{ 'general.studio_switcher.mode_on' | t }}</button>
+              <button type="button" class="vq-studio__seg-btn" data-vq-slot-toggle="{{ slot_id }}" data-vq-val="off" aria-pressed="false">{{ 'general.studio_switcher.mode_off' | t }}</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+
+      <div class="vq-studio__group">
+        <p class="vq-studio__group-title" dir="auto">
+          <span class="vq-studio__idx" aria-hidden="true">03</span>
+          <span>{{ 'general.studio_switcher.group_fx' | t }}</span>
+        </p>
+
+        {%- assign fx_list = 'kinetic:fx_kinetic,glare:fx_glare,magnet:fx_magnet,reticle:fx_reticle' | split: ',' -%}
+        {%- for pair in fx_list -%}
+          {%- assign parts = pair | split: ':' -%}
+          {%- assign fx_id = parts[0] -%}
+          {%- assign label_key = 'general.studio_switcher.' | append: parts[1] -%}
+          <div class="vq-studio__row vq-studio__row--inline" data-vq-studio-fx-row="{{ fx_id }}">
+            <span class="vq-studio__row-label" dir="auto">{{ label_key | t }}</span>
+            <div class="vq-studio__seg vq-studio__seg--pair" role="group" aria-label="{{ label_key | t }}">
+              <button type="button" class="vq-studio__seg-btn is-active" data-vq-fx-set="{{ fx_id }}" data-vq-val="on" aria-pressed="true">{{ 'general.studio_switcher.mode_on' | t }}</button>
+              <button type="button" class="vq-studio__seg-btn" data-vq-fx-set="{{ fx_id }}" data-vq-val="off" aria-pressed="false">{{ 'general.studio_switcher.mode_off' | t }}</button>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</div>

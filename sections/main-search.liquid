@@ -1,0 +1,196 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-{{ section.settings.color_scheme }}" id="ProductGridContainer" data-id="{{ section.id }}">
+  <div class="vq-container">
+    {%- render 'breadcrumbs' -%}
+    <header class="vq-search-page__head">
+      <h1 class="vq-section__title">
+        {%- if search.performed -%}
+          {{ 'templates.search.title' | t }}
+        {%- else -%}
+          {{ 'general.search.search' | t }}
+        {%- endif -%}
+      </h1>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="vq-search-page__form">
+        <label for="Search-In-Template" class="vq-sr-only">{{ 'general.search.search' | t }}</label>
+        <input
+          id="Search-In-Template"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          class="vq-input"
+        >
+        <input name="options[prefix]" type="hidden" value="last">
+        <button type="submit" class="vq-btn vq-btn--primary">
+          {{ 'general.search.search' | t }}
+        </button>
+      </form>
+    </header>
+
+    {%- if search.performed -%}
+      {%- if search.results_count > 0 -%}
+          {%- liquid
+            assign raw_q = search.terms | downcase | strip | remove: '"' | remove: "'"
+            assign q_words = raw_q | split: ' '
+            assign stem_csv = ''
+            for w in q_words
+              assign cw = w | strip
+              if cw.size >= 3
+                assign stem_csv = stem_csv | append: cw | append: '||'
+                assign last_two = cw | slice: -2, 2
+                assign last_one = cw | slice: -1, 1
+                if cw.size > 4 and last_two == 'es'
+                  assign len_m2 = cw.size | minus: 2
+                  assign len_m1 = cw.size | minus: 1
+                  assign s_es = cw | slice: 0, len_m2
+                  assign s_s = cw | slice: 0, len_m1
+                  assign stem_csv = stem_csv | append: s_es | append: '||' | append: s_s | append: '||'
+                elsif cw.size > 3 and last_one == 's'
+                  assign len_m1 = cw.size | minus: 1
+                  assign s_s = cw | slice: 0, len_m1
+                  assign stem_csv = stem_csv | append: s_s | append: '||'
+                endif
+              endif
+            endfor
+            assign q_stems = stem_csv | split: '||'
+
+            assign direct_product_hits = 0
+            for item in search.results
+              if item.object_type == 'product' and q_stems.size > 0
+                assign i_tags = item.tags | join: ' '
+                assign i_hay = item.title | append: ' ' | append: item.type | append: ' ' | append: item.vendor | append: ' ' | append: i_tags | downcase
+                for st in q_stems
+                  if st != blank and i_hay contains st
+                    assign direct_product_hits = direct_product_hits | plus: 1
+                    break
+                  endif
+                endfor
+              endif
+            endfor
+assign product_count = 0
+assign article_count = 0
+assign page_count = 0
+for item in search.results
+if item.object_type == 'product'
+assign product_count = product_count | plus: 1
+elsif item.object_type == 'article'
+assign article_count = article_count | plus: 1
+elsif item.object_type == 'page'
+assign page_count = page_count | plus: 1
+endif
+endfor
+if direct_product_hits > 0
+assign shown_count = direct_product_hits | plus: article_count | plus: page_count
+else
+assign shown_count = product_count | plus: article_count | plus: page_count
+endif
+          -%}
+        {%- render 'facets',
+          results: search,
+shown_count: shown_count,
+          enable_filtering: section.settings.enable_filtering,
+          enable_sorting: section.settings.enable_sorting
+        -%}
+
+        {%- paginate search.results by 16 -%}
+          <div id="product-grid" data-id="{{ section.id }}" class="vq-product-grid vq-product-grid--4">
+            {%- for item in search.results -%}
+              {%- case item.object_type -%}
+                {%- when 'product' -%}
+                  {%- liquid
+                    assign show_item = true
+                    if direct_product_hits > 0 and q_stems.size > 0
+                      assign show_item = false
+                      assign i_tags = item.tags | join: ' '
+                      assign i_hay = item.title | append: ' ' | append: item.type | append: ' ' | append: item.vendor | append: ' ' | append: i_tags | downcase
+                      for st in q_stems
+                        if st != blank and i_hay contains st
+                          assign show_item = true
+                          break
+                        endif
+                      endfor
+                    endif
+                  -%}
+                  {%- if show_item -%}
+                    {%- render 'product-card',
+                      card_product: item,
+                      show_vendor: section.settings.show_vendor,
+                      show_quick_add: section.settings.show_quick_add
+                    -%}
+                  {%- endif -%}
+                {%- when 'article' -%}
+                  <article class="vq-card">
+                    <div class="vq-card__info">
+                      <p class="vq-card__vendor">{{ 'templates.search.article_badge' | t }}</p>
+                      <h2 class="vq-card__title"><a href="{{ item.url }}" class="vq-card__link">{{ item.title | escape }}</a></h2>
+                      <p class="vq-card__excerpt">{{ item.excerpt_or_content | strip_html | truncate: 110 }}</p>
+                    </div>
+                  </article>
+                {%- when 'page' -%}
+                  <article class="vq-card">
+                    <div class="vq-card__info">
+                      <p class="vq-card__vendor">{{ 'templates.search.page_badge' | t }}</p>
+                      <h2 class="vq-card__title"><a href="{{ item.url }}" class="vq-card__link">{{ item.title | escape }}</a></h2>
+                    </div>
+                  </article>
+              {%- endcase -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if paginate.pages > 1 -%}
+            {%- render 'pagination', paginate: paginate -%}
+          {%- endif -%}
+        {%- endpaginate -%}
+      {%- else -%}
+        <div class="vq-empty-state">
+          <p class="vq-empty-state__title">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+          <a href="{{ routes.all_products_collection_url }}" class="vq-btn vq-btn--secondary">
+            {{ 'general.continue_shopping' | t }}
+          </a>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</section>
+
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main_collection_product_grid.settings.enable_filtering.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main_collection_product_grid.settings.enable_sorting.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "default": true,
+      "label": "t:sections.all.show_vendor.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_quick_add",
+      "default": true,
+      "label": "t:sections.all.show_quick_add.label"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,71 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    {%- render 'breadcrumbs' -%}
+    <header class="vq-section__head">
+      <h1 class="vq-section__title">
+        {%- if section.settings.title != blank -%}
+          {{ section.settings.title | escape }}
+        {%- else -%}
+          {{ 'templates.collections.title' | t }}
+        {%- endif -%}
+      </h1>
+    </header>
+
+    {%- paginate collections by 12 -%}
+      <div class="vq-product-grid vq-product-grid--3">
+        {%- for col in collections -%}
+          <article class="vq-card">
+            <a href="{{ col.url }}" class="vq-card__media vq-card__media--collection">
+              {%- if col.featured_image -%}
+                {{
+                  col.featured_image
+                  | image_url: width: 900
+                  | image_tag:
+                    widths: '400, 720, 900',
+                    sizes: '(min-width: 900px) 33vw, 50vw',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    class: 'vq-card__img vq-card__img--primary',
+                    alt: col.featured_image.alt | default: col.title | escape
+                }}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'vq-card__placeholder' }}
+              {%- endif -%}
+            </a>
+            <div class="vq-card__info">
+              <h2 class="vq-card__title">
+                <a href="{{ col.url }}" class="vq-card__link">{{ col.title | escape }}</a>
+              </h2>
+              <p class="vq-card__vendor">{{ 'products.facets.product_count_simple' | t: count: col.all_products_count }}</p>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:sections.main_list_collections.settings.title.label"
+    }
+  ]
+}
+{% endschema %}

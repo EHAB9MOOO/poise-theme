@@ -1,0 +1,504 @@
+{%- if section.settings.enable_section != false -%}
+{%- liquid
+  assign orbit_edition = section.settings.edition
+  if orbit_edition == blank
+    assign orbit_edition = 'atelier'
+  endif
+  assign shoe_count = 0
+  assign first_orbit_img = nil
+  assign first_orbit_title = ''
+  assign orbit_brand_prefix = ''
+  if settings.brand_name != blank
+    assign orbit_brand_prefix = settings.brand_name | append: ' '
+  endif
+  if section.blocks.size > 0
+    for block in section.blocks
+      if block.settings.product != blank
+        assign shoe_count = shoe_count | plus: 1
+        if first_orbit_img == nil
+          assign first_orbit_img = block.settings.cutout_image
+          if first_orbit_img == blank
+            assign first_orbit_img = block.settings.product.featured_media
+          endif
+          assign first_orbit_title = block.settings.product.title
+          if orbit_brand_prefix != ''
+            assign first_orbit_title = first_orbit_title | replace: 'VELTRIQ ', orbit_brand_prefix
+          endif
+        endif
+      endif
+    endfor
+  elsif section.settings.collection != blank and section.settings.collection.products_count > 0
+    assign shoe_count = section.settings.collection.products_count
+    assign first_p = section.settings.collection.products.first
+    if first_p != blank
+      assign first_orbit_img = first_p.featured_media
+      assign first_orbit_title = first_p.title
+      if orbit_brand_prefix != ''
+        assign first_orbit_title = first_orbit_title | replace: 'VELTRIQ ', orbit_brand_prefix
+      endif
+    endif
+  endif
+
+  assign orbit_kicker = section.settings.kicker
+  if orbit_kicker == blank
+    assign orbit_kicker = 'sections.footwear_orbit.default_kicker' | t
+  endif
+
+  if section.settings.heading != blank
+    assign orbit_aria_label = section.settings.heading | escape
+  else
+    assign orbit_aria_label = 'sections.footwear_orbit.aria_label' | t
+  endif
+-%}
+
+{%- capture orbit_catalog_script -%}
+  <script type="application/json" data-orbit-catalog>
+    [
+      {%- assign printed = 0 -%}
+      {%- if section.blocks.size > 0 -%}
+        {%- for block in section.blocks -%}
+          {%- assign p = block.settings.product -%}
+          {%- if p != blank -%}
+            {%- if printed > 0 -%},{%- endif -%}
+            {%- assign printed = printed | plus: 1 -%}
+            {%- assign img = block.settings.cutout_image | default: p.featured_media -%}
+            {%- assign p_disp_name = p.title -%}
+            {%- if orbit_brand_prefix != '' -%}
+              {%- assign p_disp_name = p_disp_name | replace: 'VELTRIQ ', orbit_brand_prefix -%}
+            {%- endif -%}
+            {
+              "name": {{ p_disp_name | json }},
+              "category": {{ p.type | default: orbit_kicker | json }},
+              "url": {{ p.url | json }},
+              "image": {{ img | image_url: width: 1200 | json }},
+              "priceFormatted": {%- if settings.currency_code_enabled -%}{{ p.price | money_with_currency | json }}{%- else -%}{{ p.price | money | json }}{%- endif -%},
+              "compareAtFormatted": {%- if p.compare_at_price > p.price -%}{%- if settings.currency_code_enabled -%}{{ p.compare_at_price | money_with_currency | json }}{%- else -%}{{ p.compare_at_price | money | json }}{%- endif -%}{%- else -%}null{%- endif -%},
+              "variants": [
+                {%- for v in p.variants -%}
+                  {
+                    "id": {{ v.id }},
+                    "title": {{ v.title | json }},
+                    "available": {{ v.available | json }},
+                    "priceFormatted": {%- if settings.currency_code_enabled -%}{{ v.price | money_with_currency | json }}{%- else -%}{{ v.price | money | json }}{%- endif -%},
+                    "compareAtFormatted": {%- if v.compare_at_price > v.price -%}{%- if settings.currency_code_enabled -%}{{ v.compare_at_price | money_with_currency | json }}{%- else -%}{{ v.compare_at_price | money | json }}{%- endif -%}{%- else -%}null{%- endif -%}
+                  }{% unless forloop.last %},{% endunless %}
+                {%- endfor -%}
+              ]
+            }
+          {%- endif -%}
+        {%- endfor -%}
+      {%- elsif section.settings.collection != blank -%}
+        {%- for p in section.settings.collection.products limit: 10 -%}
+          {%- if printed > 0 -%},{%- endif -%}
+          {%- assign printed = printed | plus: 1 -%}
+          {%- assign p_disp_name = p.title -%}
+          {%- if orbit_brand_prefix != '' -%}
+            {%- assign p_disp_name = p_disp_name | replace: 'VELTRIQ ', orbit_brand_prefix -%}
+          {%- endif -%}
+          {
+            "name": {{ p_disp_name | json }},
+            "category": {{ p.type | default: orbit_kicker | json }},
+            "url": {{ p.url | json }},
+            "image": {{ p.featured_media | image_url: width: 1200 | json }},
+            "priceFormatted": {%- if settings.currency_code_enabled -%}{{ p.price | money_with_currency | json }}{%- else -%}{{ p.price | money | json }}{%- endif -%},
+            "compareAtFormatted": {%- if p.compare_at_price > p.price -%}{%- if settings.currency_code_enabled -%}{{ p.compare_at_price | money_with_currency | json }}{%- else -%}{{ p.compare_at_price | money | json }}{%- endif -%}{%- else -%}null{%- endif -%},
+            "variants": [
+              {%- for v in p.variants -%}
+                {
+                  "id": {{ v.id }},
+                  "title": {{ v.title | json }},
+                  "available": {{ v.available | json }},
+                  "priceFormatted": {%- if settings.currency_code_enabled -%}{{ v.price | money_with_currency | json }}{%- else -%}{{ v.price | money | json }}{%- endif -%},
+                  "compareAtFormatted": {%- if v.compare_at_price > v.price -%}{%- if settings.currency_code_enabled -%}{{ v.compare_at_price | money_with_currency | json }}{%- else -%}{{ v.compare_at_price | money | json }}{%- endif -%}{%- else -%}null{%- endif -%}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        {%- endfor -%}
+      {%- endif -%}
+    ]
+  </script>
+{%- endcapture -%}
+
+{%- capture orbit_ssr_media -%}
+  {%- if first_orbit_img != nil -%}
+    <div class="orbit-ssr-hero">
+      {%- if section.index == 1 -%}
+        {{
+          first_orbit_img
+          | image_url: width: 1000
+          | image_tag:
+            width: 1000,
+            height: 570,
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: first_orbit_title | escape
+        }}
+      {%- else -%}
+        {{
+          first_orbit_img
+          | image_url: width: 1000
+          | image_tag:
+            width: 1000,
+            height: 570,
+            loading: 'lazy',
+            decoding: 'async',
+            alt: first_orbit_title | escape
+        }}
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- capture orbit_atelier_markup -%}
+<footwear-orbit
+  id="FootwearOrbit-{{ section.id }}"
+  class="color-{{ section.settings.color_scheme }}"
+  data-vq-slot="orbit"
+  data-vq-edition="atelier"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-kicker-prefix="{{ orbit_kicker | escape }}"
+  data-size-prefix="{{ 'products.product.size' | t | escape }}"
+  data-one-size="{{ 'products.product.one_size' | t | escape }}"
+>
+  <section
+    id="shoes"
+    class="orbit-section"
+    aria-label="{{ orbit_aria_label }}"
+  >
+    {%- if shoe_count > 0 -%}
+      <div
+        class="orbit"
+        data-orbit-stage
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="{{ 'sections.footwear_orbit.stage_label' | t }}"
+      >
+        <div class="orbit-floor-ring" aria-hidden="true"></div>
+        <div class="orbit-items" data-orbit-items>{{ orbit_ssr_media }}</div>
+      </div>
+
+      <div class="orbit-info">
+        <div class="orbit-meta-bar">
+          <span class="orbit-eyebrow" data-orbit-index-label>01 / 05</span>
+          <span class="orbit-category-tag" data-orbit-category>{{ orbit_kicker | escape }}</span>
+        </div>
+        {%- if section.index == 1 -%}
+          <h1 class="orbit-heading" data-orbit-name>{{ first_orbit_title | escape }}</h1>
+        {%- else -%}
+          <h2 class="orbit-heading" data-orbit-name>{{ first_orbit_title | escape }}</h2>
+        {%- endif -%}
+        <div class="orbit-price-row">
+          <p class="orbit-price" data-orbit-price></p>
+          <button type="button" class="details-link" data-orbit-open-details>
+            {{ 'sections.footwear_orbit.view_details' | t }} <span aria-hidden="true">&#8599;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="orbit-sizes-box orbit-plinth">
+        <div class="orbit-plinth__ruler" aria-hidden="true">
+          <span>00</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span>
+        </div>
+        <div class="orbit-plinth__head">
+          <p class="sizes-label" data-orbit-option-label>{{ 'products.product.select_size' | t }}</p>
+          <span class="orbit-plinth__selected" data-orbit-selected-val></span>
+        </div>
+        <div class="size-grid" data-orbit-sizes></div>
+        <button type="button" class="orbit-quick-add" data-orbit-quick-add disabled>
+          {{ 'products.product.select_size' | t }}
+        </button>
+      </div>
+
+      <div class="orbit-nav">
+        <button type="button" class="nav-btn" data-orbit-prev aria-label="{{ 'sections.footwear_orbit.previous_shoe' | t }}">&larr;</button>
+        <div class="nav-center">
+          <div class="nav-meta">
+            <span data-orbit-nav-number>01</span>
+            <span data-orbit-nav-total>05</span>
+          </div>
+          <div class="track"><span data-orbit-track-fill></span></div>
+          <p class="hint">{{ 'sections.footwear_orbit.drag_hint' | t }}</p>
+        </div>
+        <button type="button" class="nav-btn" data-orbit-next aria-label="{{ 'sections.footwear_orbit.next_shoe' | t }}">&rarr;</button>
+        <button type="button" class="motion-btn" data-orbit-play aria-label="{{ 'accessibility.pause_autoplay' | t }}" aria-pressed="true">&#8545;</button>
+      </div>
+
+      <span class="vq-sr-only" aria-live="polite" data-orbit-live></span>
+
+      <dialog class="orbit-dialog" data-orbit-detail aria-labelledby="OrbitDetailTitle-{{ section.id }}">
+        <button type="button" class="dialog-close" data-orbit-close-detail aria-label="{{ 'accessibility.close' | t }}">
+          {{ 'accessibility.close' | t }} <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div class="detail-grid">
+          <div class="detail-visual">
+            <img class="detail-image" data-orbit-detail-image alt="" width="1000" height="570">
+          </div>
+
+          <div class="detail-info">
+            <p class="detail-kicker" data-orbit-detail-kicker></p>
+            <h2 id="OrbitDetailTitle-{{ section.id }}" class="detail-title" data-orbit-detail-title></h2>
+            <div class="detail-price-wrap">
+              <p class="detail-price" data-orbit-detail-price></p>
+              <s class="detail-compare" data-orbit-detail-compare hidden></s>
+            </div>
+
+            <p class="detail-size-label">{{ 'products.product.size' | t }}</p>
+            <div class="size-grid" data-orbit-detail-sizes></div>
+
+            <button type="button" class="add-button" data-orbit-add disabled>
+              {{ 'products.product.select_size' | t }}
+            </button>
+            <p class="orbit-error" role="alert" data-orbit-error></p>
+
+            <a href="#" class="detail-footer-link" data-orbit-product-link>
+              {{ 'products.product.view_full_details' | t }}
+            </a>
+
+            <div class="detail-pagination">
+              <button type="button" data-orbit-detail-prev aria-label="{{ 'sections.footwear_orbit.previous_shoe' | t }}">&larr;</button>
+              <span data-orbit-detail-index></span>
+              <button type="button" data-orbit-detail-next aria-label="{{ 'sections.footwear_orbit.next_shoe' | t }}">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      {{ orbit_catalog_script }}
+    {%- else -%}
+      <div class="vq-container vq-empty-section">
+        <h2>{{ section.settings.heading | escape }}</h2>
+        <p>{{ 'sections.footwear_orbit.onboarding_hint' | t }}</p>
+      </div>
+    {%- endif -%}
+  </section>
+</footwear-orbit>
+{%- endcapture -%}
+
+{%- capture orbit_classic_markup -%}
+<footwear-orbit-classic
+  id="FootwearOrbitClassic-{{ section.id }}"
+  class="color-{{ section.settings.color_scheme }}"
+  data-vq-slot="orbit"
+  data-vq-edition="classic"
+  data-autoplay="{{ section.settings.autoplay }}"
+  data-kicker-prefix="{{ orbit_kicker | escape }}"
+  data-size-prefix="{{ 'products.product.size' | t | escape }}"
+  data-one-size="{{ 'products.product.one_size' | t | escape }}"
+>
+  <section
+    id="shoes"
+    class="orbit-section"
+    aria-label="{{ orbit_aria_label }}"
+  >
+    {%- if shoe_count > 0 -%}
+      <div
+        class="orbit"
+        data-orbit-stage
+        tabindex="0"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="{{ 'sections.footwear_orbit.stage_label' | t }}"
+      >
+        <div class="orbit-items" data-orbit-items>{{ orbit_ssr_media }}</div>
+      </div>
+
+      <div class="orbit-info">
+        <p class="orbit-eyebrow" data-orbit-index-label>01 / 05</p>
+        {%- if section.index == 1 -%}
+          <h1 data-orbit-name>{{ first_orbit_title | escape }}</h1>
+        {%- else -%}
+          <h2 data-orbit-name>{{ first_orbit_title | escape }}</h2>
+        {%- endif -%}
+        <div class="orbit-price-row">
+          <p class="orbit-price" data-orbit-price></p>
+          <button type="button" class="details-link" data-orbit-open-details>
+            {{ 'sections.footwear_orbit.view_details' | t }} <span aria-hidden="true">&#8599;</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="orbit-sizes-box">
+        <p class="sizes-label">{{ 'products.product.select_size' | t }}</p>
+        <div class="size-grid" data-orbit-sizes></div>
+        <button type="button" class="orbit-quick-add" data-orbit-quick-add disabled>
+          {{ 'products.product.select_size' | t }}
+        </button>
+      </div>
+
+      <div class="orbit-nav">
+        <button type="button" class="nav-btn" data-orbit-prev aria-label="{{ 'sections.footwear_orbit.previous_shoe' | t }}">&larr;</button>
+        <div class="nav-center">
+          <div class="nav-meta">
+            <span data-orbit-nav-number>01</span>
+            <span data-orbit-nav-total>05</span>
+          </div>
+          <div class="track"><span data-orbit-track-fill></span></div>
+          <p class="hint">{{ 'sections.footwear_orbit.drag_hint' | t }}</p>
+        </div>
+        <button type="button" class="nav-btn" data-orbit-next aria-label="{{ 'sections.footwear_orbit.next_shoe' | t }}">&rarr;</button>
+        <button type="button" class="motion-btn" data-orbit-play aria-label="{{ 'accessibility.pause_autoplay' | t }}" aria-pressed="true">&#8545;</button>
+      </div>
+
+      <span class="vq-sr-only" aria-live="polite" data-orbit-live></span>
+
+      <dialog class="orbit-dialog" data-orbit-detail aria-labelledby="OrbitClassicTitle-{{ section.id }}">
+        <button type="button" class="dialog-close" data-orbit-close-detail aria-label="{{ 'accessibility.close' | t }}">
+          {{ 'accessibility.close' | t }} <span aria-hidden="true">&times;</span>
+        </button>
+
+        <div class="detail-grid">
+          <div class="detail-visual">
+            <img class="detail-image" data-orbit-detail-image alt="" width="1000" height="570">
+          </div>
+
+          <div class="detail-info">
+            <p class="detail-kicker" data-orbit-detail-kicker></p>
+            <h2 id="OrbitClassicTitle-{{ section.id }}" class="detail-title" data-orbit-detail-title></h2>
+            <div class="detail-price-wrap">
+              <p class="detail-price" data-orbit-detail-price></p>
+              <s class="detail-compare" data-orbit-detail-compare hidden></s>
+            </div>
+
+            <p class="detail-size-label">{{ 'products.product.shoe_size' | t }}</p>
+            <div class="size-grid" data-orbit-detail-sizes></div>
+
+            <button type="button" class="add-button" data-orbit-add disabled>
+              {{ 'products.product.select_size' | t }}
+            </button>
+            <p class="orbit-error" role="alert" data-orbit-error></p>
+
+            <a href="#" class="detail-footer-link" data-orbit-product-link>
+              {{ 'products.product.view_full_details' | t }}
+            </a>
+
+            <div class="detail-pagination">
+              <button type="button" data-orbit-detail-prev aria-label="{{ 'sections.footwear_orbit.previous_shoe' | t }}">&larr;</button>
+              <span data-orbit-detail-index></span>
+              <button type="button" data-orbit-detail-next aria-label="{{ 'sections.footwear_orbit.next_shoe' | t }}">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </dialog>
+
+      {{ orbit_catalog_script }}
+    {%- else -%}
+      <div class="vq-container vq-empty-section">
+        <h2>{{ section.settings.heading | escape }}</h2>
+        <p>{{ 'sections.footwear_orbit.onboarding_hint' | t }}</p>
+      </div>
+    {%- endif -%}
+  </section>
+</footwear-orbit-classic>
+{%- endcapture -%}
+
+{%- if orbit_edition == 'classic' -%}
+  {{ 'section-footwear-orbit-classic.css' | asset_url | stylesheet_tag }}
+  {{ orbit_classic_markup }}
+  <script src="{{ 'section-footwear-orbit-classic.js' | asset_url }}" defer></script>
+  {%- if request.design_mode -%}
+    <template
+      data-vq-tpl="orbit"
+      data-vq-tpl-edition="atelier"
+      data-css="{{ 'section-footwear-orbit.css' | asset_url }}"
+      data-js="{{ 'section-footwear-orbit.js' | asset_url }}"
+    >{{ orbit_atelier_markup }}</template>
+  {%- endif -%}
+{%- else -%}
+  {{ 'section-footwear-orbit.css' | asset_url | stylesheet_tag }}
+  {{ orbit_atelier_markup }}
+  <script src="{{ 'section-footwear-orbit.js' | asset_url }}" defer></script>
+  {%- if request.design_mode -%}
+    <template
+      data-vq-tpl="orbit"
+      data-vq-tpl-edition="classic"
+      data-css="{{ 'section-footwear-orbit-classic.css' | asset_url }}"
+      data-js="{{ 'section-footwear-orbit-classic.js' | asset_url }}"
+    >{{ orbit_classic_markup }}</template>
+  {%- endif -%}
+{%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.footwear_orbit.name",
+  "tag": "div",
+  "class": "section-footwear-orbit",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "edition",
+      "label": "t:sections.all.edition.label",
+      "default": "atelier",
+      "options": [
+        { "value": "atelier", "label": "t:sections.all.edition.atelier" },
+        { "value": "classic", "label": "t:sections.all.edition.classic" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-4"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.footwear_orbit.settings.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.footwear_orbit.settings.kicker.label"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:sections.footwear_orbit.settings.collection.label",
+      "info": "t:sections.footwear_orbit.settings.collection.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.footwear_orbit.settings.autoplay.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "footwear",
+      "name": "t:sections.footwear_orbit.blocks.footwear.name",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.footwear_orbit.blocks.footwear.settings.product.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "cutout_image",
+          "label": "t:sections.footwear_orbit.blocks.footwear.settings.cutout_image.label",
+          "info": "t:sections.footwear_orbit.blocks.footwear.settings.cutout_image.info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.footwear_orbit.presets.name"
+    }
+  ]
+}
+{% endschema %}

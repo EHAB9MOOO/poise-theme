@@ -1,0 +1,84 @@
+{%- comment -%}POISE Atelier Tap by Kord Studio. Scoped visual and first-page readiness only.{%- endcomment -%}
+{%- unless request.design_mode -%}
+<style>
+  #vq-curtain.poise-tap{--pt-base:#faf7f2;--pt-glow:#f3e7d5;--pt-text:#30241e;--pt-line:#947251;--pt-track:#c7b29a;display:none;position:fixed;inset:0;place-items:center;background:radial-gradient(ellipse at center,var(--pt-glow),var(--pt-base) 68%);color:var(--pt-text);direction:ltr;pointer-events:none}
+  html[data-color-mode="dark"] #vq-curtain.poise-tap{--pt-base:#11100f;--pt-glow:#292119;--pt-text:#f1e4d0;--pt-line:#d5b590;--pt-track:#745b41;color:var(--pt-text)}
+  #vq-curtain.poise-tap[data-poise-tap-boot],#vq-curtain.poise-tap[data-state="entering"]{display:grid;opacity:1;visibility:visible}
+  #vq-curtain.poise-tap[data-state="entering"]{pointer-events:auto;animation:poise-tap-enter 130ms ease-out both}
+  #vq-curtain .poise-tap__art{display:grid;justify-items:center;gap:15px;transform:translateY(-4px)}
+  #vq-curtain .poise-tap__hand{display:block;width:clamp(132px,16vw,154px);height:auto;overflow:visible}
+  #vq-curtain .poise-tap__label{margin:0;padding-inline-start:.30em;font:400 .7rem/1 Georgia,serif;letter-spacing:.30em;text-transform:none;text-align:center;overflow-wrap:anywhere;max-width:88vw}
+  #vq-curtain .poise-tap__logo{display:block;width:min(132px,70vw);height:auto;object-fit:contain}
+  #vq-curtain .poise-tap__logo--dark,html[data-color-mode="dark"] #vq-curtain .poise-tap__brand--dual .poise-tap__logo--light{display:none}
+  html[data-color-mode="dark"] #vq-curtain .poise-tap__logo--dark{display:block}
+  html[data-color-mode="dark"] #vq-curtain .poise-tap__brand--invert .poise-tap__logo{filter:brightness(0) invert(1)}
+  #vq-curtain .poise-tap__track{position:relative;width:49px;height:1px;overflow:hidden;background:var(--pt-track)}
+  #vq-curtain .poise-tap__line{position:absolute;inset:0 auto 0 0;width:18px;background:var(--pt-line)}
+  #vq-curtain[data-poise-tap-boot] .poise-tap__digit,#vq-curtain[data-state="entering"] .poise-tap__digit{animation:poise-tap-finger 1.16s cubic-bezier(.36,0,.25,1) var(--poise-tap-delay) infinite both}
+  #vq-curtain[data-poise-tap-boot] .poise-tap__line,#vq-curtain[data-state="entering"] .poise-tap__line{animation:poise-tap-line 1.16s ease-in-out infinite alternate}
+  @keyframes poise-tap-finger{0%,42%,100%{transform:translateY(0)}16%{transform:translateY(-7px)}30%{transform:translateY(1.2px)}}
+  @keyframes poise-tap-line{from{transform:translateX(-5px)}to{transform:translateX(38px)}}
+  @keyframes poise-tap-enter{from{opacity:0}to{opacity:1}}
+  html.vq-reduced-motion #vq-curtain.poise-tap{display:none!important}
+  @media(prefers-reduced-motion:reduce){#vq-curtain.poise-tap{display:none!important}}
+</style>
+<div id="vq-curtain" class="vq-curtain poise-tap" data-vq-curtain data-state="idle" aria-hidden="true">
+  <div class="poise-tap__art">
+    <svg class="poise-tap__hand" xmlns="http://www.w3.org/2000/svg" viewBox="20 22 183 104" width="154" height="88" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="poise-tap-ivory" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#faf1df"/><stop offset=".63" stop-color="#ead9be"/><stop offset="1" stop-color="#c5a983"/></linearGradient>
+        <linearGradient id="poise-tap-palm" x1="10%" y1="0%" x2="95%" y2="100%"><stop stop-color="#d6bc99"/><stop offset="1" stop-color="#ac8861"/></linearGradient>
+        <linearGradient id="poise-tap-brass" x1="5%" y1="0%" x2="90%" y2="100%"><stop stop-color="#ffdfac"/><stop offset=".52" stop-color="#d3a568"/><stop offset="1" stop-color="#98764d"/></linearGradient>
+      </defs>
+      <ellipse cx="92" cy="116" rx="59" ry="5" fill="#0a0807" opacity=".18"/>
+      <path d="M140 69c14 3 20 2 32-3 7-3 14 0 15 6 2 11-12 23-26 26l-18 2-13-20z" fill="url(#poise-tap-palm)" stroke="#9e805d" stroke-width=".8"/>
+      <path d="M153 83c10-1 16-3 21-7" fill="none" stroke="#f7e1bb" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"/>
+      <path d="M49 67c31-11 70-14 98 1l4 21c-17 15-78 21-106 8z" fill="url(#poise-tap-palm)"/>
+      <g class="poise-tap__digit" style="--poise-tap-delay:0ms"><rect x="42" y="52" width="25" height="56" rx="11.6" fill="#0a0807" opacity=".22"/><rect x="41" y="50" width="25" height="56" rx="11.6" fill="url(#poise-tap-ivory)" stroke="#b99a74" stroke-width=".65"/><path d="M48 67q5.5-2 11 0m-10 4q4.5-1.5 9 0" fill="none" stroke="#8b7259" stroke-opacity=".55" stroke-width=".85" stroke-linecap="round"/><rect x="46.5" y="89" width="14" height="12.5" rx="5.6" fill="#bd9c77" stroke="#957554" stroke-width=".6"/><path d="M50 92q3.5-1 7 0" fill="none" stroke="#f0d4ad" stroke-opacity=".62" stroke-width=".68" stroke-linecap="round"/></g>
+      <g class="poise-tap__digit" style="--poise-tap-delay:140ms"><rect x="70" y="44" width="25" height="65" rx="11.6" fill="#0a0807" opacity=".22"/><rect x="69" y="42" width="25" height="65" rx="11.6" fill="url(#poise-tap-ivory)" stroke="#b99a74" stroke-width=".65"/><path d="M76 59q5.5-2 11 0m-10 4q4.5-1.5 9 0" fill="none" stroke="#8b7259" stroke-opacity=".55" stroke-width=".85" stroke-linecap="round"/><rect x="74.5" y="90" width="14" height="12.5" rx="5.6" fill="#bd9c77" stroke="#957554" stroke-width=".6"/><path d="M78 93q3.5-1 7 0" fill="none" stroke="#f0d4ad" stroke-opacity=".62" stroke-width=".68" stroke-linecap="round"/><path d="M69.15 77q12.3 4 24.65 0v6.3q-12.3 4.2-24.65 0z" fill="url(#poise-tap-brass)" stroke="#93734a" stroke-width=".58"/><path d="M71.2 79q10.3 3.2 20.1 0" fill="none" stroke="#ffe5bb" stroke-width=".75" opacity=".78"/><path d="m81.4 79.2 1.9 1.9-1.9 1.9-1.9-1.9z" fill="#493628"/></g>
+      <g class="poise-tap__digit" style="--poise-tap-delay:280ms"><rect x="98" y="39" width="25" height="71" rx="11.6" fill="#0a0807" opacity=".22"/><rect x="97" y="37" width="25" height="71" rx="11.6" fill="url(#poise-tap-ivory)" stroke="#b99a74" stroke-width=".65"/><path d="M104 54q5.5-2 11 0m-10 4q4.5-1.5 9 0" fill="none" stroke="#8b7259" stroke-opacity=".55" stroke-width=".85" stroke-linecap="round"/><rect x="102.5" y="91" width="14" height="12.5" rx="5.6" fill="#bd9c77" stroke="#957554" stroke-width=".6"/><path d="M106 94q3.5-1 7 0" fill="none" stroke="#f0d4ad" stroke-opacity=".62" stroke-width=".68" stroke-linecap="round"/></g>
+      <g class="poise-tap__digit" style="--poise-tap-delay:420ms"><rect x="126" y="47" width="25" height="61" rx="11.6" fill="#0a0807" opacity=".22"/><rect x="125" y="45" width="25" height="61" rx="11.6" fill="url(#poise-tap-ivory)" stroke="#b99a74" stroke-width=".65"/><path d="M132 62q5.5-2 11 0m-10 4q4.5-1.5 9 0" fill="none" stroke="#8b7259" stroke-opacity=".55" stroke-width=".85" stroke-linecap="round"/><rect x="130.5" y="89" width="14" height="12.5" rx="5.6" fill="#bd9c77" stroke="#957554" stroke-width=".6"/><path d="M134 92q3.5-1 7 0" fill="none" stroke="#f0d4ad" stroke-opacity=".62" stroke-width=".68" stroke-linecap="round"/></g>
+    </svg>
+    {%- liquid
+      assign tap_primary = settings.logo
+      assign tap_dark = settings.logo_inverted
+      assign tap_logo = tap_primary | default: tap_dark
+      assign tap_img_w = settings.logo_width | default: 150 | times: 2
+    -%}
+    {%- if tap_logo != blank -%}
+      <div class="poise-tap__brand{% if tap_primary != blank and tap_dark != blank %} poise-tap__brand--dual{% elsif tap_primary != blank and settings.invert_logo_on_dark %} poise-tap__brand--invert{% endif %}">
+        {{ tap_logo | image_url: width: tap_img_w | image_tag: class: 'poise-tap__logo poise-tap__logo--light', alt: '', loading: 'lazy', decoding: 'async' }}
+        {%- if tap_primary != blank and tap_dark != blank -%}
+          {{ tap_dark | image_url: width: tap_img_w | image_tag: class: 'poise-tap__logo poise-tap__logo--dark', alt: '', loading: 'lazy', decoding: 'async' }}
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <p class="poise-tap__label" dir="auto">{{ settings.brand_name | default: shop.name | escape }}</p>
+    {%- endif -%}
+    <span class="poise-tap__track"><span class="poise-tap__line"></span></span>
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.documentElement;
+    if (!root.classList.contains('vq-curtain-boot')) return;
+    const curtain = document.getElementById('vq-curtain');
+    root.classList.remove('vq-curtain-boot');
+    clearTimeout(window.__vqCurtainFailsafe);
+    if (!curtain || document.readyState !== 'loading') return;
+    const left = 900 - Math.max(0, performance.now() - (window.__vqCurtainStart ?? performance.now()));
+    if (left <= 0) return;
+    let limit;
+    const release = () => {
+      clearTimeout(limit);
+      curtain.removeAttribute('data-poise-tap-boot');
+      document.removeEventListener('DOMContentLoaded', release);
+      window.removeEventListener('pagehide', release);
+    };
+    document.addEventListener('DOMContentLoaded', release, { once: true });
+    window.addEventListener('pagehide', release, { once: true });
+    limit = setTimeout(release, left);
+    curtain.setAttribute('data-poise-tap-boot', '');
+  })();
+</script>
+{%- endunless -%}

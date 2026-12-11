@@ -1,0 +1,9 @@
+<span class="vq-header__cart-label">{{ 'sections.header.bag' | t }}</span>
+{%- render 'icon', name: 'bag', size: 19 -%}
+<span
+  class="vq-cart-count{% if cart.item_count == 0 %} is-empty{% endif %}"
+  data-vq-cart-count
+  data-vq-cart-aria="{{ 'sections.header.cart_count' | t: count: cart.item_count | escape }}"
+>
+  {{ cart.item_count }}
+</span>

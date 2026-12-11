@@ -1,0 +1,978 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "capsule_rail": {
+      "type": "capsule-rail",
+      "blocks": {
+        "new_piece_CRbErL": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "trial dress",
+            "preview_price": "1,250 EGP",
+            "design": "5"
+          }
+        },
+        "new_piece_1": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "Olive puffer",
+            "preview_price": "",
+            "design": "1"
+          }
+        },
+        "new_piece_2": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "Leather jacket",
+            "preview_price": "",
+            "design": "2"
+          }
+        },
+        "new_piece_3": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "Tailored blazer",
+            "preview_price": "",
+            "design": "3"
+          }
+        },
+        "new_piece_4": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "Ivory shirt",
+            "preview_price": "",
+            "design": "4"
+          }
+        },
+        "new_piece_5": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "Burgundy dress",
+            "preview_price": "",
+            "design": "5"
+          }
+        },
+        "new_piece_6": {
+          "type": "new_piece",
+          "settings": {
+            "product": "",
+            "title": "Tailored trousers",
+            "preview_price": "",
+            "design": "6"
+          }
+        },
+        "garment-1": {
+          "type": "garment",
+          "settings": {
+            "product": "obsidian-heavy-hoodie",
+            "side_image": "shopify://shop_images/hoodie-obsidian-side.webp",
+            "front_image": "shopify://shop_images/hoodie-obsidian-front.webp",
+            "back_image": "shopify://shop_images/hoodie-obsidian-back.webp",
+            "is_tee": false
+          }
+        },
+        "garment-2": {
+          "type": "garment",
+          "settings": {
+            "product": "noir-boxy-tee",
+            "side_image": "shopify://shop_images/tee-noir-side.webp",
+            "front_image": "shopify://shop_images/tee-noir-front.webp",
+            "is_tee": true
+          }
+        },
+        "garment-3": {
+          "type": "garment",
+          "settings": {
+            "product": "forest-heavy-hoodie",
+            "side_image": "shopify://shop_images/hoodie-forest-side.webp",
+            "front_image": "shopify://shop_images/hoodie-forest-front.webp",
+            "back_image": "shopify://shop_images/hoodie-forest-back.webp",
+            "is_tee": false
+          }
+        },
+        "garment-4": {
+          "type": "garment",
+          "settings": {
+            "product": "terracotta-boxy-tee",
+            "side_image": "shopify://shop_images/tee-terracotta-side.webp",
+            "front_image": "shopify://shop_images/tee-terracotta-front.webp",
+            "is_tee": true
+          }
+        },
+        "garment-5": {
+          "type": "garment",
+          "settings": {
+            "product": "concrete-heavy-hoodie",
+            "side_image": "shopify://shop_images/hoodie-concrete-side.webp",
+            "front_image": "shopify://shop_images/hoodie-concrete-front.webp",
+            "back_image": "shopify://shop_images/hoodie-concrete-back.webp",
+            "is_tee": false
+          }
+        },
+        "garment-6": {
+          "type": "garment",
+          "settings": {
+            "product": "petrol-boxy-tee",
+            "side_image": "shopify://shop_images/tee-petrol-side.webp",
+            "front_image": "shopify://shop_images/tee-petrol-front.webp",
+            "is_tee": true
+          }
+        },
+        "rail_hoodies": {
+          "type": "rail_category",
+          "settings": {
+            "show_rail": true,
+            "heading": "Hoodies",
+            "heading_ar": "هوديز",
+            "collection": "",
+            "products": [
+              "obsidian-heavy-hoodie",
+              "forest-heavy-hoodie",
+              "concrete-heavy-hoodie"
+            ],
+            "long_rail": false
+          }
+        },
+        "rail_tees": {
+          "type": "rail_category",
+          "settings": {
+            "show_rail": true,
+            "heading": "T-shirts",
+            "heading_ar": "تيشيرتات",
+            "collection": "",
+            "products": [
+              "noir-boxy-tee",
+              "terracotta-boxy-tee",
+              "petrol-boxy-tee"
+            ],
+            "long_rail": false
+          }
+        },
+        "rail_outerwear": {
+          "type": "rail_category",
+          "settings": {
+            "show_rail": false,
+            "heading": "Shirts & Jackets",
+            "heading_ar": "قمصان وجواكت",
+            "collection": "",
+            "products": [],
+            "long_rail": false
+          }
+        },
+        "rail_evening": {
+          "type": "rail_category",
+          "settings": {
+            "show_rail": false,
+            "heading": "Dresses",
+            "heading_ar": "فساتين",
+            "collection": "",
+            "products": [],
+            "long_rail": true
+          }
+        },
+        "rail_trousers": {
+          "type": "rail_category",
+          "settings": {
+            "show_rail": false,
+            "heading": "Trousers",
+            "heading_ar": "بناطيل",
+            "collection": "",
+            "products": [],
+            "long_rail": true
+          }
+        }
+      },
+      "block_order": [
+        "new_piece_CRbErL",
+        "new_piece_1",
+        "new_piece_2",
+        "new_piece_3",
+        "new_piece_4",
+        "new_piece_5",
+        "new_piece_6",
+        "garment-1",
+        "garment-2",
+        "garment-3",
+        "garment-4",
+        "garment-5",
+        "garment-6",
+        "rail_hoodies",
+        "rail_tees",
+        "rail_outerwear",
+        "rail_evening",
+        "rail_trousers"
+      ],
+      "settings": {
+        "displayed_rail": "atelier",
+        "category_name": "",
+        "enable_section": true,
+        "edition": "atelier",
+        "color_scheme": "scheme-1",
+        "kicker": "",
+        "kicker_extra": "",
+        "heading": "",
+        "subheading": "",
+        "intro_text": "",
+        "collection": "capsule-rail",
+        "autoplay": true
+      }
+    },
+    "atelier_marquee": {
+      "type": "atelier-marquee",
+      "settings": {
+        "enable_section": true,
+        "color_scheme": "scheme-3",
+        "speed": 26
+      }
+    },
+    "atelier_departments": {
+      "type": "atelier-departments",
+      "blocks": {
+        "dept-1": {
+          "type": "department",
+          "settings": {
+            "title": "Ready-to-Wear",
+            "subtitle": "Tailored Outerwear, Knitwear & Jersey",
+            "collection": "capsule-rail",
+            "image": "shopify://shop_images/hoodie-obsidian-front.webp",
+            "link": ""
+          }
+        },
+        "dept-2": {
+          "type": "department",
+          "settings": {
+            "title": "Jersey & Studio Essentials",
+            "subtitle": "Architectural Boxy Cuts & Combed Cotton",
+            "collection": "capsule-rail",
+            "image": "shopify://shop_images/tee-noir-front.webp",
+            "link": ""
+          }
+        },
+        "dept-3": {
+          "type": "department",
+          "settings": {
+            "title": "Sculptural Footwear",
+            "subtitle": "Architectural Low-Tops & Studio Soles",
+            "collection": "footwear-atelier",
+            "image": "shopify://shop_images/veltriq-monolith-02.webp",
+            "link": ""
+          }
+        },
+        "dept-4": {
+          "type": "department",
+          "settings": {
+            "title": "Leather Goods & Accessories",
+            "subtitle": "Structured Bags, Belts & Hardware",
+            "collection": "capsule-rail",
+            "image": "shopify://shop_images/hoodie-concrete-front.webp",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "dept-1",
+        "dept-2",
+        "dept-3",
+        "dept-4"
+      ],
+      "settings": {
+        "enable_section": true,
+        "color_scheme": "scheme-1",
+        "kicker": "",
+        "heading": ""
+      }
+    },
+    "runway_looks": {
+      "type": "runway-looks",
+      "blocks": {
+        "look-1": {
+          "type": "look",
+          "settings": {
+            "title": "Atelier Overlayer",
+            "model_image": "shopify://shop_images/look-01-city-edit.webp",
+            "product_1": "forest-heavy-hoodie",
+            "product_2": "noir-boxy-tee",
+            "product_3": "veltriq-monolith-02",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "",
+            "outfit_pieces_ar": "",
+            "pin_1_x": 48,
+            "pin_1_y": 30,
+            "pin_2_x": 49,
+            "pin_2_y": 52,
+            "pin_3_x": 46,
+            "pin_3_y": 92,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#1f4a36",
+            "swatch_1_label": "Forest Pine",
+            "alt_2_color": "#1b1b1d",
+            "alt_2_label": "Obsidian Charcoal",
+            "alt_2_product": "obsidian-heavy-hoodie",
+            "alt_3_color": "#34475a",
+            "alt_3_label": "Petrol Slate",
+            "alt_3_product": "petrol-boxy-tee",
+            "alt_4_color": "#6e2c2a",
+            "alt_4_label": "Oxblood Terracotta",
+            "alt_4_product": "terracotta-boxy-tee"
+          }
+        },
+        "look-2": {
+          "type": "look",
+          "settings": {
+            "title": "Nocturne Tailoring",
+            "model_image": "shopify://shop_images/look-02-gallery-opening.webp",
+            "product_1": "terracotta-boxy-tee",
+            "product_2": "obsidian-heavy-hoodie",
+            "product_3": "veltriq-aero-01",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "",
+            "outfit_pieces_ar": "",
+            "pin_1_x": 49,
+            "pin_1_y": 28,
+            "pin_2_x": 48,
+            "pin_2_y": 56,
+            "pin_3_x": 46,
+            "pin_3_y": 92,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look-3": {
+          "type": "look",
+          "settings": {
+            "title": "Concrete Drape",
+            "model_image": "shopify://shop_images/look-03-slate-studio.webp",
+            "product_1": "petrol-boxy-tee",
+            "product_2": "concrete-heavy-hoodie",
+            "product_3": "veltriq-strata-03",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "",
+            "outfit_pieces_ar": "",
+            "pin_1_x": 49,
+            "pin_1_y": 30,
+            "pin_2_x": 48,
+            "pin_2_y": 58,
+            "pin_3_x": 47,
+            "pin_3_y": 92,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "Petrol Slate",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "Forest Pine",
+            "alt_2_product": "forest-heavy-hoodie",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "Oxblood Terracotta",
+            "alt_3_product": "terracotta-boxy-tee",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "Obsidian Noir",
+            "alt_4_product": "obsidian-heavy-hoodie"
+          }
+        },
+        "look-4": {
+          "type": "look",
+          "settings": {
+            "title": "Obsidian Column",
+            "model_image": "shopify://shop_images/look-04-charcoal-noir.webp",
+            "product_1": "obsidian-heavy-hoodie",
+            "product_2": "noir-boxy-tee",
+            "product_3": "veltriq-strata-03",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "",
+            "outfit_pieces_ar": "",
+            "pin_1_x": 49,
+            "pin_1_y": 30,
+            "pin_2_x": 48,
+            "pin_2_y": 56,
+            "pin_3_x": 46,
+            "pin_3_y": 92,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look-5": {
+          "type": "look",
+          "settings": {
+            "title": "Warm Umber Study",
+            "model_image": "shopify://shop_images/look-05-espresso-tailor.webp",
+            "product_1": "terracotta-boxy-tee",
+            "product_2": "concrete-heavy-hoodie",
+            "product_3": "veltriq-monolith-02",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "",
+            "outfit_pieces_ar": "",
+            "pin_1_x": 49,
+            "pin_1_y": 30,
+            "pin_2_x": 48,
+            "pin_2_y": 56,
+            "pin_3_x": 46,
+            "pin_3_y": 92,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look-6": {
+          "type": "look",
+          "settings": {
+            "title": "Raw Linen Form",
+            "model_image": "shopify://shop_images/look-06-sand-atelier.webp",
+            "product_1": "concrete-heavy-hoodie",
+            "product_2": "noir-boxy-tee",
+            "product_3": "veltriq-noir-05",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "",
+            "outfit_pieces_ar": "",
+            "pin_1_x": 49,
+            "pin_1_y": 30,
+            "pin_2_x": 48,
+            "pin_2_y": 56,
+            "pin_3_x": 46,
+            "pin_3_y": 92,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look_gNmKBP": {
+          "type": "look",
+          "settings": {
+            "title": "Sable Abaya",
+            "model_image": "shopify://shop_images/kord-runway-07-sable-abaya.webp",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "Espresso embroidered abaya\nMatching shayla\nDark pointed flats",
+            "outfit_pieces_ar": "عباية إسبريسو مطرّزة\nشيلة بلون العباية\nحذاء داكن بمقدمة مدببة",
+            "pin_1_x": 50,
+            "pin_1_y": 40,
+            "pin_2_x": 56,
+            "pin_2_y": 16,
+            "pin_3_x": 51,
+            "pin_3_y": 94,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look_at86Dn": {
+          "type": "look",
+          "settings": {
+            "title": "Garnet Evening",
+            "model_image": "shopify://shop_images/kord-runway-08-garnet-evening.webp",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "Garnet evening gown\nSmall gold-tone earrings\nBurgundy pointed heels",
+            "outfit_pieces_ar": "فستان سهرة نبيتي\nحلق صغير بلون ذهبي\nحذاء نبيتي بكعب",
+            "pin_1_x": 52,
+            "pin_1_y": 44,
+            "pin_2_x": 57,
+            "pin_2_y": 11,
+            "pin_3_x": 49,
+            "pin_3_y": 94,
+            "pin_4_x": 65,
+            "pin_4_y": 72,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look_78j7yK": {
+          "type": "look",
+          "settings": {
+            "title": "Ivory Tailoring",
+            "model_image": "shopify://shop_images/kord-runway-09-ivory-tailoring.webp",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "Long ivory blazer\nIvory high-neck knit\nWide-leg ivory trousers\nCognac leather handbag\nIvory shoes",
+            "outfit_pieces_ar": "بليزر عاجي طويل\nتريكو عاجي برقبة عالية\nبنطلون عاجي واسع\nشنطة جلد بني\nحذاء عاجي",
+            "pin_1_x": 43,
+            "pin_1_y": 40,
+            "pin_2_x": 53,
+            "pin_2_y": 26,
+            "pin_3_x": 52,
+            "pin_3_y": 76,
+            "pin_4_x": 33,
+            "pin_4_y": 63,
+            "pin_5_x": 49,
+            "pin_5_y": 94,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look_N7Fi3y": {
+          "type": "look",
+          "settings": {
+            "title": "Charcoal Suiting",
+            "model_image": "shopify://shop_images/kord-runway-10-charcoal-suiting.webp",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "Charcoal suit jacket\nWhite dress shirt\nCharcoal tie\nTailored suit trousers\nBlack lace-up shoes",
+            "outfit_pieces_ar": "جاكت بدلة شاركول\nقميص أبيض رسمي\nكرافتة شاركول\nبنطلون بدلة\nحذاء أسود برباط",
+            "pin_1_x": 43,
+            "pin_1_y": 40,
+            "pin_2_x": 56,
+            "pin_2_y": 21,
+            "pin_3_x": 50,
+            "pin_3_y": 30,
+            "pin_4_x": 51,
+            "pin_4_y": 72,
+            "pin_5_x": 51,
+            "pin_5_y": 94,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        },
+        "look_Pac8pT": {
+          "type": "look",
+          "settings": {
+            "title": "Olive Puffer",
+            "model_image": "shopify://shop_images/kord-runway-11-olive-puffer.webp",
+            "product_1": "",
+            "product_2": "",
+            "product_3": "",
+            "product_4": "",
+            "product_5": "",
+            "outfit_pieces_en": "Olive puffer jacket\nCream knit sweater\nBlack cargo trousers\nBlack lace-up boots",
+            "outfit_pieces_ar": "جاكت بامب زيتوني\nبلوفر تريكو كريمي\nبنطلون كارجو أسود\nبوت أسود برباط",
+            "pin_1_x": 43,
+            "pin_1_y": 34,
+            "pin_2_x": 55,
+            "pin_2_y": 44,
+            "pin_3_x": 50,
+            "pin_3_y": 70,
+            "pin_4_x": 50,
+            "pin_4_y": 94,
+            "pin_5_x": 62,
+            "pin_5_y": 88,
+            "swatch_1_color": "#48627a",
+            "swatch_1_label": "",
+            "alt_2_color": "#1f4a36",
+            "alt_2_label": "",
+            "alt_2_product": "",
+            "alt_3_color": "#7d3b32",
+            "alt_3_label": "",
+            "alt_3_product": "",
+            "alt_4_color": "#1c1d1f",
+            "alt_4_label": "",
+            "alt_4_product": ""
+          }
+        }
+      },
+      "block_order": [
+        "look-1",
+        "look-2",
+        "look-3",
+        "look-4",
+        "look-5",
+        "look-6",
+        "look_gNmKBP",
+        "look_at86Dn",
+        "look_78j7yK",
+        "look_N7Fi3y",
+        "look_Pac8pT"
+      ],
+      "settings": {
+        "enable_section": true,
+        "edition": "atelier",
+        "color_scheme": "scheme-1",
+        "kicker": "",
+        "heading": "",
+        "subheading": "",
+        "desktop_style": "cinema",
+        "mobile_style": "classic",
+        "walk_feel": "snappy",
+        "depth_blur": true,
+        "motion_blur": true,
+        "autoplay": false,
+        "autoplay_speed": 5,
+        "after_add": "drawer",
+        "bundle_discount": 0
+      }
+    },
+    "footwear_orbit": {
+      "type": "footwear-orbit",
+      "blocks": {
+        "shoe-1": {
+          "type": "footwear",
+          "settings": {
+            "product": "veltriq-aero-01",
+            "cutout_image": "shopify://shop_images/veltriq-aero-01.webp"
+          }
+        },
+        "shoe-2": {
+          "type": "footwear",
+          "settings": {
+            "product": "veltriq-monolith-02",
+            "cutout_image": "shopify://shop_images/veltriq-monolith-02.webp"
+          }
+        },
+        "shoe-3": {
+          "type": "footwear",
+          "settings": {
+            "product": "veltriq-strata-03",
+            "cutout_image": "shopify://shop_images/veltriq-strata-03.webp"
+          }
+        },
+        "shoe-5": {
+          "type": "footwear",
+          "settings": {
+            "product": "veltriq-noir-05",
+            "cutout_image": "shopify://shop_images/veltriq-noir-05.webp"
+          }
+        }
+      },
+      "block_order": [
+        "shoe-1",
+        "shoe-2",
+        "shoe-3",
+        "shoe-5"
+      ],
+      "settings": {
+        "enable_section": true,
+        "edition": "atelier",
+        "color_scheme": "scheme-4",
+        "heading": "",
+        "kicker": "",
+        "collection": "footwear-atelier",
+        "autoplay": false
+      }
+    },
+    "atelier_lookbook": {
+      "type": "atelier-lookbook-accordion",
+      "blocks": {
+        "panel-1": {
+          "type": "panel",
+          "settings": {
+            "title": "",
+            "tag": "OUTERWEAR 01",
+            "product": "obsidian-heavy-hoodie",
+            "image": "shopify://shop_images/hoodie-obsidian-front.webp",
+            "link": ""
+          }
+        },
+        "panel-2": {
+          "type": "panel",
+          "settings": {
+            "title": "",
+            "tag": "JERSEY 02",
+            "product": "terracotta-boxy-tee",
+            "image": "shopify://shop_images/tee-terracotta-front.webp",
+            "link": ""
+          }
+        },
+        "panel-3": {
+          "type": "panel",
+          "settings": {
+            "title": "",
+            "tag": "FOOTWEAR 03",
+            "product": "veltriq-monolith-02",
+            "image": "shopify://shop_images/veltriq-monolith-02.webp",
+            "link": ""
+          }
+        },
+        "panel-4": {
+          "type": "panel",
+          "settings": {
+            "title": "",
+            "tag": "TAILORING 04",
+            "product": "concrete-heavy-hoodie",
+            "image": "shopify://shop_images/hoodie-concrete-front.webp",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "panel-1",
+        "panel-2",
+        "panel-3",
+        "panel-4"
+      ],
+      "settings": {
+        "enable_section": true,
+        "color_scheme": "scheme-1",
+        "kicker": "",
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "atelier_craft": {
+      "type": "atelier-craft-story",
+      "blocks": {
+        "spec-1": {
+          "type": "spec",
+          "settings": {
+            "title": "480 GSM Combed Organic Fleece & Full-Grain Calfskin",
+            "metric": "MATERIAL 01",
+            "text": "Dense double-knit jersey and vegetable-tanned leather engineered to hold architectural volume across seasons.",
+            "pos_x": 46,
+            "pos_y": 28
+          }
+        },
+        "spec-2": {
+          "type": "spec",
+          "settings": {
+            "title": "Bar-Tack Stress Seams & Brushed Brass Hardware",
+            "metric": "CONSTRUCTION 02",
+            "text": "Reinforced tailor stitching at shoulder yokes, pocket mouths, and custom milled strap clasps.",
+            "pos_x": 54,
+            "pos_y": 54
+          }
+        },
+        "spec-3": {
+          "type": "spec",
+          "settings": {
+            "title": "Anatomical Drape & Multi-Density Cushioning",
+            "metric": "PROPORTION 03",
+            "text": "Calibrated drop-shoulder silhouettes paired with sculpted outsoles and balanced strap drops.",
+            "pos_x": 48,
+            "pos_y": 78
+          }
+        }
+      },
+      "block_order": [
+        "spec-1",
+        "spec-2",
+        "spec-3"
+      ],
+      "settings": {
+        "enable_section": true,
+        "color_scheme": "scheme-2",
+        "image": "shopify://shop_images/hoodie-forest-front.webp",
+        "kicker": "",
+        "heading": "",
+        "subheading": ""
+      }
+    },
+    "atelier_collage": {
+      "type": "atelier-collage-grid",
+      "blocks": {
+        "tile-1": {
+          "type": "tile",
+          "settings": {
+            "product": "obsidian-heavy-hoodie",
+            "image": "shopify://shop_images/hoodie-obsidian-front.webp",
+            "tag": "OUTERWEAR",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "tile-2": {
+          "type": "tile",
+          "settings": {
+            "product": "veltriq-monolith-02",
+            "image": "shopify://shop_images/veltriq-monolith-02.webp",
+            "tag": "FOOTWEAR",
+            "heading": "",
+            "link": ""
+          }
+        },
+        "tile-3": {
+          "type": "tile",
+          "settings": {
+            "product": "terracotta-boxy-tee",
+            "image": "shopify://shop_images/tee-terracotta-front.webp",
+            "tag": "JERSEY",
+            "heading": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "tile-1",
+        "tile-2",
+        "tile-3"
+      ],
+      "settings": {
+        "enable_section": true,
+        "color_scheme": "scheme-1",
+        "kicker": "",
+        "heading": ""
+      }
+    },
+    "atelier_care": {
+      "type": "atelier-care-faq",
+      "blocks": {
+        "c-1": {
+          "type": "item",
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        },
+        "c-2": {
+          "type": "item",
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        },
+        "c-3": {
+          "type": "item",
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        },
+        "c-4": {
+          "type": "item",
+          "settings": {
+            "question": "",
+            "answer": ""
+          }
+        }
+      },
+      "block_order": [
+        "c-1",
+        "c-2",
+        "c-3",
+        "c-4"
+      ],
+      "disabled": true,
+      "settings": {
+        "enable_section": true,
+        "color_scheme": "scheme-2",
+        "kicker": "",
+        "heading": "",
+        "subheading": ""
+      }
+    }
+  },
+  "order": [
+    "capsule_rail",
+    "atelier_marquee",
+    "atelier_departments",
+    "runway_looks",
+    "footwear_orbit",
+    "atelier_lookbook",
+    "atelier_craft",
+    "atelier_collage",
+    "atelier_care"
+  ]
+}

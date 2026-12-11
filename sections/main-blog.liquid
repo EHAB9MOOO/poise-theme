@@ -1,0 +1,64 @@
+{{ 'section-pages.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    {%- render 'breadcrumbs' -%}
+    <header class="vq-section__head">
+      <h1 class="vq-section__title">{{ blog.title | escape }}</h1>
+    </header>
+
+    {%- paginate blog.articles by 9 -%}
+      <div class="vq-blog-grid">
+        {%- for article in blog.articles -%}
+          <article class="vq-article-card">
+            {%- if article.image -%}
+              <a href="{{ article.url }}" class="vq-article-card__media" tabindex="-1" aria-hidden="true">
+                {{
+                  article.image
+                  | image_url: width: 900
+                  | image_tag:
+                    widths: '400, 720, 900',
+                    sizes: '(min-width: 900px) 33vw, 100vw',
+                    loading: 'lazy',
+                    decoding: 'async',
+                    alt: article.image.alt | default: article.title | escape
+                }}
+              </a>
+            {%- endif -%}
+            <div class="vq-article-card__body">
+              <p class="vq-article-card__meta">
+                <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                  {{ article.published_at | time_tag: format: 'date' }}
+                </time>
+              </p>
+              <h2 class="vq-article-card__title">
+                <a href="{{ article.url }}">{{ article.title | escape }}</a>
+              </h2>
+              <p class="vq-article-card__excerpt">
+                {{ article.excerpt_or_content | strip_html | truncate: 150 }}
+              </p>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+
+      {%- if paginate.pages > 1 -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endif -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

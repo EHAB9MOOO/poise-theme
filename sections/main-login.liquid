@@ -1,0 +1,204 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section vq-customer vq-customer--auth color-{{ section.settings.color_scheme }}" data-vq-login-root>
+  <div class="vq-container">
+    <div class="vq-auth-shell{% if section.settings.image_position == 'end' %} vq-auth-shell--reverse{% endif %}">
+      {%- render 'auth-showcase', section: section, mode: 'login' -%}
+
+      <div class="vq-auth-chamber">
+        <div class="vq-auth-chamber__inner">
+          <nav class="vq-auth-tabs" aria-label="{{ 'customer.account.title' | t }}">
+            <a href="{{ routes.account_login_url }}" class="vq-auth-tab is-active" aria-current="page">
+              {{ 'customer.login_page.sign_in' | t }}
+            </a>
+            <a href="{{ routes.account_register_url }}" class="vq-auth-tab">
+              {{ 'customer.login_page.create_account' | t }}
+            </a>
+          </nav>
+
+          <div class="vq-auth__panel" data-vq-recover-panel hidden>
+            <div class="vq-auth__header">
+              <h1 id="recover" class="vq-auth__title">{{ 'customer.recover_password.title' | t }}</h1>
+              <p class="vq-auth__sub">{{ 'customer.recover_password.subtext' | t }}</p>
+              <span class="vq-auth__rule" aria-hidden="true"></span>
+            </div>
+
+            {%- form 'recover_customer_password', class: 'vq-auth__form' -%}
+              {%- assign recover_success = form.posted_successfully? -%}
+              {%- if form.errors -%}
+                <div class="vq-form-alert" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+
+              <div class="vq-auth-field">
+                <label for="RecoverEmail" class="vq-auth-field__label">{{ 'customer.login_page.email' | t }}</label>
+                <input
+                  id="RecoverEmail"
+                  class="vq-auth-field__input"
+                  type="email"
+                  name="email"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                >
+              </div>
+
+              <div class="vq-auth__actions">
+                <button type="submit" class="vq-btn vq-btn--primary vq-btn--full vq-auth-submit">
+                  <span>{{ 'customer.login_page.submit' | t }}</span>
+                </button>
+                <a href="#login" class="vq-auth-back" data-vq-toggle-recover="hide">
+                  {%- render 'icon', name: 'arrow-left', size: 15 -%}
+                  <span>{{ 'customer.auth.back_to_sign_in' | t }}</span>
+                </a>
+              </div>
+            {%- endform -%}
+          </div>
+
+          <div class="vq-auth__panel" data-vq-login-panel>
+            <div class="vq-auth__header">
+              <h1 id="login" class="vq-auth__title">{{ 'customer.login_page.title' | t }}</h1>
+              <p class="vq-auth__sub vq-auth__sub--mobile-only">{{ 'customer.auth.login_subtext' | t }}</p>
+              <span class="vq-auth__rule" aria-hidden="true"></span>
+            </div>
+
+            {%- if recover_success == true -%}
+              <div class="vq-form-alert vq-form-alert--success" role="status">
+                {{ 'customer.recover_password.success' | t }}
+              </div>
+            {%- endif -%}
+
+            {%- form 'customer_login', novalidate: 'novalidate', class: 'vq-auth__form' -%}
+              {%- if form.errors -%}
+                <div class="vq-form-alert" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+
+              <div class="vq-auth-field">
+                <label for="CustomerEmail" class="vq-auth-field__label">{{ 'customer.login_page.email' | t }}</label>
+                <input
+                  id="CustomerEmail"
+                  class="vq-auth-field__input"
+                  type="email"
+                  name="customer[email]"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                >
+              </div>
+
+              {%- if form.password_needed -%}
+                <div class="vq-auth-field">
+                  <div class="vq-auth-field__head">
+                    <label for="CustomerPassword" class="vq-auth-field__label">{{ 'customer.login_page.password' | t }}</label>
+                    <a href="#recover" class="vq-auth-field__aux" data-vq-toggle-recover="show">
+                      {{ 'customer.login_page.forgot_password' | t }}
+                    </a>
+                  </div>
+                  <div class="vq-auth-field__pw">
+                    <input
+                      id="CustomerPassword"
+                      class="vq-auth-field__input vq-auth-field__input--pw"
+                      type="password"
+                      name="customer[password]"
+                      autocomplete="current-password"
+                      required
+                    >
+                    <button
+                      type="button"
+                      class="vq-pw-toggle"
+                      data-vq-pw-toggle="CustomerPassword"
+                      data-label-show="{{ 'customer.auth.show_password' | t }}"
+                      data-label-hide="{{ 'customer.auth.hide_password' | t }}"
+                      aria-label="{{ 'customer.auth.show_password' | t }}"
+                      aria-pressed="false"
+                    >
+                      <span class="vq-pw-toggle__eye">{%- render 'icon', name: 'eye', size: 18 -%}</span>
+                      <span class="vq-pw-toggle__eye-off" hidden>{%- render 'icon', name: 'eye-off', size: 18 -%}</span>
+                    </button>
+                  </div>
+                </div>
+              {%- endif -%}
+
+              <div class="vq-auth__actions">
+                <button type="submit" class="vq-btn vq-btn--primary vq-btn--full vq-auth-submit">
+                  <span>{{ 'customer.login_page.sign_in' | t }}</span>
+                </button>
+
+                <p class="vq-auth__switch">
+                  <span>{{ 'customer.auth.no_account' | t }}</span>
+                  <a href="{{ routes.account_register_url }}" class="vq-link-underline">
+                    {{ 'customer.login_page.create_account' | t }}
+                  </a>
+                </p>
+              </div>
+            {%- endform -%}
+
+            {%- if shop.checkout.guest_login -%}
+              <div class="vq-auth-guest">
+                <h2 class="vq-auth-guest__title">{{ 'customer.login_page.guest_title' | t }}</h2>
+                {%- form 'guest_login' -%}
+                  <button type="submit" class="vq-btn vq-btn--secondary vq-btn--full">
+                    {{ 'customer.login_page.guest_continue' | t }}
+                  </button>
+                {%- endform -%}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'customer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_login.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "editorial_image",
+      "label": "t:sections.main_auth.settings.editorial_image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.main_auth.settings.image_position.label",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.main_auth.settings.image_position.start"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.main_auth.settings.image_position.end"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "showcase_eyebrow",
+      "label": "t:sections.main_auth.settings.showcase_eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "showcase_heading",
+      "label": "t:sections.main_auth.settings.showcase_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "showcase_text",
+      "label": "t:sections.main_auth.settings.showcase_text.label"
+    }
+  ]
+}
+{% endschema %}

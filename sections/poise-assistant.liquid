@@ -1,0 +1,216 @@
+{%- if section.settings.show_assistant -%}
+  {%- assign ppas_shop_name = settings.brand_name | default: shop.name -%}
+  {%- if request.locale.iso_code == 'ar' -%}
+    {%- assign ppas_greeting = 'أهلًا بيك في ' | append: ppas_shop_name | append: '، اسألني عن المنتجات أو الشحن أو الاسترجاع.' -%}
+    {%- assign ppas_subtitle = 'مساعد ذكي' -%}
+    {%- assign ppas_placeholder = 'اكتب سؤالك…' -%}
+    {%- assign ppas_fallback = 'معنديش إجابة مؤكدة على السؤال ده — بس تقدر تتواصل معانا:' -%}
+    {%- assign ppas_close = 'إغلاق' -%}
+    {%- assign ppas_send = 'إرسال' -%}
+    {%- assign ppas_typing = 'بيكتب…' -%}
+    {%- assign ppas_open = 'افتح المساعد' -%}
+    {%- assign ppas_close_launcher = 'اقفل المساعد' -%}
+    {%- assign ppas_chip_shipping = 'الشحن' -%}
+    {%- assign ppas_chip_returns = 'الاسترجاع' -%}
+    {%- assign ppas_chip_sizes = 'المقاسات' -%}
+    {%- assign ppas_chip_contact = 'تواصل معنا' -%}
+  {%- else -%}
+    {%- assign ppas_greeting = 'Welcome to ' | append: ppas_shop_name | append: '. Ask me about products, shipping or returns.' -%}
+    {%- assign ppas_subtitle = 'AI ASSISTANT' -%}
+    {%- assign ppas_placeholder = 'Type your question…' -%}
+    {%- assign ppas_fallback = 'I don’t have a certain answer to that — but you can reach us:' -%}
+    {%- assign ppas_close = 'Close' -%}
+    {%- assign ppas_send = 'Send' -%}
+    {%- assign ppas_typing = 'Typing…' -%}
+    {%- assign ppas_open = 'Open the assistant' -%}
+    {%- assign ppas_close_launcher = 'Close the assistant' -%}
+    {%- assign ppas_chip_shipping = 'Shipping' -%}
+    {%- assign ppas_chip_returns = 'Returns' -%}
+    {%- assign ppas_chip_sizes = 'Sizes' -%}
+    {%- assign ppas_chip_contact = 'Contact us' -%}
+  {%- endif -%}
+  <div class="ppas-root" data-ppas-root>
+    <button type="button" class="ppas-launcher" data-ppas-toggle aria-expanded="false" aria-label="{{ ppas_open }}" aria-controls="ppas-panel-{{ section.id }}" data-ppas-close-label="{{ ppas_close_launcher }}">
+      <span class="ppas-launcher__face" aria-hidden="true">
+        <svg class="nori-face" data-ppas-face viewBox="50 26 420 420" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="ppas-{{ section.id }}-launcher-halo" data-nori-part="halo"><stop stop-color="#b9baff" stop-opacity=".19"/><stop offset="1" stop-color="#9995f1" stop-opacity="0"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-launcher-body" data-nori-part="body" cx=".31" cy=".18" r=".9"><stop stop-color="#fffdf6"/><stop offset=".24" stop-color="#fff0e7"/><stop offset=".57" stop-color="#e2d9f9"/><stop offset=".84" stop-color="#a99ad5"/><stop offset="1" stop-color="#716295"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-launcher-face" data-nori-part="face" cx=".46" cy=".30" r=".8"><stop stop-color="#fffdf8"/><stop offset=".5" stop-color="#f8edf8"/><stop offset=".83" stop-color="#d8c6ed"/><stop offset="1" stop-color="#b8a7d6"/></radialGradient>
+<linearGradient id="ppas-{{ section.id }}-launcher-rim" data-nori-part="rim" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fffdeb"/><stop offset=".38" stop-color="#c2c3ff"/><stop offset=".75" stop-color="#f1ccf4"/><stop offset="1" stop-color="#98badc"/></linearGradient>
+<linearGradient id="ppas-{{ section.id }}-launcher-fin" data-nori-part="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbe9"/><stop offset=".4" stop-color="#d8d0f1"/><stop offset="1" stop-color="#8c91ca"/></linearGradient>
+<radialGradient id="ppas-{{ section.id }}-launcher-eyeWell" data-nori-part="eyeWell" cx=".5" cy=".38" r=".8"><stop stop-color="#f9f8ff"/><stop offset=".72" stop-color="#e8e8f4"/><stop offset="1" stop-color="#b8afd8"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-launcher-iris" data-nori-part="iris" cx=".42" cy=".35" r=".7"><stop stop-color="#a08fe1"/><stop offset=".5" stop-color="#55407f"/><stop offset=".83" stop-color="#29223e"/><stop offset="1" stop-color="#151424"/></radialGradient>
+<linearGradient id="ppas-{{ section.id }}-launcher-irisLight" data-nori-part="irisLight" x2=".1" y2="1"><stop stop-color="#7b7aff" stop-opacity="0"/><stop offset=".72" stop-color="#c9c5ff" stop-opacity=".7"/><stop offset="1" stop-color="#ffd9ec"/></linearGradient>
+<radialGradient id="ppas-{{ section.id }}-launcher-cheek" data-nori-part="cheek"><stop stop-color="#f28cae" stop-opacity=".85"/><stop offset="1" stop-color="#f28cae" stop-opacity="0"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-launcher-orb" data-nori-part="orb" cx=".34" cy=".25" r=".8"><stop stop-color="#fffbe7"/><stop offset=".44" stop-color="#e9f7df"/><stop offset=".73" stop-color="#eec8ff"/><stop offset="1" stop-color="#a29bdc"/></radialGradient>
+<filter id="ppas-{{ section.id }}-launcher-blur" data-nori-part="blur"><feGaussianBlur stdDeviation="11"/></filter><filter id="ppas-{{ section.id }}-launcher-shadow" data-nori-part="shadow"><feDropShadow dx="0" dy="13" stdDeviation="16" flood-color="#08091d" flood-opacity=".42"/></filter><filter id="ppas-{{ section.id }}-launcher-glow" data-nori-part="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="ppas-{{ section.id }}-launcher-leftClip" data-nori-part="leftClip"><ellipse id="ppas-{{ section.id }}-launcher-leftMask" data-nori-part="leftMask" cx="0" cy="0" rx="41" ry="46"/></clipPath><clipPath id="ppas-{{ section.id }}-launcher-rightClip" data-nori-part="rightClip"><ellipse id="ppas-{{ section.id }}-launcher-rightMask" data-nori-part="rightMask" cx="0" cy="0" rx="41" ry="46"/></clipPath>
+</defs>
+<g class="nori-stardust" fill="#fff8e2" stroke="#b69ad0" stroke-width="1.2" pointer-events="none"><path class="nori-twinkle" d="M82 228 Q84 218 86 228 Q96 230 86 232 Q84 242 82 232 Q72 230 82 228Z"/><path class="nori-twinkle nori-twinkle--second" d="M421 270 Q423 258 425 270 Q437 272 425 274 Q423 286 421 274 Q409 272 421 270Z"/><circle cx="115" cy="310" r="3.3" fill="#fff" stroke="none"/><circle cx="401" cy="190" r="2.7" fill="#fff" stroke="none"/></g>
+<ellipse cx="260" cy="222" rx="218" ry="194" fill="url(#ppas-{{ section.id }}-launcher-halo)"/>
+<ellipse id="ppas-{{ section.id }}-launcher-floorShadow" data-nori-part="floorShadow" cx="260" cy="380" rx="100" ry="12" fill="#060716" opacity=".55" filter="url(#ppas-{{ section.id }}-launcher-blur)"/>
+<g id="ppas-{{ section.id }}-launcher-nori" data-nori-part="nori">
+<g id="ppas-{{ section.id }}-launcher-head" data-nori-part="head">
+<!-- Split petal fins: deliberately asymmetric signature silhouette. -->
+<g id="ppas-{{ section.id }}-launcher-leftFin" data-nori-part="leftFin"><path d="M140 155 C103 143 78 112 88 90 C95 74 115 92 132 109 C144 123 161 127 173 135 Z" fill="url(#ppas-{{ section.id }}-launcher-fin)" stroke="#e1e0ff" stroke-width="1.1"/><path d="M98 101 Q119 139 150 140" fill="none" stroke="#f9f6ff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+<g id="ppas-{{ section.id }}-launcher-rightFin" data-nori-part="rightFin"><path d="M380 166 C414 146 429 123 424 106 C419 93 408 103 395 118 Q376 139 357 140 Z" fill="url(#ppas-{{ section.id }}-launcher-fin)" stroke="#dadbff" stroke-width="1.1"/><path d="M414 113 Q397 146 378 149" fill="none" stroke="#f8f2ff" stroke-width="2" opacity=".7"/></g>
+<path id="ppas-{{ section.id }}-launcher-shell" data-nori-part="shell" d="M260 78 C310 59 369 86 388 130 C420 176 417 249 382 292 C351 330 305 352 261 352 C213 352 171 332 139 296 C101 255 100 190 127 142 C152 97 208 67 260 78Z" fill="url(#ppas-{{ section.id }}-launcher-body)" stroke="#c9c5ec" stroke-width="1.4" filter="url(#ppas-{{ section.id }}-launcher-shadow)"/>
+<path id="ppas-{{ section.id }}-launcher-shellEdge" data-nori-part="shellEdge" d="M260 78 C310 59 369 86 388 130 C420 176 417 249 382 292 C351 330 305 352 261 352 C213 352 171 332 139 296 C101 255 100 190 127 142 C152 97 208 67 260 78Z" fill="none" stroke="url(#ppas-{{ section.id }}-launcher-rim)" stroke-width="2.2" opacity=".9"/>
+<path id="ppas-{{ section.id }}-launcher-facePanel" data-nori-part="facePanel" d="M260 119 C312 105 365 130 380 179 C398 231 376 291 340 315 C310 335 284 341 260 341 C235 341 202 334 177 314 C141 286 123 230 140 183 C156 133 208 105 260 119Z" fill="url(#ppas-{{ section.id }}-launcher-face)" stroke="#fff" stroke-opacity=".35" stroke-width="1.1"/>
+<path id="ppas-{{ section.id }}-launcher-seamL" data-nori-part="seamL" d="M155 116 Q109 191 143 272" fill="none" stroke="#fbf8ff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+<path id="ppas-{{ section.id }}-launcher-seamR" data-nori-part="seamR" d="M368 123 Q409 215 368 285" fill="none" stroke="#8386bd" stroke-width="1.3" stroke-linecap="round" opacity=".43"/>
+<g id="ppas-{{ section.id }}-launcher-crown" data-nori-part="crown" transform="translate(260 98)"><path d="M-30 -5 Q-12 9 0 0 Q14 -17 39 -22 Q29 -4 9 10 Q-11 22 -30 -5" fill="url(#ppas-{{ section.id }}-launcher-fin)" stroke="#fff6ee" stroke-width="1"/><path d="M-22 -4 Q-6 8 9 0 Q21 -9 30 -16" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/></g>
+<g id="ppas-{{ section.id }}-launcher-foreheadOrb" data-nori-part="foreheadOrb" transform="translate(260 132)"><circle r="10" fill="#a0c9e0" opacity=".25" filter="url(#ppas-{{ section.id }}-launcher-glow)"/><path d="M0 -9 Q3 -2 9 0 Q3 2 0 9 Q-3 2 -9 0 Q-3 -2 0 -9" fill="url(#ppas-{{ section.id }}-launcher-orb)" stroke="#f7fff1" stroke-width=".8"/></g>
+<g id="ppas-{{ section.id }}-launcher-features" data-nori-part="features">
+<g id="ppas-{{ section.id }}-launcher-browL" data-nori-part="browL" transform="translate(196 158)"><path id="ppas-{{ section.id }}-launcher-browPathL" data-nori-part="browPathL" d="M-27 2 Q0 -13 26 1" fill="none" stroke="#70638e" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></g>
+<g id="ppas-{{ section.id }}-launcher-browR" data-nori-part="browR" transform="translate(324 158)"><path id="ppas-{{ section.id }}-launcher-browPathR" data-nori-part="browPathR" d="M-26 1 Q0 -13 27 2" fill="none" stroke="#70638e" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></g>
+<g id="ppas-{{ section.id }}-launcher-eyeL" data-nori-part="eyeL" transform="translate(196 207)"><g id="ppas-{{ section.id }}-launcher-lidL" data-nori-part="lidL"><ellipse rx="43" ry="48" fill="#9d91c0" opacity=".6"/><ellipse rx="41" ry="46" fill="url(#ppas-{{ section.id }}-launcher-eyeWell)"/><g clip-path="url(#ppas-{{ section.id }}-launcher-leftClip)"><g id="ppas-{{ section.id }}-launcher-pupilL" data-nori-part="pupilL"><ellipse rx="30" ry="37" fill="url(#ppas-{{ section.id }}-launcher-iris)"/><ellipse rx="27" ry="34" fill="none" stroke="url(#ppas-{{ section.id }}-launcher-irisLight)" stroke-width="2.5"/><ellipse cy="-2" rx="19" ry="26" fill="#21172d"/><ellipse cx="-10" cy="-15" rx="9.5" ry="12" transform="rotate(-25 -10 -15)" fill="#fff" opacity=".96"/><circle cx="12" cy="12" r="5" fill="#fff4d2"/><circle cx="17" cy="-5" r="2.6" fill="#fff" opacity=".8"/><path d="M-15 21 Q0 30 15 20" fill="none" stroke="#f9c8df" stroke-width="1.9" opacity=".85" stroke-linecap="round"/></g></g><path d="M-39 -9 C-32 -41 -14 -47 0 -47 C17 -47 34 -34 40 -9" stroke="#81739f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></g><path id="ppas-{{ section.id }}-launcher-closedL" data-nori-part="closedL" d="M-37 2 Q0 15 37 2" stroke="#655678" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/></g>
+<g id="ppas-{{ section.id }}-launcher-eyeR" data-nori-part="eyeR" transform="translate(324 207)"><g id="ppas-{{ section.id }}-launcher-lidR" data-nori-part="lidR"><ellipse rx="43" ry="48" fill="#9d91c0" opacity=".6"/><ellipse rx="41" ry="46" fill="url(#ppas-{{ section.id }}-launcher-eyeWell)"/><g clip-path="url(#ppas-{{ section.id }}-launcher-rightClip)"><g id="ppas-{{ section.id }}-launcher-pupilR" data-nori-part="pupilR"><ellipse rx="30" ry="37" fill="url(#ppas-{{ section.id }}-launcher-iris)"/><ellipse rx="27" ry="34" fill="none" stroke="url(#ppas-{{ section.id }}-launcher-irisLight)" stroke-width="2.5"/><ellipse cy="-2" rx="19" ry="26" fill="#21172d"/><ellipse cx="-10" cy="-15" rx="9.5" ry="12" transform="rotate(-25 -10 -15)" fill="#fff" opacity=".96"/><circle cx="12" cy="12" r="5" fill="#fff4d2"/><circle cx="17" cy="-5" r="2.6" fill="#fff" opacity=".8"/><path d="M-15 21 Q0 30 15 20" fill="none" stroke="#f9c8df" stroke-width="1.9" opacity=".85" stroke-linecap="round"/></g></g><path d="M-39 -9 C-32 -41 -14 -47 0 -47 C17 -47 34 -34 40 -9" stroke="#81739f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></g><path id="ppas-{{ section.id }}-launcher-closedR" data-nori-part="closedR" d="M-37 2 Q0 15 37 2" stroke="#655678" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/></g>
+<g id="ppas-{{ section.id }}-launcher-cheeks" data-nori-part="cheeks"><ellipse id="ppas-{{ section.id }}-launcher-blushL" data-nori-part="blushL" cx="152" cy="263" rx="37" ry="24" fill="url(#ppas-{{ section.id }}-launcher-cheek)" opacity=".55"/><ellipse id="ppas-{{ section.id }}-launcher-blushR" data-nori-part="blushR" cx="368" cy="263" rx="37" ry="24" fill="url(#ppas-{{ section.id }}-launcher-cheek)" opacity=".55"/><g stroke="#fff0cf" stroke-width="3.6" stroke-linecap="round" opacity=".85"><path d="M142 260 l7 -5 M152 264 l7 -5 M358 256 l7 5 M368 260 l7 5"/></g></g>
+<path id="ppas-{{ section.id }}-launcher-nose" data-nori-part="nose" d="M255 244 Q260 248 265 244" fill="none" stroke="#b3a5d0" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+<g id="ppas-{{ section.id }}-launcher-mouth" data-nori-part="mouth" transform="translate(260 270)"><path id="ppas-{{ section.id }}-launcher-mouthFill" data-nori-part="mouthFill" fill="#5c476f" stroke="#766087" stroke-width="2" stroke-linejoin="round"/><path id="ppas-{{ section.id }}-launcher-mouthShine" data-nori-part="mouthShine" fill="#eab1c7" opacity=".85"/><path id="ppas-{{ section.id }}-launcher-mouthLine" data-nori-part="mouthLine" d="M-21.2 0 Q0 15 21.2 0" fill="none" stroke="#78536f" stroke-width="4.5" stroke-linecap="round"/></g>
+</g>
+<g id="ppas-{{ section.id }}-launcher-chinLight" data-nori-part="chinLight" transform="translate(260 327)"><path d="M-13 0 Q0 7 13 0" stroke="#fff9da" stroke-width="2.7" stroke-linecap="round" fill="none" opacity=".65"/></g>
+</g>
+</g>
+<g id="ppas-{{ section.id }}-launcher-satellite" data-nori-part="satellite"><ellipse cx="260" cy="44" rx="10" ry="10" fill="#b8e9df" opacity=".2" filter="url(#ppas-{{ section.id }}-launcher-glow)"/><circle cx="260" cy="44" r="7" fill="url(#ppas-{{ section.id }}-launcher-orb)" stroke="#eeffed" stroke-width=".7"/><circle cx="258" cy="41" r="2.7" fill="#fff" opacity=".95"/><path d="M273 44 l4 -4 4 4 -4 4Z" fill="#fff8df" opacity=".8"/></g>
+</svg>
+      </span>
+      <span class="ppas-launcher__x" aria-hidden="true">×</span>
+    </button>
+    <div class="ppas-panel" id="ppas-panel-{{ section.id }}" data-ppas-panel hidden>
+      <div class="ppas-head">
+        <span class="ppas-head__face" aria-hidden="true">
+          <svg class="nori-face" data-ppas-face viewBox="50 26 420 420" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="ppas-{{ section.id }}-header-halo" data-nori-part="halo"><stop stop-color="#b9baff" stop-opacity=".19"/><stop offset="1" stop-color="#9995f1" stop-opacity="0"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-header-body" data-nori-part="body" cx=".31" cy=".18" r=".9"><stop stop-color="#fffdf6"/><stop offset=".24" stop-color="#fff0e7"/><stop offset=".57" stop-color="#e2d9f9"/><stop offset=".84" stop-color="#a99ad5"/><stop offset="1" stop-color="#716295"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-header-face" data-nori-part="face" cx=".46" cy=".30" r=".8"><stop stop-color="#fffdf8"/><stop offset=".5" stop-color="#f8edf8"/><stop offset=".83" stop-color="#d8c6ed"/><stop offset="1" stop-color="#b8a7d6"/></radialGradient>
+<linearGradient id="ppas-{{ section.id }}-header-rim" data-nori-part="rim" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#fffdeb"/><stop offset=".38" stop-color="#c2c3ff"/><stop offset=".75" stop-color="#f1ccf4"/><stop offset="1" stop-color="#98badc"/></linearGradient>
+<linearGradient id="ppas-{{ section.id }}-header-fin" data-nori-part="fin" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffbe9"/><stop offset=".4" stop-color="#d8d0f1"/><stop offset="1" stop-color="#8c91ca"/></linearGradient>
+<radialGradient id="ppas-{{ section.id }}-header-eyeWell" data-nori-part="eyeWell" cx=".5" cy=".38" r=".8"><stop stop-color="#f9f8ff"/><stop offset=".72" stop-color="#e8e8f4"/><stop offset="1" stop-color="#b8afd8"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-header-iris" data-nori-part="iris" cx=".42" cy=".35" r=".7"><stop stop-color="#a08fe1"/><stop offset=".5" stop-color="#55407f"/><stop offset=".83" stop-color="#29223e"/><stop offset="1" stop-color="#151424"/></radialGradient>
+<linearGradient id="ppas-{{ section.id }}-header-irisLight" data-nori-part="irisLight" x2=".1" y2="1"><stop stop-color="#7b7aff" stop-opacity="0"/><stop offset=".72" stop-color="#c9c5ff" stop-opacity=".7"/><stop offset="1" stop-color="#ffd9ec"/></linearGradient>
+<radialGradient id="ppas-{{ section.id }}-header-cheek" data-nori-part="cheek"><stop stop-color="#f28cae" stop-opacity=".85"/><stop offset="1" stop-color="#f28cae" stop-opacity="0"/></radialGradient>
+<radialGradient id="ppas-{{ section.id }}-header-orb" data-nori-part="orb" cx=".34" cy=".25" r=".8"><stop stop-color="#fffbe7"/><stop offset=".44" stop-color="#e9f7df"/><stop offset=".73" stop-color="#eec8ff"/><stop offset="1" stop-color="#a29bdc"/></radialGradient>
+<filter id="ppas-{{ section.id }}-header-blur" data-nori-part="blur"><feGaussianBlur stdDeviation="11"/></filter><filter id="ppas-{{ section.id }}-header-shadow" data-nori-part="shadow"><feDropShadow dx="0" dy="13" stdDeviation="16" flood-color="#08091d" flood-opacity=".42"/></filter><filter id="ppas-{{ section.id }}-header-glow" data-nori-part="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="ppas-{{ section.id }}-header-leftClip" data-nori-part="leftClip"><ellipse id="ppas-{{ section.id }}-header-leftMask" data-nori-part="leftMask" cx="0" cy="0" rx="41" ry="46"/></clipPath><clipPath id="ppas-{{ section.id }}-header-rightClip" data-nori-part="rightClip"><ellipse id="ppas-{{ section.id }}-header-rightMask" data-nori-part="rightMask" cx="0" cy="0" rx="41" ry="46"/></clipPath>
+</defs>
+<g class="nori-stardust" fill="#fff8e2" stroke="#b69ad0" stroke-width="1.2" pointer-events="none"><path class="nori-twinkle" d="M82 228 Q84 218 86 228 Q96 230 86 232 Q84 242 82 232 Q72 230 82 228Z"/><path class="nori-twinkle nori-twinkle--second" d="M421 270 Q423 258 425 270 Q437 272 425 274 Q423 286 421 274 Q409 272 421 270Z"/><circle cx="115" cy="310" r="3.3" fill="#fff" stroke="none"/><circle cx="401" cy="190" r="2.7" fill="#fff" stroke="none"/></g>
+<ellipse cx="260" cy="222" rx="218" ry="194" fill="url(#ppas-{{ section.id }}-header-halo)"/>
+<ellipse id="ppas-{{ section.id }}-header-floorShadow" data-nori-part="floorShadow" cx="260" cy="380" rx="100" ry="12" fill="#060716" opacity=".55" filter="url(#ppas-{{ section.id }}-header-blur)"/>
+<g id="ppas-{{ section.id }}-header-nori" data-nori-part="nori">
+<g id="ppas-{{ section.id }}-header-head" data-nori-part="head">
+<!-- Split petal fins: deliberately asymmetric signature silhouette. -->
+<g id="ppas-{{ section.id }}-header-leftFin" data-nori-part="leftFin"><path d="M140 155 C103 143 78 112 88 90 C95 74 115 92 132 109 C144 123 161 127 173 135 Z" fill="url(#ppas-{{ section.id }}-header-fin)" stroke="#e1e0ff" stroke-width="1.1"/><path d="M98 101 Q119 139 150 140" fill="none" stroke="#f9f6ff" stroke-width="2" stroke-linecap="round" opacity=".7"/></g>
+<g id="ppas-{{ section.id }}-header-rightFin" data-nori-part="rightFin"><path d="M380 166 C414 146 429 123 424 106 C419 93 408 103 395 118 Q376 139 357 140 Z" fill="url(#ppas-{{ section.id }}-header-fin)" stroke="#dadbff" stroke-width="1.1"/><path d="M414 113 Q397 146 378 149" fill="none" stroke="#f8f2ff" stroke-width="2" opacity=".7"/></g>
+<path id="ppas-{{ section.id }}-header-shell" data-nori-part="shell" d="M260 78 C310 59 369 86 388 130 C420 176 417 249 382 292 C351 330 305 352 261 352 C213 352 171 332 139 296 C101 255 100 190 127 142 C152 97 208 67 260 78Z" fill="url(#ppas-{{ section.id }}-header-body)" stroke="#c9c5ec" stroke-width="1.4" filter="url(#ppas-{{ section.id }}-header-shadow)"/>
+<path id="ppas-{{ section.id }}-header-shellEdge" data-nori-part="shellEdge" d="M260 78 C310 59 369 86 388 130 C420 176 417 249 382 292 C351 330 305 352 261 352 C213 352 171 332 139 296 C101 255 100 190 127 142 C152 97 208 67 260 78Z" fill="none" stroke="url(#ppas-{{ section.id }}-header-rim)" stroke-width="2.2" opacity=".9"/>
+<path id="ppas-{{ section.id }}-header-facePanel" data-nori-part="facePanel" d="M260 119 C312 105 365 130 380 179 C398 231 376 291 340 315 C310 335 284 341 260 341 C235 341 202 334 177 314 C141 286 123 230 140 183 C156 133 208 105 260 119Z" fill="url(#ppas-{{ section.id }}-header-face)" stroke="#fff" stroke-opacity=".35" stroke-width="1.1"/>
+<path id="ppas-{{ section.id }}-header-seamL" data-nori-part="seamL" d="M155 116 Q109 191 143 272" fill="none" stroke="#fbf8ff" stroke-width="2" stroke-linecap="round" opacity=".72"/>
+<path id="ppas-{{ section.id }}-header-seamR" data-nori-part="seamR" d="M368 123 Q409 215 368 285" fill="none" stroke="#8386bd" stroke-width="1.3" stroke-linecap="round" opacity=".43"/>
+<g id="ppas-{{ section.id }}-header-crown" data-nori-part="crown" transform="translate(260 98)"><path d="M-30 -5 Q-12 9 0 0 Q14 -17 39 -22 Q29 -4 9 10 Q-11 22 -30 -5" fill="url(#ppas-{{ section.id }}-header-fin)" stroke="#fff6ee" stroke-width="1"/><path d="M-22 -4 Q-6 8 9 0 Q21 -9 30 -16" fill="none" stroke="#fff" stroke-width="1.5" opacity=".6"/></g>
+<g id="ppas-{{ section.id }}-header-foreheadOrb" data-nori-part="foreheadOrb" transform="translate(260 132)"><circle r="10" fill="#a0c9e0" opacity=".25" filter="url(#ppas-{{ section.id }}-header-glow)"/><path d="M0 -9 Q3 -2 9 0 Q3 2 0 9 Q-3 2 -9 0 Q-3 -2 0 -9" fill="url(#ppas-{{ section.id }}-header-orb)" stroke="#f7fff1" stroke-width=".8"/></g>
+<g id="ppas-{{ section.id }}-header-features" data-nori-part="features">
+<g id="ppas-{{ section.id }}-header-browL" data-nori-part="browL" transform="translate(196 158)"><path id="ppas-{{ section.id }}-header-browPathL" data-nori-part="browPathL" d="M-27 2 Q0 -13 26 1" fill="none" stroke="#70638e" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></g>
+<g id="ppas-{{ section.id }}-header-browR" data-nori-part="browR" transform="translate(324 158)"><path id="ppas-{{ section.id }}-header-browPathR" data-nori-part="browPathR" d="M-26 1 Q0 -13 27 2" fill="none" stroke="#70638e" stroke-width="5.5" stroke-linecap="round" opacity=".85"/></g>
+<g id="ppas-{{ section.id }}-header-eyeL" data-nori-part="eyeL" transform="translate(196 207)"><g id="ppas-{{ section.id }}-header-lidL" data-nori-part="lidL"><ellipse rx="43" ry="48" fill="#9d91c0" opacity=".6"/><ellipse rx="41" ry="46" fill="url(#ppas-{{ section.id }}-header-eyeWell)"/><g clip-path="url(#ppas-{{ section.id }}-header-leftClip)"><g id="ppas-{{ section.id }}-header-pupilL" data-nori-part="pupilL"><ellipse rx="30" ry="37" fill="url(#ppas-{{ section.id }}-header-iris)"/><ellipse rx="27" ry="34" fill="none" stroke="url(#ppas-{{ section.id }}-header-irisLight)" stroke-width="2.5"/><ellipse cy="-2" rx="19" ry="26" fill="#21172d"/><ellipse cx="-10" cy="-15" rx="9.5" ry="12" transform="rotate(-25 -10 -15)" fill="#fff" opacity=".96"/><circle cx="12" cy="12" r="5" fill="#fff4d2"/><circle cx="17" cy="-5" r="2.6" fill="#fff" opacity=".8"/><path d="M-15 21 Q0 30 15 20" fill="none" stroke="#f9c8df" stroke-width="1.9" opacity=".85" stroke-linecap="round"/></g></g><path d="M-39 -9 C-32 -41 -14 -47 0 -47 C17 -47 34 -34 40 -9" stroke="#81739f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></g><path id="ppas-{{ section.id }}-header-closedL" data-nori-part="closedL" d="M-37 2 Q0 15 37 2" stroke="#655678" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/></g>
+<g id="ppas-{{ section.id }}-header-eyeR" data-nori-part="eyeR" transform="translate(324 207)"><g id="ppas-{{ section.id }}-header-lidR" data-nori-part="lidR"><ellipse rx="43" ry="48" fill="#9d91c0" opacity=".6"/><ellipse rx="41" ry="46" fill="url(#ppas-{{ section.id }}-header-eyeWell)"/><g clip-path="url(#ppas-{{ section.id }}-header-rightClip)"><g id="ppas-{{ section.id }}-header-pupilR" data-nori-part="pupilR"><ellipse rx="30" ry="37" fill="url(#ppas-{{ section.id }}-header-iris)"/><ellipse rx="27" ry="34" fill="none" stroke="url(#ppas-{{ section.id }}-header-irisLight)" stroke-width="2.5"/><ellipse cy="-2" rx="19" ry="26" fill="#21172d"/><ellipse cx="-10" cy="-15" rx="9.5" ry="12" transform="rotate(-25 -10 -15)" fill="#fff" opacity=".96"/><circle cx="12" cy="12" r="5" fill="#fff4d2"/><circle cx="17" cy="-5" r="2.6" fill="#fff" opacity=".8"/><path d="M-15 21 Q0 30 15 20" fill="none" stroke="#f9c8df" stroke-width="1.9" opacity=".85" stroke-linecap="round"/></g></g><path d="M-39 -9 C-32 -41 -14 -47 0 -47 C17 -47 34 -34 40 -9" stroke="#81739f" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/></g><path id="ppas-{{ section.id }}-header-closedR" data-nori-part="closedR" d="M-37 2 Q0 15 37 2" stroke="#655678" stroke-width="5" stroke-linecap="round" fill="none" opacity="0"/></g>
+<g id="ppas-{{ section.id }}-header-cheeks" data-nori-part="cheeks"><ellipse id="ppas-{{ section.id }}-header-blushL" data-nori-part="blushL" cx="152" cy="263" rx="37" ry="24" fill="url(#ppas-{{ section.id }}-header-cheek)" opacity=".55"/><ellipse id="ppas-{{ section.id }}-header-blushR" data-nori-part="blushR" cx="368" cy="263" rx="37" ry="24" fill="url(#ppas-{{ section.id }}-header-cheek)" opacity=".55"/><g stroke="#fff0cf" stroke-width="3.6" stroke-linecap="round" opacity=".85"><path d="M142 260 l7 -5 M152 264 l7 -5 M358 256 l7 5 M368 260 l7 5"/></g></g>
+<path id="ppas-{{ section.id }}-header-nose" data-nori-part="nose" d="M255 244 Q260 248 265 244" fill="none" stroke="#b3a5d0" stroke-width="2.1" stroke-linecap="round" opacity=".9"/>
+<g id="ppas-{{ section.id }}-header-mouth" data-nori-part="mouth" transform="translate(260 270)"><path id="ppas-{{ section.id }}-header-mouthFill" data-nori-part="mouthFill" fill="#5c476f" stroke="#766087" stroke-width="2" stroke-linejoin="round"/><path id="ppas-{{ section.id }}-header-mouthShine" data-nori-part="mouthShine" fill="#eab1c7" opacity=".85"/><path id="ppas-{{ section.id }}-header-mouthLine" data-nori-part="mouthLine" d="M-21.2 0 Q0 15 21.2 0" fill="none" stroke="#78536f" stroke-width="4.5" stroke-linecap="round"/></g>
+</g>
+<g id="ppas-{{ section.id }}-header-chinLight" data-nori-part="chinLight" transform="translate(260 327)"><path d="M-13 0 Q0 7 13 0" stroke="#fff9da" stroke-width="2.7" stroke-linecap="round" fill="none" opacity=".65"/></g>
+</g>
+</g>
+<g id="ppas-{{ section.id }}-header-satellite" data-nori-part="satellite"><ellipse cx="260" cy="44" rx="10" ry="10" fill="#b8e9df" opacity=".2" filter="url(#ppas-{{ section.id }}-header-glow)"/><circle cx="260" cy="44" r="7" fill="url(#ppas-{{ section.id }}-header-orb)" stroke="#eeffed" stroke-width=".7"/><circle cx="258" cy="41" r="2.7" fill="#fff" opacity=".95"/><path d="M273 44 l4 -4 4 4 -4 4Z" fill="#fff8df" opacity=".8"/></g>
+</svg>
+        </span>
+        <div class="ppas-head__titles">
+          <strong>{{ section.settings.assistant_name }}</strong>
+          <span><i class="ppas-dot" aria-hidden="true"></i>{{ ppas_subtitle }}</span>
+        </div>
+        <button type="button" class="ppas-head__close" data-ppas-toggle aria-label="{{ ppas_close }}">×</button>
+      </div>
+      <div class="ppas-messages" data-ppas-messages role="log" aria-live="polite"></div>
+      <div class="ppas-chips" data-ppas-chips>
+        <button type="button" data-ppas-chip="shipping">{{ ppas_chip_shipping }}</button>
+        <button type="button" data-ppas-chip="returns">{{ ppas_chip_returns }}</button>
+        <button type="button" data-ppas-chip="sizes">{{ ppas_chip_sizes }}</button>
+        <button type="button" data-ppas-chip="contact">{{ ppas_chip_contact }}</button>
+      </div>
+      <form class="ppas-form" data-ppas-form>
+        <input type="text" data-ppas-input placeholder="{{ ppas_placeholder }}" aria-label="{{ ppas_placeholder }}" autocomplete="off">
+        <button type="submit" aria-label="{{ ppas_send }}"><span class="ppas-send-icon" aria-hidden="true">➤</span></button>
+      </form>
+    </div>
+    <script type="application/json" data-ppas-config>
+      {
+        "name": {{ section.settings.assistant_name | json }},
+        "locale": {{ request.locale.iso_code | json }},
+        "currency": {{ shop.currency | json }},
+        "greeting": {{ ppas_greeting | json | replace: '<', '\u003c' }},
+        "placeholder": {{ ppas_placeholder | json }},
+        "fallback": {{ ppas_fallback | json }},
+        "typing": {{ ppas_typing | json }},
+        "contactEmail": {{ section.settings.contact_email | json }},
+        "whatsapp": {{ section.settings.whatsapp_number | json }},
+        "showEmail": {{ section.settings.show_email | json }},
+        "showWhatsapp": {{ section.settings.show_whatsapp | json }},
+        "contactUrl": {{ '/pages/contact' | json }}
+      }
+    </script>
+  </div>
+  <link rel="stylesheet" href="{{ 'poise-assistant.css' | asset_url }}" media="print" onload="this.media='all'">
+  <script src="{{ 'poise-assistant.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "POISE Assistant",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_assistant",
+      "label": "Show the assistant",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "assistant_name",
+      "label": "Assistant name",
+      "default": "NORI"
+    },
+    {
+      "type": "text",
+      "id": "contact_email",
+      "label": "Contact email for handoff",
+      "info": "Used when the assistant has no certain answer. Leave empty to hide the email handoff."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number for handoff",
+      "info": "Digits with country code, e.g. 201001234567. Leave empty to hide WhatsApp."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_email",
+      "label": "Show email handoff",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_whatsapp",
+      "label": "Show WhatsApp handoff",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "POISE Assistant"
+    }
+  ]
+}
+{% endschema %}

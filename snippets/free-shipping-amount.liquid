@@ -1,0 +1,51 @@
+{%- comment -%}
+  Resolves the active free-shipping threshold in Shopify minor currency units (major_units * 100),
+  accounting for Shopify Markets multi-currency sessions.
+
+  - `settings.free_shipping_threshold` is the master setting in whole units of `shop.currency` (e.g. `250` for `$250`).
+  - Setting `settings.free_shipping_threshold` to `0` (or blank/negative) disables the feature completely across
+    all currencies, including any per-currency overrides in `settings.free_shipping_currency_thresholds`.
+  - Shopify stores all Liquid money integers scaled by 100 (including zero-decimal currencies such as JPY).
+  - `cart.total_price` is always in the customer's active presentment currency (`cart.currency.iso_code`).
+  - `settings.free_shipping_currency_thresholds` optionally defines comma/newline-separated `ISO:amount` overrides
+    for Shopify Markets currencies (e.g. `EUR:230, GBP:200, SAR:950, EGP:12000, JPY:38000`).
+  - If the customer is shopping in a non-base currency without an explicit override, returns `0`
+    so the storefront never displays an unconverted base-currency threshold.
+{%- endcomment -%}
+{%- liquid
+  assign base_threshold = settings.free_shipping_threshold | default: 0 | plus: 0
+  assign threshold_units = 0
+
+  if base_threshold > 0
+    assign active_currency = cart.currency.iso_code | default: localization.country.currency.iso_code | default: shop.currency | upcase
+    assign base_currency = shop.currency | upcase
+    assign matched_override = false
+
+    assign overrides_raw = settings.free_shipping_currency_thresholds | default: '' | newline_to_br | replace: '<br />', ',' | replace: '<br/>', ',' | replace: '<br>', ','
+    assign override_pairs = overrides_raw | split: ','
+    for pair in override_pairs
+      assign clean_pair = pair | strip
+      if clean_pair contains ':'
+        assign parts = clean_pair | split: ':'
+        assign pair_code = parts[0] | strip | upcase
+        if pair_code == active_currency
+          assign threshold_units = parts[1] | strip | plus: 0
+          assign matched_override = true
+          break
+        endif
+      endif
+    endfor
+
+    unless matched_override
+      if active_currency == base_currency
+        assign threshold_units = base_threshold
+      endif
+    endunless
+  endif
+
+  if threshold_units < 0
+    assign threshold_units = 0
+  endif
+
+  assign threshold_cents = threshold_units | times: 100 | round
+-%}{{ threshold_cents }}

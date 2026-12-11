@@ -1,0 +1,540 @@
+{%- liquid
+  assign main_menu = linklists[section.settings.menu]
+  assign has_nested_menu = false
+  if main_menu != blank and main_menu.links.size > 0
+    for l in main_menu.links
+      if l.links.size > 0
+        assign has_nested_menu = true
+        break
+      endif
+    endfor
+  endif
+  assign fallback_products = collections['all'].products
+  assign mega_promo_block = section.blocks | where: 'type', 'mega_promo' | first
+-%}
+
+<header
+  class="vq-header color-{{ section.settings.color_scheme }}{% if section.settings.sticky_header %} is-sticky{% endif %}"
+  data-vq-header
+>
+  <div class="vq-header__inner">
+    <div class="vq-header__start">
+      <button
+        type="button"
+        class="vq-icon-btn vq-header__menu-btn"
+        data-vq-drawer-open="vq-menu-drawer"
+        aria-expanded="false"
+        aria-controls="vq-menu-drawer"
+        aria-label="{{ 'sections.header.menu' | t }}"
+      >
+        {%- render 'icon', name: 'menu', size: 22 -%}
+      </button>
+
+      <nav class="vq-header__nav" aria-label="{{ 'sections.header.main_navigation' | t }}" data-vq-nav-track>
+        <span class="vq-header__nav-marker" aria-hidden="true" data-vq-nav-marker></span>
+        <ul class="vq-header__nav-list" role="list">
+          {%- if section.settings.enable_mega_menu and has_nested_menu == false -%}
+            <li class="vq-header__nav-item has-dropdown has-mega" data-vq-mega-item>
+              <details class="vq-header__dropdown vq-header__dropdown--mega" data-vq-header-dropdown>
+                <summary class="vq-header__nav-link">
+                  <span>{{ 'sections.header.departments' | t }}</span>
+                  {%- render 'icon', name: 'chevron-down', size: 12 -%}
+                </summary>
+                <div class="vq-mega color-{{ section.settings.color_scheme }}">
+                  <div class="vq-mega__inner">
+                    <div class="vq-mega__col">
+                      <p class="vq-mega__kicker"><span class="vq-mega__idx">01</span><span>{{ 'sections.header.departments' | t }}</span></p>
+                      <ul class="vq-mega__list" role="list">
+                        <li><a href="{{ routes.all_products_collection_url }}" class="vq-mega__link">{{ 'sections.header.catalog' | t }}</a></li>
+                        <li><a href="{{ routes.collections_url }}" class="vq-mega__link">{{ 'templates.collections.title' | t }}</a></li>
+                        <li><a href="{{ routes.root_url }}#rail" class="vq-mega__link">{{ 'sections.capsule_rail.aria_label' | t }}</a></li>
+                        <li><a href="{{ routes.root_url }}#shoes" class="vq-mega__link">{{ 'sections.footwear_orbit.aria_label' | t }}</a></li>
+                      </ul>
+                    </div>
+                    <div class="vq-mega__col">
+                      <p class="vq-mega__kicker"><span class="vq-mega__idx">02</span><span>{{ 'sections.atelier_lookbook.default_kicker' | t }}</span></p>
+                      <ul class="vq-mega__list" role="list">
+                        <li><a href="{{ routes.root_url }}#looks" class="vq-mega__link">{{ 'sections.runway.aria_label' | t }}</a></li>
+                        <li><a href="{{ routes.search_url }}" class="vq-mega__link">{{ 'general.search.search' | t }}</a></li>
+                        {%- if shop.customer_accounts_enabled -%}
+                          <li><a href="{{ routes.account_login_url }}" class="vq-mega__link">{{ 'customer.login_page.sign_in' | t }}</a></li>
+                        {%- endif -%}
+                      </ul>
+                    </div>
+                    {%- for slot in (1..2) -%}
+                      {%- liquid
+                        assign p_idx = slot | minus: 1
+                        assign promo_prod = null
+                        if fallback_products != blank and fallback_products.size > p_idx
+                          assign promo_prod = fallback_products[p_idx]
+                        endif
+                        if slot == 1 and mega_promo_block != blank
+                          assign custom_img = mega_promo_block.settings.promo_1_image
+                          assign custom_head = mega_promo_block.settings.promo_1_heading
+                          assign custom_tag = mega_promo_block.settings.promo_1_eyebrow
+                          assign custom_url = mega_promo_block.settings.promo_1_link
+                        elsif slot == 2 and mega_promo_block != blank
+                          assign custom_img = mega_promo_block.settings.promo_2_image
+                          assign custom_head = mega_promo_block.settings.promo_2_heading
+                          assign custom_tag = mega_promo_block.settings.promo_2_eyebrow
+                          assign custom_url = mega_promo_block.settings.promo_2_link
+                        else
+                          assign custom_img = null
+                          assign custom_head = blank
+                          assign custom_tag = blank
+                          assign custom_url = blank
+                        endif
+                        assign card_img = custom_img
+                        if card_img == blank and promo_prod != blank
+                          assign card_img = promo_prod.featured_media
+                        endif
+                        assign card_title = custom_head
+                        if card_title == blank and promo_prod != blank
+                          assign card_title = promo_prod.title
+                        elsif card_title == blank
+                          assign card_title = 'sections.header.catalog' | t
+                        endif
+                        assign card_tag = custom_tag
+                        if card_tag == blank and promo_prod != blank and promo_prod.type != blank
+                          assign card_tag = promo_prod.type
+                        elsif card_tag == blank
+                          assign card_tag = 'sections.atelier_lookbook.default_tag' | t
+                        endif
+                        assign card_url = custom_url
+                        if card_url == blank and promo_prod != blank
+                          assign card_url = promo_prod.url
+                        endif
+                        if card_url == blank
+                          assign card_url = routes.all_products_collection_url
+                        endif
+                      -%}
+                      <a href="{{ card_url }}" class="vq-mega__card">
+                        <div class="vq-mega__card-bar">
+                          <span>PLATE 0{{ slot }}</span>
+                          <span>{{ card_tag | escape }}</span>
+                        </div>
+                        <div class="vq-mega__card-media">
+                          {%- if card_img != blank -%}
+                            {{
+                              card_img
+                              | image_url: width: 640
+                              | image_tag:
+                                widths: '320, 640',
+                                sizes: '260px',
+                                width: 480,
+                                height: 600,
+                                loading: 'lazy',
+                                decoding: 'async',
+                                alt: card_title | escape
+                            }}
+                          {%- else -%}
+                            {{ 'product-' | append: slot | placeholder_svg_tag: 'vq-placeholder-svg' }}
+                          {%- endif -%}
+                        </div>
+                        <div class="vq-mega__card-foot">
+                          <span class="vq-mega__card-title">{{ card_title | escape }}</span>
+                          {%- render 'icon', name: 'arrow-up-right', size: 13 -%}
+                        </div>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                </div>
+              </details>
+            </li>
+          {%- endif -%}
+
+          {%- if main_menu != blank and main_menu.links.size > 0 -%}
+            {%- for link in main_menu.links -%}
+              <li class="vq-header__nav-item{% if link.links.size > 0 %} has-dropdown{% if section.settings.enable_mega_menu %} has-mega{% endif %}{% endif %}">
+                {%- if link.links.size > 0 and section.settings.enable_mega_menu -%}
+                  <details class="vq-header__dropdown vq-header__dropdown--mega" data-vq-header-dropdown>
+                    <summary class="vq-header__nav-link">
+                      <span>{{ link.title | escape }}</span>
+                      {%- render 'icon', name: 'chevron-down', size: 12 -%}
+                    </summary>
+                    <div class="vq-mega color-{{ section.settings.color_scheme }}">
+                      <div class="vq-mega__inner">
+                        <div class="vq-mega__col">
+                          <p class="vq-mega__kicker"><span class="vq-mega__idx">01</span><span>{{ link.title | escape }}</span></p>
+                          <ul class="vq-mega__list" role="list">
+                            {%- for child in link.links -%}
+                              <li>
+                                <a href="{{ child.url }}" class="vq-mega__link" {% if child.current %}aria-current="page"{% endif %}>
+                                  {{ child.title | escape }}
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        </div>
+                        <div class="vq-mega__col">
+                          <p class="vq-mega__kicker"><span class="vq-mega__idx">02</span><span>{{ 'sections.atelier_lookbook.default_kicker' | t }}</span></p>
+                          <ul class="vq-mega__list" role="list">
+                            <li><a href="{{ link.url }}" class="vq-mega__link">{{ 'sections.header.view_all' | t: title: link.title }}</a></li>
+                            <li><a href="{{ routes.all_products_collection_url }}" class="vq-mega__link">{{ 'sections.header.catalog' | t }}</a></li>
+                            <li><a href="{{ routes.collections_url }}" class="vq-mega__link">{{ 'templates.collections.title' | t }}</a></li>
+                          </ul>
+                        </div>
+                        {%- for slot in (1..2) -%}
+                          {%- liquid
+                            assign p_idx = slot | minus: 1
+                            assign promo_prod = null
+                            if fallback_products != blank and fallback_products.size > p_idx
+                              assign promo_prod = fallback_products[p_idx]
+                            endif
+                            assign card_img = null
+                            if promo_prod != blank
+                              assign card_img = promo_prod.featured_media
+                            endif
+                            assign card_title = link.title
+                            if promo_prod != blank
+                              assign card_title = promo_prod.title
+                            endif
+                            assign card_url = link.url
+                            if promo_prod != blank
+                              assign card_url = promo_prod.url
+                            endif
+                          -%}
+                          <a href="{{ card_url }}" class="vq-mega__card">
+                            <div class="vq-mega__card-bar">
+                              <span>PLATE 0{{ slot }}</span>
+                              <span>{{ 'sections.atelier_lookbook.default_tag' | t }}</span>
+                            </div>
+                            <div class="vq-mega__card-media">
+                              {%- if card_img != blank -%}
+                                {{ card_img | image_url: width: 640 | image_tag: widths: '320, 640', sizes: '260px', width: 480, height: 600, loading: 'lazy', decoding: 'async', alt: card_title | escape }}
+                              {%- else -%}
+                                {{ 'product-' | append: slot | placeholder_svg_tag: 'vq-placeholder-svg' }}
+                              {%- endif -%}
+                            </div>
+                            <div class="vq-mega__card-foot">
+                              <span class="vq-mega__card-title">{{ card_title | escape }}</span>
+                              {%- render 'icon', name: 'arrow-up-right', size: 13 -%}
+                            </div>
+                          </a>
+                        {%- endfor -%}
+                      </div>
+                    </div>
+                  </details>
+                {%- elsif link.links.size > 0 -%}
+                  <details class="vq-header__dropdown" data-vq-header-dropdown>
+                    <summary class="vq-header__nav-link">
+                      <span>{{ link.title | escape }}</span>
+                      {%- render 'icon', name: 'chevron-down', size: 12 -%}
+                    </summary>
+                    <ul class="vq-header__submenu color-{{ section.settings.color_scheme }}" role="list">
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" class="vq-header__submenu-link" {% if child.current %}aria-current="page"{% endif %}>
+                            {{ child.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="vq-header__nav-link" {% if link.current %}aria-current="page"{% endif %}>
+                    {{ link.title | escape }}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li class="vq-header__nav-item"><a href="{{ routes.all_products_collection_url }}" class="vq-header__nav-link">{{ 'sections.header.catalog' | t }}</a></li>
+            <li class="vq-header__nav-item"><a href="{{ routes.collections_url }}" class="vq-header__nav-link">{{ 'templates.collections.title' | t }}</a></li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="vq-header__center">
+      {%- assign hdr_brand = settings.brand_name | default: shop.name -%}
+      <a href="{{ routes.root_url }}" class="vq-header__brand" aria-label="{{ hdr_brand | escape }}">
+        {%- render 'brand-logo', context: 'header' -%}
+      </a>
+    </div>
+
+    <div class="vq-header__end">
+      {%- if settings.enable_color_mode_toggle -%}
+        {%- render 'theme-mode-switch', id_suffix: section.id -%}
+      {%- endif -%}
+
+      {%- if section.settings.enable_search -%}
+        <button
+          type="button"
+          class="vq-icon-btn vq-header__search-trigger"
+          data-vq-drawer-open="vq-search-modal"
+          aria-label="{{ 'general.search.search' | t }}"
+        >
+          <span class="vq-header__search-orb" aria-hidden="true">
+            {%- render 'icon', name: 'search', size: 16 -%}
+          </span>
+        </button>
+      {%- endif -%}
+
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="vq-icon-btn vq-header__account-btn"
+          aria-label="{%- if customer -%}{{ 'customer.account_fallback' | t }}{%- else -%}{{ 'customer.log_in' | t }}{%- endif -%}"
+        >
+          {%- render 'icon', name: 'account', size: 19 -%}
+        </a>
+      {%- endif -%}
+
+      {%- if settings.cart_type == 'drawer' -%}
+        <button
+          type="button"
+          class="vq-header__cart-btn"
+          data-vq-drawer-open="vq-cart-drawer"
+          aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+          id="vq-cart-icon-bubble"
+        >
+          <span class="vq-header__cart-label">{{ 'sections.header.bag' | t }}</span>
+          {%- render 'icon', name: 'bag', size: 19 -%}
+          <span class="vq-cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-vq-cart-count>
+            {{ cart.item_count }}
+          </span>
+        </button>
+      {%- else -%}
+        <a
+          href="{{ routes.cart_url }}"
+          class="vq-header__cart-btn"
+          aria-label="{{ 'sections.header.cart_count' | t: count: cart.item_count }}"
+          id="vq-cart-icon-bubble"
+        >
+          <span class="vq-header__cart-label">{{ 'sections.header.bag' | t }}</span>
+          {%- render 'icon', name: 'bag', size: 19 -%}
+          <span class="vq-cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-vq-cart-count>
+            {{ cart.item_count }}
+          </span>
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</header>
+
+<div
+  id="vq-menu-drawer"
+  class="vq-drawer vq-drawer--start"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="vq-menu-drawer-title"
+  hidden
+>
+  <div class="vq-drawer__backdrop" data-vq-drawer-close></div>
+  <div class="vq-drawer__panel color-{{ section.settings.color_scheme }}">
+    <div class="vq-drawer__header">
+      <h2 id="vq-menu-drawer-title" class="vq-drawer__title">{{ 'sections.header.menu' | t }}</h2>
+      <button type="button" class="vq-icon-btn" data-vq-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon', name: 'close', size: 20 -%}
+      </button>
+    </div>
+
+    <div class="vq-drawer__body">
+      <nav aria-label="{{ 'sections.header.mobile_navigation' | t }}">
+        <ul class="vq-mobile-nav" role="list">
+          {%- if main_menu != blank and main_menu.links.size > 0 -%}
+            {%- for link in main_menu.links -%}
+              <li class="vq-mobile-nav__item">
+                {%- if link.links.size > 0 -%}
+                  <details class="vq-mobile-nav__group">
+                    <summary class="vq-mobile-nav__link">
+                      <span>{{ link.title | escape }}</span>
+                      {%- render 'icon', name: 'chevron-down', size: 15 -%}
+                    </summary>
+                    <ul class="vq-mobile-nav__sub" role="list">
+                      <li>
+                        <a href="{{ link.url }}" class="vq-mobile-nav__sublink">
+                          {{ 'sections.header.view_all' | t: title: link.title }}
+                        </a>
+                      </li>
+                      {%- for child in link.links -%}
+                        <li>
+                          <a href="{{ child.url }}" class="vq-mobile-nav__sublink">
+                            {{ child.title | escape }}
+                          </a>
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a href="{{ link.url }}" class="vq-mobile-nav__link" {% if link.current %}aria-current="page"{% endif %}>
+                    {{ link.title | escape }}
+                  </a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            <li class="vq-mobile-nav__item">
+              <a href="{{ routes.all_products_collection_url }}" class="vq-mobile-nav__link">{{ 'sections.header.catalog' | t }}</a>
+            </li>
+            <li class="vq-mobile-nav__item">
+              <a href="{{ routes.collections_url }}" class="vq-mobile-nav__link">{{ 'templates.collections.title' | t }}</a>
+            </li>
+            <li class="vq-mobile-nav__item">
+              <a href="{{ routes.search_url }}" class="vq-mobile-nav__link">{{ 'general.search.search' | t }}</a>
+            </li>
+          {%- endif -%}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="vq-drawer__footer vq-menu-drawer__footer">
+      {%- if shop.customer_accounts_enabled -%}
+        <a
+          href="{%- if customer -%}{{ routes.account_url }}{%- else -%}{{ routes.account_login_url }}{%- endif -%}"
+          class="vq-menu-drawer__account"
+        >
+          {%- render 'icon', name: 'account', size: 18 -%}
+          <span>
+            {%- if customer -%}
+              {{ 'customer.account_fallback' | t }}
+            {%- else -%}
+              {{ 'customer.log_in' | t }}
+            {%- endif -%}
+          </span>
+        </a>
+      {%- endif -%}
+
+      {%- if section.settings.enable_localization -%}
+        {%- render 'localization-form', id_prefix: 'HeaderDrawer', show_language: true, show_country: true -%}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+
+{%- comment -%} Kord Studio · original two-stroke menu motion. The Shopify drawer is unchanged. {%- endcomment -%}
+<style>
+  .vq-header__menu-btn > svg > line{transform-box:view-box;transform-origin:50% 50%;transform:rotate(0deg) translateY(0) scaleX(1);transition:transform .25s cubic-bezier(.18,.78,.24,1)}
+  .vq-header__menu-btn:is([aria-expanded="true"],[data-poise-menu-gesture]) > svg > line:first-child{transform:rotate(43deg) translateY(4px) scaleX(.85)}
+  .vq-header__menu-btn:is([aria-expanded="true"],[data-poise-menu-gesture]) > svg > line:last-child{transform:rotate(-43deg) translateY(-4px) scaleX(.85)}
+  @media(prefers-reduced-motion:reduce){.vq-header__menu-btn > svg > line{transition:none}}
+</style>
+<script>
+  (() => {
+    const root = document.documentElement;
+    if (root.hasAttribute('data-poise-menu-motion-ready')) return;
+    root.setAttribute('data-poise-menu-motion-ready', '');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+    let pending = null;
+    const cancel = () => {
+      if (!pending) return;
+      clearTimeout(pending.timer);
+      pending.button.removeAttribute('data-poise-menu-gesture');
+      pending = null;
+    };
+    document.addEventListener('click', (event) => {
+      const button = event.target.closest?.('.vq-header__menu-btn[data-vq-drawer-open="vq-menu-drawer"]');
+      if (!button || !event.isTrusted || event.defaultPrevented || reduce.matches || button.getAttribute('aria-expanded') === 'true') return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (pending) return;
+      button.setAttribute('data-poise-menu-gesture', '');
+      pending = {button, timer: setTimeout(() => {
+        pending = null;
+        if (button.isConnected && !button.disabled && button.getAttribute('aria-expanded') !== 'true') button.click();
+        button.removeAttribute('data-poise-menu-gesture');
+      }, 128)};
+    }, true);
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape') cancel(); }, true);
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "class": "vq-header-section",
+  "max_blocks": 2,
+  "enabled_on": {
+    "groups": ["header"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "default": "main-menu",
+      "label": "t:sections.header.settings.menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_mega_menu",
+      "default": true,
+      "label": "t:sections.header.settings.enable_mega_menu.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "sticky_header",
+      "default": true,
+      "label": "t:sections.header.settings.sticky_header.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_search",
+      "default": true,
+      "label": "t:sections.header.settings.enable_search.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_localization",
+      "default": true,
+      "label": "t:sections.header.settings.enable_localization.label"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "mega_promo",
+      "name": "t:sections.header.blocks.mega_promo.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "promo_1_image",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_1_image.label"
+        },
+        {
+          "type": "text",
+          "id": "promo_1_eyebrow",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_1_eyebrow.label"
+        },
+        {
+          "type": "text",
+          "id": "promo_1_heading",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_1_heading.label"
+        },
+        {
+          "type": "url",
+          "id": "promo_1_link",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_1_link.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "promo_2_image",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_2_image.label"
+        },
+        {
+          "type": "text",
+          "id": "promo_2_eyebrow",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_2_eyebrow.label"
+        },
+        {
+          "type": "text",
+          "id": "promo_2_heading",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_2_heading.label"
+        },
+        {
+          "type": "url",
+          "id": "promo_2_link",
+          "label": "t:sections.header.blocks.mega_promo.settings.promo_2_link.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

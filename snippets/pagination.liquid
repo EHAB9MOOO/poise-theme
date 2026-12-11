@@ -1,0 +1,57 @@
+{%- if paginate.parts.size > 0 -%}
+  <nav class="vq-pagination" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+    <ul class="vq-pagination__list" role="list">
+      {%- if paginate.previous -%}
+        <li>
+          <a
+            href="{{ paginate.previous.url }}"
+            class="vq-pagination__item vq-pagination__item--nav"
+            aria-label="{{ 'general.pagination.previous' | t }}"
+          >
+            {%- render 'icon', name: 'arrow-left', size: 16 -%}
+            <span>{{ 'general.pagination.previous' | t }}</span>
+          </a>
+        </li>
+      {%- endif -%}
+
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a
+              href="{{ part.url }}"
+              class="vq-pagination__item"
+              aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+            >
+              {{ part.title }}
+            </a>
+          {%- else -%}
+            {%- if part.title == paginate.current_page -%}
+              <span
+                class="vq-pagination__item vq-pagination__item--current"
+                aria-current="page"
+                aria-label="{{ 'general.pagination.page' | t: number: part.title }}"
+              >
+                {{ part.title }}
+              </span>
+            {%- else -%}
+              <span class="vq-pagination__item vq-pagination__item--gap">{{ part.title }}</span>
+            {%- endif -%}
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+
+      {%- if paginate.next -%}
+        <li>
+          <a
+            href="{{ paginate.next.url }}"
+            class="vq-pagination__item vq-pagination__item--nav"
+            aria-label="{{ 'general.pagination.next' | t }}"
+          >
+            <span>{{ 'general.pagination.next' | t }}</span>
+            {%- render 'icon', name: 'arrow-right', size: 16 -%}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

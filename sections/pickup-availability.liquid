@@ -1,0 +1,80 @@
+{%- assign pick_up_availabilities = product_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+
+{%- if pick_up_availabilities.size > 0 -%}
+  <div class="vq-pickup">
+    {%- assign closest_location = pick_up_availabilities.first -%}
+    <div class="vq-pickup__summary">
+      {%- if closest_location.available -%}
+        <span class="vq-pickup__status vq-pickup__status--available">
+          {%- render 'icon', name: 'check', size: 15 -%}
+          <span>{{ 'products.product.pickup_availability.pick_up_available_at_html' | t: location_name: closest_location.location.name }}</span>
+        </span>
+        <p class="vq-pickup__time">{{ closest_location.pick_up_time }}</p>
+      {%- else -%}
+        <span class="vq-pickup__status">
+          {{ 'products.product.pickup_availability.pick_up_unavailable_at_html' | t: location_name: closest_location.location.name }}
+        </span>
+      {%- endif -%}
+
+      <button
+        type="button"
+        class="vq-pickup__btn"
+        data-vq-drawer-open="vq-pickup-drawer"
+      >
+        {%- if pick_up_availabilities.size == 1 -%}
+          {{ 'products.product.pickup_availability.view_store_info' | t }}
+        {%- else -%}
+          {{ 'products.product.pickup_availability.check_other_stores' | t }}
+        {%- endif -%}
+      </button>
+    </div>
+
+    <div
+      id="vq-pickup-drawer"
+      class="vq-drawer vq-drawer--end"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="vq-pickup-drawer-title"
+      hidden
+    >
+      <div class="vq-drawer__backdrop" data-vq-drawer-close></div>
+      <div class="vq-drawer__panel color-scheme-2">
+        <div class="vq-drawer__header">
+          <div>
+            <h2 id="vq-pickup-drawer-title" class="vq-drawer__title">{{ product_variant.product.title | escape }}</h2>
+            {%- unless product_variant.product.has_only_default_variant -%}
+              <p class="vq-pickup__variant">{{ product_variant.title | escape }}</p>
+            {%- endunless -%}
+          </div>
+          <button type="button" class="vq-icon-btn" data-vq-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+            {%- render 'icon', name: 'close', size: 20 -%}
+          </button>
+        </div>
+
+        <div class="vq-drawer__body">
+          <ul class="vq-pickup__list" role="list">
+            {%- for availability in pick_up_availabilities -%}
+              <li class="vq-pickup__item">
+                <h3>{{ availability.location.name | escape }}</h3>
+                <p>
+                  {%- if availability.available -%}
+                    {{ 'products.product.pickup_availability.pick_up_available' | t }}, {{ availability.pick_up_time | downcase }}
+                  {%- else -%}
+                    {{ 'products.product.pickup_availability.pick_up_unavailable' | t }}
+                  {%- endif -%}
+                </p>
+                {%- assign address = availability.location.address -%}
+                <address class="vq-pickup__address">
+                  {{ address | format_address }}
+                  {%- if address.phone.size > 0 -%}
+                    <p>{{ address.phone }}</p>
+                  {%- endif -%}
+                </address>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+{%- endif -%}

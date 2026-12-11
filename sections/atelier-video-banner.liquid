@@ -1,0 +1,166 @@
+{%- if section.settings.enable_section != false -%}
+{{ 'section-atelier-editorial.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign reel_kicker = section.settings.kicker
+  if reel_kicker == blank
+    assign reel_kicker = 'sections.atelier_video.default_kicker' | t
+  endif
+  assign reel_heading = section.settings.heading
+  if reel_heading == blank
+    assign reel_heading = 'sections.atelier_video.default_heading' | t | replace: '&amp;', '&'
+  endif
+  assign reel_sub = section.settings.subheading
+  if reel_sub == blank
+    assign reel_sub = 'sections.atelier_video.default_subheading' | t
+  endif
+  assign reel_cta = section.settings.button_label
+  if reel_cta == blank
+    assign reel_cta = 'sections.atelier_video.default_cta' | t
+  endif
+  assign reel_url = section.settings.button_link
+  if reel_url == blank
+    assign reel_url = routes.all_products_collection_url
+  endif
+  assign poster_img = section.settings.cover_image
+  if poster_img == blank and collections['all'].products.size > 0
+    assign poster_img = collections['all'].products.first.featured_media
+  endif
+-%}
+
+<section class="vq-reel-section color-{{ section.settings.color_scheme }}" data-vq-slot="video" aria-label="{{ reel_heading | escape }}">
+  <atelier-film-reel class="vq-reel">
+    <div class="vq-reel__bar">
+      <span class="vq-reel__code">REEL 01 // ATELIER CAMPAIGN</span>
+      <button
+        type="button"
+        class="vq-reel__pause"
+        data-reel-toggle
+        aria-pressed="true"
+        aria-label="{{ 'accessibility.pause_autoplay' | t }}"
+        data-pause-label="{{ 'accessibility.pause_autoplay' | t | escape }}"
+        data-resume-label="{{ 'accessibility.resume_autoplay' | t | escape }}"
+      >
+        &#8545;
+      </button>
+    </div>
+
+    <div class="vq-reel__stage">
+      <div class="vq-reel__media">
+        {%- if section.settings.video != blank -%}
+          {{
+            section.settings.video
+            | video_tag:
+              autoplay: true,
+              loop: true,
+              muted: true,
+              controls: false,
+              playsinline: true,
+              image_size: '1600x',
+              class: 'vq-reel__video'
+          }}
+        {%- elsif poster_img != blank -%}
+          {{
+            poster_img
+            | image_url: width: 1600
+            | image_tag:
+              widths: '640, 1080, 1600',
+              sizes: '100vw',
+              width: 1400,
+              height: 900,
+              loading: 'lazy',
+              decoding: 'async',
+              class: 'vq-reel__poster',
+              alt: reel_heading | escape
+          }}
+        {%- else -%}
+          {{ 'lifestyle-1' | placeholder_svg_tag: 'vq-placeholder-svg vq-reel__poster' }}
+        {%- endif -%}
+      </div>
+      <div class="vq-reel__scrim" aria-hidden="true"></div>
+
+      <div class="vq-container vq-reel__overlay">
+        <div class="vq-reel__content">
+          <p class="vq-reel__kicker" dir="auto">{{ reel_kicker | escape }}</p>
+          <h2 class="vq-section__title vq-reel__title" dir="auto">{{ reel_heading | escape }}</h2>
+          {%- if reel_sub != blank -%}
+            <p class="vq-reel__sub" dir="auto">{{ reel_sub | escape }}</p>
+          {%- endif -%}
+          <div class="vq-reel__actions">
+            <a href="{{ reel_url }}" class="vq-btn vq-btn--primary">
+              <span>{{ reel_cta | escape }}</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </atelier-film-reel>
+</section>
+
+<script src="{{ 'section-atelier-editorial.js' | asset_url }}" defer></script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.atelier_video.name",
+  "tag": "div",
+  "class": "section-atelier-video",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.atelier_video.settings.video.label"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:sections.atelier_video.settings.cover_image.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.atelier_video.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.atelier_video.settings.heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "t:sections.atelier_video.settings.subheading.label"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.atelier_video.settings.button_label.label"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.atelier_video.settings.button_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.atelier_video.presets.name"
+    }
+  ]
+}
+{% endschema %}

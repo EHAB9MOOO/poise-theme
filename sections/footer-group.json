@@ -1,0 +1,82 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "name": "t:sections.footer_group.name",
+  "type": "footer",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand-info": {
+          "type": "brand_info",
+          "settings": {
+            "heading": "The Atelier",
+            "description": "<p>Ready-to-wear apparel, tailored outerwear, sculptural footwear, and leather goods crafted in limited seasonal capsules.</p>",
+            "contact_email": "clientcare@poise-atelier.com"
+          }
+        },
+        "nav-1": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Collections",
+            "menu": "footer"
+          }
+        },
+        "nav-2": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Client Desk",
+            "menu": ""
+          }
+        },
+        "nav-3": {
+          "type": "link_list",
+          "settings": {
+            "heading": "Policies",
+            "menu": ""
+          }
+        }
+      },
+      "block_order": [
+        "brand-info",
+        "nav-1",
+        "nav-2",
+        "nav-3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3",
+        "show_column_headings": true,
+        "show_newsletter": true,
+        "newsletter_kicker": "",
+        "newsletter_heading": "",
+        "newsletter_description": "",
+        "show_social": true,
+        "show_instagram": true,
+        "show_tiktok": true,
+        "show_facebook": true,
+        "show_pinterest": true,
+        "show_youtube": true,
+        "show_x": true,
+        "contact_label": "",
+        "contact_url": "",
+        "show_pillars": false,
+        "show_monument": false,
+        "monument_subtext": "HAUTE PRET-A-PORTER · ATELIER & STUDIO",
+        "show_localization": true,
+        "show_policies": true,
+        "show_payment_icons": true,
+        "show_back_to_top": true
+      }
+    }
+  },
+  "order": [
+    "footer"
+  ]
+}

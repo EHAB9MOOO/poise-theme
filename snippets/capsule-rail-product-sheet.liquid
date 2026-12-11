@@ -1,0 +1,53 @@
+<dialog class="rail-detail rail-detail--sheet" data-rail-detail aria-labelledby="RailDetailTitle-{{ rail_panel_id }}">
+  <div class="rail-sheet-panel" data-rail-sheet-panel>
+    <div class="rail-sheet-head">
+      <p class="detail-kicker" data-rail-detail-number>01 / 06</p>
+      <button
+        type="button"
+        class="detail-close"
+        data-rail-detail-close
+        aria-label="{{ 'accessibility.close' | t }}"
+      >
+        {{ 'accessibility.close' | t }} <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-image">
+        <img data-rail-detail-image alt="" width="800" height="1000">
+      </div>
+
+      <div class="detail-info">
+        <h2 id="RailDetailTitle-{{ rail_panel_id }}" data-rail-detail-title></h2>
+        <div class="detail-price-wrap">
+          <p class="detail-price" data-rail-detail-price></p>
+          <s class="detail-compare" data-rail-detail-compare hidden></s>
+        </div>
+
+        <div class="view-tabs" role="tablist" aria-label="{{ 'sections.capsule_rail.product_view' | t }}">
+          <button type="button" data-rail-front-tab role="tab" aria-selected="true">
+            {{ 'sections.capsule_rail.view_front' | t }}
+          </button>
+          <button type="button" data-rail-back-tab role="tab" aria-selected="false">
+            {{ 'sections.capsule_rail.view_back' | t }}
+          </button>
+        </div>
+
+        <p class="size-label">{{ 'products.product.size' | t }}</p>
+        <div class="size-row" role="group" aria-label="{{ 'products.product.select_size' | t }}" data-rail-sizes></div>
+
+        <button type="button" class="add-to-bag-btn" data-rail-add>
+          {{ 'products.product.add_to_cart' | t }}
+        </button>
+        <p class="detail-error" role="alert" data-rail-error></p>
+
+        <div class="detail-meta">
+          <span data-rail-detail-type></span>
+          <a href="#" class="detail-product-link" data-rail-product-link>
+            {{ 'products.product.view_full_details' | t }}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>

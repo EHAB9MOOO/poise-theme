@@ -1,0 +1,151 @@
+{{ 'section-collection.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign is_atelier_catalog = false
+  assign catalog_title = collection.title
+  assign catalog_label = ''
+  assign catalog_note = ''
+  if request.page_type == 'collection' and collection.handle == 'all'
+    assign is_atelier_catalog = true
+    case request.locale.iso_code
+      when 'en'
+        assign catalog_title = 'The Atelier Archive'
+        assign catalog_label = 'Catalogue'
+        assign catalog_note = 'Ready-to-wear, sculptural footwear, and leather goods.'
+      when 'ar'
+        assign catalog_title = 'أرشيف الأتيليه'
+        assign catalog_label = 'الكتالوج'
+        assign catalog_note = 'أزياء جاهزة، أحذية بتصاميم نحتية، وقطع جلدية.'
+    endcase
+  endif
+-%}
+
+{%- if is_atelier_catalog -%}
+  {% style %}
+    .vq-col-banner--catalog { padding-block: clamp(16px, 2vw, 28px) clamp(18px, 2vw, 28px); }
+    .vq-col-banner--catalog .vq-breadcrumbs { margin-block-end: .7rem; }
+    .vq-col-banner--catalog .vq-col-banner__inner { grid-template-columns: minmax(0, 1fr); gap: .75rem; }
+    .vq-col-banner--catalog .vq-col-banner__inner:has(.vq-col-banner__media) { grid-template-columns: 1.2fr .8fr; }
+    .vq-col-banner--catalog .vq-col-banner__copy:not(:has(.vq-col-banner__desc)) {
+      display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; row-gap: .2rem;
+    }
+    .vq-col-banner--catalog .vq-col-banner__edition {
+      grid-column: 1 / -1; display: flex; align-items: center; gap: .5rem;
+      margin: 0 0 .32rem; color: var(--color-muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    .vq-col-banner--catalog .vq-col-banner__edition::before {
+      content: ''; display: block; inline-size: 19px; border-block-start: 1px solid currentColor;
+    }
+    .vq-col-banner--catalog .vq-col-banner__title { font-size: clamp(2rem, 3.75vw, 3.4rem); margin: 0; line-height: 1.08; }
+    .vq-col-banner--catalog .vq-col-banner__note {
+      margin: .18rem 0 0; max-inline-size: 56ch; color: var(--color-muted); font-size: .91rem; line-height: 1.45;
+    }
+    [dir="rtl"] .vq-col-banner--catalog .vq-col-banner__edition { letter-spacing: 0; }
+    #ProductGridContainer.vq-section { padding-block-start: clamp(16px, 2.2vw, 30px); }
+    #ProductGridContainer .vq-facets, #ProductGridContainer .vq-density-bar { margin-block-end: .85rem; }
+    #ProductGridContainer .vq-facets__toolbar { gap: .65rem; padding-block-end: .65rem; }
+    #ProductGridContainer #product-grid > .vq-card:not(:has(.vq-card__vendor:only-child)) .vq-card__vendor { display: none; }
+    @media (max-width: 749px) {
+      .vq-col-banner--catalog { padding-block: 12px 14px; }
+      .vq-col-banner--catalog .vq-breadcrumbs { margin-block-end: .43rem; }
+      #ProductGridContainer.vq-section { padding-block-start: 12px; }
+      #ProductGridContainer .vq-facets { margin-block-end: .55rem; }
+      #ProductGridContainer .vq-facets__toolbar { gap: .35rem; padding-block-end: .45rem; }
+      .vq-col-banner--catalog .vq-col-banner__copy:not(:has(.vq-col-banner__desc)),
+      .vq-col-banner--catalog .vq-col-banner__inner:has(.vq-col-banner__media) { grid-template-columns: minmax(0, 1fr); }
+      .vq-col-banner--catalog .vq-col-banner__note { margin-block-start: .28rem; font-size: .85rem; }
+      .vq-col-banner--catalog .vq-col-banner__title { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+    }
+
+    @media (min-width: 821px) {
+      #ProductGridContainer > .vq-container:has(> .vq-facets):has(> .vq-density-bar) {
+        display: grid; grid-template-columns: minmax(0, 1fr) auto;
+        column-gap: clamp(12px, 2vw, 26px); row-gap: .85rem; align-items: start;
+      }
+      #ProductGridContainer > .vq-container:has(> .vq-facets):has(> .vq-density-bar) > :not(.vq-facets, .vq-density-bar) {
+        grid-column: 1 / -1;
+      }
+      #ProductGridContainer > .vq-container:has(> .vq-density-bar) > :is(.vq-facets, .vq-density-bar) { margin-block-end: 0; }
+      #ProductGridContainer > .vq-container:has(> .vq-density-bar) .vq-facets__toolbar { border-block-end: 0; padding-block-end: 0; }
+      #ProductGridContainer > .vq-container:has(> .vq-density-bar) #product-grid {
+        border-block-start: 1px solid var(--color-border, #ddd6cb); padding-block-start: .85rem;
+      }
+    }
+    @media (max-width: 480px) {
+      #ProductGridContainer .vq-facets__toolbar {
+        display: grid; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+        grid-template-areas: 'filter sort' 'count sort'; column-gap: .7rem; row-gap: .3rem;
+      }
+      #ProductGridContainer .vq-facets__toolbar-start { display: contents; }
+      #ProductGridContainer .vq-facets__toggle { grid-area: filter; justify-self: start; padding-inline: .65rem; }
+      #ProductGridContainer .vq-facets__result-count { grid-area: count; }
+      #ProductGridContainer .vq-facets__sort-form { grid-area: sort; align-self: start; min-inline-size: 0; }
+      #ProductGridContainer .vq-facets__sort-label {
+        position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden;
+        clip-path: inset(50%); white-space: nowrap;
+      }
+      #ProductGridContainer .vq-facets__sort-form .vq-select-wrap { inline-size: 100%; min-inline-size: 0; }
+      #ProductGridContainer .vq-facets__sort-select { flex: 1 1 0; min-inline-size: 0; text-overflow: ellipsis; padding-inline: .65rem; }
+    }
+  {% endstyle %}
+{%- endif -%}
+
+<section class="vq-col-banner{% if is_atelier_catalog %} vq-col-banner--catalog{% endif %} color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    {%- render 'breadcrumbs' -%}
+    <div class="vq-col-banner__inner">
+      <div class="vq-col-banner__copy">
+        {%- if catalog_label != blank -%}
+          <p class="vq-col-banner__edition">{{ shop.name | escape }} / {{ catalog_label | escape }}</p>
+        {%- endif -%}
+        <h1 class="vq-col-banner__title">{{ catalog_title | escape }}</h1>
+        {%- if section.settings.show_description and collection.description == blank and catalog_note != blank -%}
+          <p class="vq-col-banner__note">{{ catalog_note | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.show_description and collection.description != blank -%}
+          <div class="vq-col-banner__desc vq-rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.show_image and collection.image -%}
+        <div class="vq-col-banner__media">
+          {{
+            collection.image
+            | image_url: width: 960
+            | image_tag:
+              widths: '400, 720, 960',
+              sizes: '(min-width: 900px) 40vw, 100vw',
+              loading: 'eager',
+              fetchpriority: 'high',
+              alt: collection.image.alt | default: collection.title | escape
+          }}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_collection_banner.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "default": true,
+      "label": "t:sections.main_collection_banner.settings.show_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image",
+      "default": true,
+      "label": "t:sections.main_collection_banner.settings.show_image.label"
+    }
+  ]
+}
+{% endschema %}

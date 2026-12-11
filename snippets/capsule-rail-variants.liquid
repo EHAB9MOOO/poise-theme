@@ -1,0 +1,11 @@
+[
+{%- for v in product.variants -%}
+    {
+      "id": {{ v.id }},
+      "title": {{ v.title | json }},
+      "available": {{ v.available | json }},
+      "priceFormatted": {%- if settings.currency_code_enabled -%}{{ v.price | money_with_currency | json }}{%- else -%}{{ v.price | money | json }}{%- endif -%},
+      "compareAtFormatted": {%- if v.compare_at_price > v.price -%}{%- if settings.currency_code_enabled -%}{{ v.compare_at_price | money_with_currency | json }}{%- else -%}{{ v.compare_at_price | money | json }}{%- endif -%}{%- else -%}null{%- endif -%}
+    }{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]

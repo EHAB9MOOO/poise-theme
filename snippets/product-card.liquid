@@ -1,0 +1,179 @@
+{%- comment -%}
+  Editorial product card with secondary hover image, status badges, color swatch preview, and Quick Add.
+  Parameters:
+    - card_product: Shopify product object
+    - show_vendor: Boolean
+    - show_quick_add: Boolean
+    - lazy_load: Boolean (default true)
+{%- endcomment -%}
+{%- liquid
+  assign lazy = true
+  if lazy_load == false
+    assign lazy = false
+  endif
+  assign current_variant = card_product.selected_or_first_available_variant
+  assign card_disp_title = card_product.title
+  if settings.brand_name != blank
+    assign pc_brand_prefix = settings.brand_name | append: ' '
+    assign card_disp_title = card_disp_title | replace: 'VELTRIQ ', pc_brand_prefix
+  endif
+-%}
+
+{%- if card_product and card_product != empty -%}
+  <article class="vq-card" data-vq-product-card>
+    <div class="vq-card__media">
+      <a href="{{ card_product.url }}" class="vq-card__media-link" tabindex="-1" aria-hidden="true">
+        {%- if card_product.featured_media -%}
+          {%- if lazy -%}
+            {{
+              card_product.featured_media
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                decoding: 'async',
+                widths: '360, 540, 720, 900',
+                sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw',
+                class: 'vq-card__img vq-card__img--primary',
+                alt: card_product.featured_media.alt | default: card_product.title | escape
+            }}
+          {%- else -%}
+            {{
+              card_product.featured_media
+              | image_url: width: 900
+              | image_tag:
+                loading: 'eager',
+                fetchpriority: 'high',
+                widths: '360, 540, 720, 900',
+                sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw',
+                class: 'vq-card__img vq-card__img--primary',
+                alt: card_product.featured_media.alt | default: card_product.title | escape
+            }}
+          {%- endif -%}
+
+          {%- if card_product.media[1] != null -%}
+            {{
+              card_product.media[1]
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                decoding: 'async',
+                widths: '360, 540, 720, 900',
+                sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw',
+                class: 'vq-card__img vq-card__img--secondary',
+                alt: ''
+            }}
+          {%- endif -%}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'vq-card__placeholder' }}
+        {%- endif -%}
+      </a>
+
+      <div class="vq-card__badges">
+        {%- unless card_product.available -%}
+          <span class="vq-badge vq-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+        {%- elsif card_product.compare_at_price > card_product.price -%}
+          <span class="vq-badge vq-badge--sale">{{ 'products.product.on_sale' | t }}</span>
+        {%- endunless -%}
+      </div>
+
+    </div>
+
+    <div class="vq-card__info">
+      <div class="vq-card__meta-line">
+        {%- if show_vendor and card_product.vendor != blank -%}
+          <p class="vq-card__vendor">{%- render 'brand-vendor', vendor: card_product.vendor -%}</p>
+        {%- endif -%}
+        {%- if card_product.type != blank -%}
+          <span class="vq-card__type">{{ card_product.type | escape }}</span>
+        {%- endif -%}
+      </div>
+      <h3 class="vq-card__title">
+        <a href="{{ card_product.url }}" class="vq-card__link">
+          {{ card_disp_title | escape }}
+        </a>
+      </h3>
+      {%- render 'price', product: card_product, use_variant: false, show_badges: false -%}
+
+      {%- liquid
+        assign color_triggers = 'color,colour,اللون,couleur,colore,farbe' | split: ','
+        assign color_option = null
+        for opt in card_product.options_with_values
+          assign opt_name_lc = opt.name | downcase | strip
+          if color_triggers contains opt_name_lc or opt.values.first.swatch.color != blank or opt.values.first.swatch.image != blank
+            assign color_option = opt
+            break
+          endif
+        endfor
+      -%}
+      {%- if color_option and color_option.values.size > 0 -%}
+        <div class="vq-card__swatches" aria-label="{{ color_option.name | escape }}">
+          {%- for val in color_option.values limit: 5 -%}
+            {%- liquid
+              assign swatch_media = null
+              for v in card_product.variants
+                if v.options contains val and v.featured_media != blank
+                  assign swatch_media = v.featured_media
+                  break
+                endif
+              endfor
+              if swatch_media == blank and card_product.media[forloop.index0] != blank
+                assign swatch_media = card_product.media[forloop.index0]
+              endif
+              if swatch_media == blank
+                assign swatch_media = card_product.featured_media
+              endif
+            -%}
+            <button
+              type="button"
+              class="vq-card__swatch-btn{% if forloop.first %} is-active{% endif %}"
+              data-vq-card-swatch
+              {% if swatch_media != blank %}data-swatch-src="{{ swatch_media | image_url: width: 900 }}"{% endif %}
+              aria-label="{{ color_option.name | escape }}: {{ val | escape }}"
+              title="{{ val | escape }}"
+            >
+              {%- render 'swatch', swatch: val.swatch, label: val, size: 'sm' -%}
+            </button>
+          {%- endfor -%}
+          {%- if color_option.values.size > 5 -%}
+            <span class="vq-card__swatch-more">+{{ color_option.values.size | minus: 5 }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if show_quick_add and card_product.available -%}
+        <div class="vq-card__quick-action">
+          {%- if card_product.has_only_default_variant -%}
+            <button
+              type="button"
+              class="vq-card__quick-btn"
+              data-vq-quick-add="{{ current_variant.id }}"
+              aria-label="{{ 'products.product.add_to_cart_with_title' | t: title: card_product.title }}"
+            >
+              <span>{{ 'products.product.add_to_cart' | t }}</span>
+            </button>
+          {%- else -%}
+            <a
+              href="{{ card_product.url }}"
+              class="vq-card__quick-btn"
+              data-vq-quick-view="{{ card_product.url }}"
+            >
+              <span>{{ 'products.product.choose_options' | t }}</span>
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </article>
+{%- else -%}
+  <article class="vq-card vq-card--placeholder">
+    <div class="vq-card__media">
+      {{ 'product-1' | placeholder_svg_tag: 'vq-card__placeholder' }}
+    </div>
+    <div class="vq-card__info">
+      {%- assign fallback_vendor = settings.brand_name | default: shop.name -%}
+      <p class="vq-card__vendor">{{ fallback_vendor | escape }}</p>
+      <h3 class="vq-card__title">{{ 'onboarding.product_title' | t }}</h3>
+      <div class="vq-price"><div class="vq-price__row"><span class="vq-price__current">{{ 19900 | money }}</span></div></div>
+    </div>
+  </article>
+{%- endif -%}

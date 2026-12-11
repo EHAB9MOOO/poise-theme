@@ -1,0 +1,65 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section vq-customer color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    <div class="vq-auth">
+      <div class="vq-auth__header">
+        <h1 class="vq-auth__title">{{ 'customer.activate_account.title' | t }}</h1>
+        <p class="vq-auth__sub">{{ 'customer.activate_account.subtext' | t }}</p>
+      </div>
+
+      {%- form 'activate_customer_password', class: 'vq-auth__form' -%}
+        {%- if form.errors -%}
+          <div class="vq-form-alert" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+
+        <div class="vq-auth-field">
+          <label for="ActivatePassword" class="vq-auth-field__label">{{ 'customer.activate_account.password' | t }}</label>
+          <div class="vq-auth-field__pw">
+            <input id="ActivatePassword" class="vq-auth-field__input vq-auth-field__input--pw" type="password" name="customer[password]" autocomplete="new-password" minlength="5" required>
+            <button type="button" class="vq-pw-toggle" data-vq-pw-toggle="ActivatePassword" data-label-show="{{ 'customer.auth.show_password' | t }}" data-label-hide="{{ 'customer.auth.hide_password' | t }}" aria-label="{{ 'customer.auth.show_password' | t }}" aria-pressed="false">
+              <span class="vq-pw-toggle__eye">{%- render 'icon', name: 'eye', size: 18 -%}</span>
+              <span class="vq-pw-toggle__eye-off" hidden>{%- render 'icon', name: 'eye-off', size: 18 -%}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vq-auth-field">
+          <label for="ActivatePasswordConfirm" class="vq-auth-field__label">{{ 'customer.activate_account.password_confirm' | t }}</label>
+          <div class="vq-auth-field__pw">
+            <input id="ActivatePasswordConfirm" class="vq-auth-field__input vq-auth-field__input--pw" type="password" name="customer[password_confirmation]" autocomplete="new-password" minlength="5" required>
+            <button type="button" class="vq-pw-toggle" data-vq-pw-toggle="ActivatePasswordConfirm" data-label-show="{{ 'customer.auth.show_password' | t }}" data-label-hide="{{ 'customer.auth.hide_password' | t }}" aria-label="{{ 'customer.auth.show_password' | t }}" aria-pressed="false">
+              <span class="vq-pw-toggle__eye">{%- render 'icon', name: 'eye', size: 18 -%}</span>
+              <span class="vq-pw-toggle__eye-off" hidden>{%- render 'icon', name: 'eye-off', size: 18 -%}</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="vq-auth__actions">
+          <button type="submit" class="vq-btn vq-btn--primary vq-btn--full vq-auth-submit">
+            <span>{{ 'customer.activate_account.submit' | t }}</span>
+          </button>
+          <button type="submit" name="decline" class="vq-btn vq-btn--secondary vq-btn--full">
+            {{ 'customer.activate_account.cancel' | t }}
+          </button>
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'customer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_activate_account.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

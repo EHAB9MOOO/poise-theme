@@ -1,0 +1,158 @@
+{%- comment -%}
+  Bespoke thin-stroke architectural SVG icons for POISE by Kord Studio.
+  Usage: {% render 'icon', name: 'bag', size: 20 %}
+{%- endcomment -%}
+{%- assign s = size | default: 20 -%}
+{%- case name -%}
+  {%- when 'menu' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <line x1="2" y1="8" x2="22" y2="8"/>
+      <line x1="2" y1="16" x2="22" y2="16"/>
+    </svg>
+  {%- when 'close' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <line x1="5" y1="5" x2="19" y2="19"/>
+      <line x1="19" y1="5" x2="5" y2="19"/>
+    </svg>
+  {%- when 'bag' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+      <path d="M5 7h14l1 14H4L5 7z"/>
+      <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+    </svg>
+  {%- when 'search' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <circle cx="10.5" cy="10.5" r="6.5"/>
+      <line x1="15.5" y1="15.5" x2="21" y2="21"/>
+    </svg>
+  {%- when 'account' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/>
+    </svg>
+  {%- when 'globe' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9"/>
+      <ellipse cx="12" cy="12" rx="4" ry="9"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+    </svg>
+  {%- when 'arrow-right' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false" class="vq-icon-dir">
+      <line x1="4" y1="12" x2="19" y2="12"/>
+      <polyline points="13 6 19 12 13 18"/>
+    </svg>
+  {%- when 'arrow-left' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false" class="vq-icon-dir">
+      <line x1="20" y1="12" x2="5" y2="12"/>
+      <polyline points="11 6 5 12 11 18"/>
+    </svg>
+  {%- when 'arrow-up' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <line x1="12" y1="19" x2="12" y2="5"/>
+      <polyline points="6 11 12 5 18 11"/>
+    </svg>
+  {%- when 'chevron-down' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <polyline points="6 9 12 15 18 9"/>
+    </svg>
+  {%- when 'plus' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <line x1="12" y1="5" x2="12" y2="19"/>
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  {%- when 'minus' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <line x1="5" y1="12" x2="19" y2="12"/>
+    </svg>
+  {%- when 'check' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <polyline points="4 12 9 17 20 6"/>
+    </svg>
+  {%- when 'filter' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="6" y1="12" x2="18" y2="12"/>
+      <line x1="10" y1="18" x2="14" y2="18"/>
+    </svg>
+  {%- when 'share' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <path d="M12 3v12"/>
+      <polyline points="7 8 12 3 17 8"/>
+      <path d="M5 14v6h14v-6"/>
+    </svg>
+  {%- when 'trash' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <polyline points="3 6 5 6 21 6"/>
+      <path d="M8 6V4h8v2"/>
+      <path d="M19 6l-1 14H6L5 6"/>
+    </svg>
+  {%- when 'eye' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"/>
+      <circle cx="12" cy="12" r="3"/>
+    </svg>
+  {%- when 'try-on' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+      <path d="M12 6.5a2.25 2.25 0 1 1 2.25-2.25c0 1.4-1.2 2-2.25 2.95v1.55"/>
+      <path d="M3 17.5L12 11l9 6.5v1.5H3v-1.5z"/>
+    </svg>
+  {%- when 'eye-off' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <path d="M3 3l18 18"/>
+      <path d="M10.6 10.6a3 3 0 0 0 4.2 4.2"/>
+      <path d="M9.5 5.6A10.7 10.7 0 0 1 12 5.5c6.2 0 10 6.5 10 6.5a18.2 18.2 0 0 1-3.3 4"/>
+      <path d="M6.2 6.8A18 18 0 0 0 2 12s3.8 6.5 10 6.5a10.4 10.4 0 0 0 4-.8"/>
+    </svg>
+  {%- when 'arrow-up-right' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false" class="vq-icon-dir">
+      <line x1="7" y1="17" x2="17" y2="7"/>
+      <polyline points="9 7 17 7 17 15"/>
+    </svg>
+  {%- when 'instagram' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <rect x="3" y="3" width="18" height="18" rx="3"/>
+      <circle cx="12" cy="12" r="4.2"/>
+      <circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/>
+    </svg>
+  {%- when 'tiktok' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+      <path d="M14 4v11.2a3.8 3.8 0 1 1-3.2-3.75"/>
+      <path d="M14 4c.7 2.6 2.6 4.3 5 4.6"/>
+    </svg>
+  {%- when 'pinterest' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M10.2 19.5l1.6-6.8"/>
+      <path d="M9.6 10.8c0-2.1 1.6-3.5 3.6-3.5 2 0 3.3 1.3 3.3 3.2 0 2.3-1.2 4.1-2.9 4.1-.9 0-1.6-.5-1.8-1.2"/>
+    </svg>
+  {%- when 'youtube' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <rect x="2.5" y="5.5" width="19" height="13" rx="2"/>
+      <polygon points="10 9.2 15.5 12 10 14.8" fill="currentColor" stroke="none"/>
+    </svg>
+  {%- when 'x' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <path d="M4 4l16 16"/>
+      <path d="M20 4L4 20"/>
+    </svg>
+  {%- when 'facebook' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <path d="M14.5 21v-8h2.8l.4-3.2h-3.2V7.9c0-.95.3-1.6 1.65-1.6H18V3.4c-.55-.08-1.45-.15-2.5-.15-2.55 0-4.2 1.5-4.2 4.35v2.2H8.5V13h2.8v8"/>
+    </svg>
+  {%- when 'atelier-home' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+      <path d="M3.5 10.5L12 4l8.5 6.5V20h-17v-9.5z"/>
+      <path d="M9.5 20v-5.5h5V20"/>
+    </svg>
+  {%- when 'grid-archive' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="square" aria-hidden="true" focusable="false">
+      <rect x="3.5" y="3.5" width="7" height="7"/>
+      <rect x="13.5" y="3.5" width="7" height="7"/>
+      <rect x="3.5" y="13.5" width="7" height="7"/>
+      <rect x="13.5" y="13.5" width="7" height="7"/>
+    </svg>
+  {%- when 'hanger-looks' -%}
+    <svg width="{{ s }}" height="{{ s }}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" focusable="false">
+      <path d="M12 7.5a2.2 2.2 0 1 0-2.2-2.2"/>
+      <path d="M12 7.5v2.2L3 15.8v2.2h18v-2.2L12 9.7"/>
+    </svg>
+{%- endcase -%}

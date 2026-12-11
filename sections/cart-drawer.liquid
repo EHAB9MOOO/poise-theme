@@ -1,0 +1,247 @@
+{%- liquid
+  capture threshold_cents_str
+    render 'free-shipping-amount'
+  endcapture
+  assign threshold_cents = threshold_cents_str | strip | plus: 0
+  assign remaining = threshold_cents | minus: cart.total_price
+-%}
+
+<div
+  id="vq-cart-drawer"
+  class="vq-drawer vq-drawer--end"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="vq-cart-drawer-title"
+  data-vq-cart-drawer
+  hidden
+>
+  <div class="vq-drawer__backdrop" data-vq-drawer-close></div>
+  <div class="vq-drawer__panel color-scheme-2" id="vq-cart-drawer-inner">
+    <div class="vq-drawer__header">
+      <h2 id="vq-cart-drawer-title" class="vq-drawer__title">
+        {{ 'sections.cart.title' | t }}
+        <span class="vq-cart-drawer__count">({{ cart.item_count }})</span>
+      </h2>
+      <button type="button" class="vq-icon-btn" data-vq-drawer-close aria-label="{{ 'accessibility.close' | t }}">
+        {%- render 'icon', name: 'close', size: 20 -%}
+      </button>
+    </div>
+
+    {%- if threshold_cents > 0 and cart.item_count > 0 -%}
+      {%- assign pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+      {%- if pct > 100 -%}{%- assign pct = 100 -%}{%- endif -%}
+      <div class="vq-shipping-bar">
+        <p class="vq-shipping-bar__text">
+          {%- if remaining > 0 -%}
+            {%- if settings.currency_code_enabled -%}
+              {%- assign rem_money = remaining | money_with_currency -%}
+            {%- else -%}
+              {%- assign rem_money = remaining | money -%}
+            {%- endif -%}
+            {{ 'sections.cart.free_shipping_remaining_html' | t: amount: rem_money }}
+          {%- else -%}
+            {{ 'sections.cart.free_shipping_unlocked' | t }}
+          {%- endif -%}
+        </p>
+        <div class="vq-shipping-bar__track" aria-hidden="true">
+          <span class="vq-shipping-bar__fill" style="width: {{ pct }}%;"></span>
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="vq-cart-errors" role="alert" data-vq-cart-errors></div>
+
+    {%- if cart == empty -%}
+      <div class="vq-drawer__body vq-cart-empty">
+        {%- render 'icon', name: 'bag', size: 42 -%}
+        <p class="vq-cart-empty__title">{{ 'sections.cart.empty' | t }}</p>
+        <p class="vq-cart-empty__sub">{{ 'sections.cart.empty_sub' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="vq-btn vq-btn--primary" data-vq-drawer-close>
+          {{ 'general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="CartDrawer-Form" class="vq-cart-form">
+        <div class="vq-drawer__body vq-cart-items">
+          <ul class="vq-cart-list" role="list">
+            {%- for item in cart.items -%}
+              <li class="vq-cart-item" data-vq-cart-item data-line="{{ forloop.index }}">
+                <a href="{{ item.url }}" class="vq-cart-item__media" tabindex="-1" aria-hidden="true">
+                  {%- if item.image -%}
+                    {{
+                      item.image
+                      | image_url: width: 200
+                      | image_tag:
+                        loading: 'lazy',
+                        decoding: 'async',
+                        width: 80,
+                        height: 100,
+                        alt: item.image.alt | default: item.product.title | escape
+                    }}
+                  {%- else -%}
+                    {{ 'product-1' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+                  {%- endif -%}
+                </a>
+
+                <div class="vq-cart-item__details">
+                  {%- if settings.show_vendor and item.product.vendor != blank -%}
+                    <p class="vq-cart-item__vendor">{%- render 'brand-vendor', vendor: item.product.vendor -%}</p>
+                  {%- endif -%}
+                  <a href="{{ item.url }}" class="vq-cart-item__title">{{ item.product.title | escape }}</a>
+
+                  {%- unless item.product.has_only_default_variant -%}
+                    <p class="vq-cart-item__variant">{{ item.variant.title | escape }}</p>
+                  {%- endunless -%}
+
+                  {%- if item.properties.size > 0 -%}
+                    <dl class="vq-cart-item__props">
+                      {%- for property in item.properties -%}
+                        {%- assign prop_first = property.first | slice: 0 -%}
+                        {%- if property.last != blank and prop_first != '_' -%}
+                          <div class="vq-cart-item__prop">
+                            <dt>{{ property.first | escape }}:</dt>
+                            <dd>{{ property.last | escape }}</dd>
+                          </div>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </dl>
+                  {%- endif -%}
+
+                  {%- if item.selling_plan_allocation != null -%}
+                    <p class="vq-cart-item__selling-plan">{{ item.selling_plan_allocation.selling_plan.name | escape }}</p>
+                  {%- endif -%}
+
+                  {%- if item.line_level_discount_allocations.size > 0 -%}
+                    <ul class="vq-cart-item__discounts" role="list">
+                      {%- for discount in item.line_level_discount_allocations -%}
+                        <li>{{ discount.discount_application.title | escape }} (-{{ discount.amount | money }})</li>
+                      {%- endfor -%}
+                    </ul>
+                  {%- endif -%}
+
+                  <div class="vq-cart-item__controls">
+                    <div class="vq-qty">
+                      <button
+                        type="button"
+                        class="vq-qty__btn"
+                        data-vq-qty-change="{{ forloop.index }}"
+                        data-qty="{{ item.quantity | minus: 1 }}"
+                        aria-label="{{ 'products.product.quantity.decrease' | t: product: item.product.title }}"
+                      >
+                        {%- render 'icon', name: 'minus', size: 12 -%}
+                      </button>
+                      <span class="vq-qty__val" aria-live="polite">{{ item.quantity }}</span>
+                      <button
+                        type="button"
+                        class="vq-qty__btn"
+                        data-vq-qty-change="{{ forloop.index }}"
+                        data-qty="{{ item.quantity | plus: 1 }}"
+                        aria-label="{{ 'products.product.quantity.increase' | t: product: item.product.title }}"
+                      >
+                        {%- render 'icon', name: 'plus', size: 12 -%}
+                      </button>
+                    </div>
+
+                    <button
+                      type="button"
+                      class="vq-cart-item__remove"
+                      data-vq-qty-change="{{ forloop.index }}"
+                      data-qty="0"
+                      aria-label="{{ 'sections.cart.remove_title' | t: title: item.title }}"
+                    >
+                      {{ 'sections.cart.remove' | t }}
+                    </button>
+                  </div>
+                </div>
+
+                <div class="vq-cart-item__price">
+                  {%- if item.original_line_price != item.final_line_price -%}
+                    <s class="vq-price__compare">{{ item.original_line_price | money }}</s>
+                    <strong>{{ item.final_line_price | money }}</strong>
+                  {%- else -%}
+                    <strong>{{ item.final_line_price | money }}</strong>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          </ul>
+
+          {%- if settings.show_cart_note -%}
+            <details class="vq-cart-note">
+              <summary class="vq-cart-note__summary">
+                <span>{{ 'sections.cart.note' | t }}</span>
+                {%- render 'icon', name: 'chevron-down', size: 14 -%}
+              </summary>
+              <label for="CartDrawer-Note" class="vq-sr-only">{{ 'sections.cart.note' | t }}</label>
+              <textarea
+                id="CartDrawer-Note"
+                name="note"
+                class="vq-cart-note__input"
+                rows="3"
+                placeholder="{{ 'sections.cart.note_placeholder' | t }}"
+                data-vq-cart-note
+              >{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+        </div>
+
+        <div class="vq-drawer__footer vq-cart-footer">
+          {%- if cart.cart_level_discount_applications.size > 0 -%}
+            <ul class="vq-cart-discounts" role="list">
+              {%- for discount in cart.cart_level_discount_applications -%}
+                <li>
+                  <span>{{ discount.title | escape }}</span>
+                  <span>-{{ discount.total_allocated_amount | money }}</span>
+                </li>
+              {%- endfor -%}
+            </ul>
+          {%- endif -%}
+
+          <div class="vq-cart-subtotal">
+            <span>{{ 'sections.cart.estimated_total' | t }}</span>
+            <strong>
+              {%- if settings.currency_code_enabled -%}
+                {{ cart.total_price | money_with_currency }}
+              {%- else -%}
+                {{ cart.total_price | money }}
+              {%- endif -%}
+            </strong>
+          </div>
+
+          <p class="vq-cart-tax-note">
+            {%- if cart.taxes_included and shop.shipping_policy.body != blank -%}
+              {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t: link: shop.shipping_policy.url }}
+            {%- elsif cart.taxes_included -%}
+              {{ 'sections.cart.taxes_included_but_shipping_at_checkout' | t }}
+            {%- elsif shop.shipping_policy.body != blank -%}
+              {{ 'sections.cart.taxes_and_shipping_policy_at_checkout_html' | t: link: shop.shipping_policy.url }}
+            {%- else -%}
+              {{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}
+            {%- endif -%}
+          </p>
+
+          <button type="submit" name="checkout" class="vq-btn vq-btn--primary vq-btn--full">
+            {{ 'sections.cart.checkout' | t }}
+          </button>
+
+          {%- if settings.show_accelerated_checkout and additional_checkout_buttons -%}
+            <div class="vq-cart-dynamic-checkout">
+              {{ content_for_additional_checkout_buttons }}
+            </div>
+          {%- endif -%}
+
+          <a href="{{ routes.cart_url }}" class="vq-cart-view-link">
+            {{ 'sections.cart.view_cart' | t }}
+          </a>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+{% layout none %}
+<!doctype html>
+{%- liquid
+  assign rtl_locales = 'ar,he,fa,ur' | split: ','
+  assign is_rtl = false
+  if rtl_locales contains request.locale.iso_code
+    assign is_rtl = true
+  endif
+-%}
+<html lang="{{ request.locale.iso_code }}" dir="{% if is_rtl %}rtl{% else %}ltr{% endif %}">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <link rel="canonical" href="{{ canonical_url }}">
+    {%- assign formatted_initial_value = gift_card.initial_value | money_without_trailing_zeros | strip_html -%}
+    {%- assign gift_brand = settings.brand_name | default: shop.name -%}
+    <title>{{ 'gift_cards.issued.title' | t: value: formatted_initial_value, shop: gift_brand }}</title>
+    <meta name="description" content="{{ 'gift_cards.issued.subtext' | t }}">
+    {%- render 'css-variables' -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+    <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
+  </head>
+
+  <body class="vq-body color-scheme-1">
+    <main class="vq-section">
+      <div class="vq-container vq-empty-state">
+        {%- render 'brand-logo', context: 'page' -%}
+        <h1 class="vq-section__title">{{ 'gift_cards.issued.subtext' | t }}</h1>
+        <p class="vq-section__title">
+          {%- if settings.currency_code_enabled -%}
+            {{ gift_card.balance | money_with_currency }}
+          {%- else -%}
+            {{ gift_card.balance | money }}
+          {%- endif -%}
+        </p>
+
+        {%- if gift_card.enabled == false or gift_card.expired -%}
+          <p class="vq-badge vq-badge--soldout">{{ 'gift_cards.issued.expired' | t }}</p>
+        {%- endif -%}
+
+        <div class="vq-gift-card__code">
+          <input
+            type="text"
+            class="vq-input"
+            value="{{ gift_card.code | format_code }}"
+            aria-label="{{ 'gift_cards.issued.gift_card_code' | t }}"
+            readonly
+            data-vq-gift-code
+          >
+          <button type="button" class="vq-btn vq-btn--secondary" data-vq-copy-code>
+            {{ 'gift_cards.issued.copy_code' | t }}
+          </button>
+          <span role="status" aria-live="polite" data-vq-copy-status></span>
+        </div>
+
+        <div class="vq-gift-card__qr" data-identifier="{{ gift_card.qr_identifier }}"></div>
+
+        {%- if gift_card.pass_url -%}
+          <a href="{{ gift_card.pass_url }}">
+            <img
+              src="{{ 'gift-card/add-to-apple-wallet.svg' | shopify_asset_url }}"
+              width="120"
+              height="40"
+              alt="{{ 'gift_cards.issued.add_to_apple_wallet' | t }}"
+              loading="lazy"
+            >
+          </a>
+        {%- endif -%}
+
+        <div class="vq-cart-page__actions">
+          <a href="{{ shop.url }}" class="vq-btn vq-btn--primary" target="_blank" rel="noopener">
+            {{ 'gift_cards.issued.shop_link' | t }}
+          </a>
+          <button type="button" class="vq-btn vq-btn--secondary" onclick="window.print();">
+            {{ 'gift_cards.issued.print_gift_card' | t }}
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        const qrEl = document.querySelector('.vq-gift-card__qr');
+        if (qrEl && window.QRCode) {
+          new window.QRCode(qrEl, { text: qrEl.dataset.identifier, width: 120, height: 120 });
+        }
+        const btn = document.querySelector('[data-vq-copy-code]');
+        const input = document.querySelector('[data-vq-gift-code]');
+        const status = document.querySelector('[data-vq-copy-status]');
+        btn?.addEventListener('click', () => {
+          navigator.clipboard?.writeText(input.value).then(() => {
+            if (status) status.textContent = {{ 'gift_cards.issued.copy_code_success' | t | json }};
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

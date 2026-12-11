@@ -1,0 +1,23 @@
+{{ 'section-pages.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container vq-page-narrow">
+    {%- render 'breadcrumbs' -%}
+    <h1 class="vq-page-title">{{ page.title | escape }}</h1>
+    <div class="vq-rte">{{ page.content }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_page.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

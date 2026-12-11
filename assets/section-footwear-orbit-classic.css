@@ -1,0 +1,696 @@
+footwear-orbit-classic {
+  display: block;
+  position: relative;
+}
+
+footwear-orbit-classic .orbit-section {
+  position: relative;
+  min-height: 680px;
+  height: max(680px, min(1000px, calc(100svh - var(--header-height, 68px))));
+  overflow: hidden;
+  background: radial-gradient(ellipse at 65% 45%, #ffffff 0%, var(--color-background, #f7f6f2) 68%, #f0eee9 100%);
+  color: var(--color-foreground, #171716);
+  isolation: isolate;
+}
+
+[dir="rtl"] footwear-orbit-classic .orbit-section {
+  background: radial-gradient(ellipse at 35% 45%, #ffffff 0%, var(--color-background, #f7f6f2) 68%, #f0eee9 100%);
+}
+
+footwear-orbit-classic .orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  outline: none;
+  direction: ltr;
+}
+
+footwear-orbit-classic .orbit:focus-visible {
+  box-shadow: inset 0 0 0 2px #242424;
+}
+
+footwear-orbit-classic .orbit.dragging {
+  cursor: grabbing;
+}
+
+footwear-orbit-classic .orbit-items {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+footwear-orbit-classic .orbit-shoe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(24vw, 330px);
+  aspect-ratio: 1000 / 570;
+  padding: 0;
+  border: 0;
+  background: none;
+  will-change: transform, opacity;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+footwear-orbit-classic .orbit-shoe::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 11%;
+  top: 88%;
+  width: 78%;
+  height: 16%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(43, 39, 34, 0.31) 0%, rgba(43, 39, 34, 0.15) 38%, rgba(43, 39, 34, 0) 72%);
+  filter: blur(5px);
+  transform: scale(1);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.55s ease;
+  pointer-events: none;
+}
+
+footwear-orbit-classic .orbit-shoe img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 5px 5px rgba(36, 35, 34, 0.1));
+  transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.55s ease;
+  transform-origin: 50% 65%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  footwear-orbit-classic .orbit:not(.dragging) .orbit-shoe:hover img {
+    transform: translate3d(var(--hover-x, 0px), calc(-14px + var(--hover-y, 0px)), 0) rotate(var(--hover-rotate, -2deg)) scale(1.035);
+    filter: drop-shadow(0 7px 6px rgba(36, 35, 34, 0.12));
+  }
+
+  footwear-orbit-classic .orbit:not(.dragging) .orbit-shoe:hover::before {
+    transform: scale(1.12, 0.8);
+    opacity: 0.58;
+  }
+}
+
+footwear-orbit-classic .orbit-shoe:focus-visible {
+  outline: 2px solid #151515;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+footwear-orbit-classic .orbit.dragging .orbit-shoe {
+  pointer-events: none;
+}
+
+footwear-orbit-classic .orbit-info {
+  position: absolute;
+  z-index: 5;
+  top: 48px;
+  inset-inline-start: 5%;
+  max-width: 300px;
+  pointer-events: none;
+}
+
+footwear-orbit-classic .orbit-info > * {
+  pointer-events: auto;
+}
+
+footwear-orbit-classic .orbit-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted, #5b5853);
+  margin: 0 0 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+footwear-orbit-classic .orbit-info h1,
+footwear-orbit-classic .orbit-info h2 {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-size: clamp(1.38rem, 2.15vw, 1.9rem);
+  line-height: 1.14;
+  letter-spacing: 0.012em;
+  font-weight: 400;
+  margin: 0 0 12px;
+}
+
+footwear-orbit-classic .orbit-price {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0 0 18px;
+}
+
+footwear-orbit-classic .details-link {
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--color-foreground, #171716);
+  padding: 6px 0;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-foreground, #171716);
+  cursor: pointer;
+}
+
+footwear-orbit-classic .details-link span {
+  padding-inline-start: 8px;
+}
+
+footwear-orbit-classic .orbit-sizes-box {
+  position: absolute;
+  z-index: 4;
+  inset-inline-end: 5%;
+  bottom: 70px;
+  width: 268px;
+}
+
+footwear-orbit-classic .sizes-label {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-muted, #5b5853);
+  margin: 0 0 9px;
+}
+
+footwear-orbit-classic .size-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+footwear-orbit-classic .size-grid button {
+  border: 1px solid #c9c6c0;
+  background: rgba(255, 255, 255, 0.72);
+  color: #171716;
+  min-height: 44px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+footwear-orbit-classic .size-grid button[aria-pressed="true"] {
+  background: #171716;
+  color: #ffffff;
+  border-color: #171716;
+}
+
+footwear-orbit-classic .size-grid button:disabled {
+  opacity: 0.38;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+footwear-orbit-classic .orbit-quick-add {
+  margin-top: 10px;
+  width: 100%;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  background: #171716;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+footwear-orbit-classic .orbit-quick-add:disabled {
+  background: #9c9892;
+  cursor: not-allowed;
+}
+
+footwear-orbit-classic .orbit-nav {
+  position: absolute;
+  z-index: 5;
+  left: 50%;
+  bottom: 34px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  direction: ltr;
+}
+
+footwear-orbit-classic .nav-btn {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c9c6c0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  color: #171716;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+footwear-orbit-classic .nav-btn:hover {
+  background: #171716;
+  color: #ffffff;
+}
+
+footwear-orbit-classic .nav-center {
+  width: 200px;
+}
+
+footwear-orbit-classic .nav-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #5b5853;
+  font-variant-numeric: tabular-nums;
+}
+
+footwear-orbit-classic .track {
+  height: 3px;
+  background: #d2d0cc;
+  margin: 10px 0 7px;
+  overflow: hidden;
+}
+
+footwear-orbit-classic .track span {
+  display: block;
+  height: 100%;
+  background: #171716;
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+footwear-orbit-classic .hint {
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #5b5853;
+  margin: 0;
+}
+
+footwear-orbit-classic .hint:empty {
+  display: none;
+}
+
+footwear-orbit-classic .motion-btn {
+  border: 0;
+  background: transparent;
+  padding: 5px;
+  font-size: 12px;
+  color: #4a4844;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+footwear-orbit-classic dialog.orbit-dialog {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: #171716;
+  background: #f7f6f2;
+  overflow: auto;
+}
+
+footwear-orbit-classic dialog.orbit-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+footwear-orbit-classic .dialog-close {
+  position: absolute;
+  z-index: 3;
+  inset-inline-end: 32px;
+  top: 22px;
+  border: 0;
+  background: transparent;
+  padding: 12px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #171716;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+footwear-orbit-classic .dialog-close span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+footwear-orbit-classic .detail-grid {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(310px, 0.7fr);
+  align-items: center;
+  gap: 4vw;
+  padding: 70px 8vw;
+}
+
+footwear-orbit-classic .detail-visual {
+  height: min(62vh, 600px);
+  min-width: 0;
+  position: relative;
+}
+
+footwear-orbit-classic .detail-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 22px 18px rgba(0, 0, 0, 0.12));
+}
+
+footwear-orbit-classic .detail-info {
+  max-width: 360px;
+  width: 100%;
+}
+
+footwear-orbit-classic .detail-kicker {
+  font-size: 11px;
+  letter-spacing: 0.17em;
+  color: #5b5853;
+  margin: 0 0 12px;
+}
+
+footwear-orbit-classic .detail-title {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-size: clamp(1.38rem, 2vw, 1.84rem);
+  line-height: 1.16;
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  margin: 0 0 13px;
+}
+
+footwear-orbit-classic .detail-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 26px;
+}
+
+footwear-orbit-classic .detail-price {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+footwear-orbit-classic .detail-compare {
+  font-size: 14px;
+  color: #5b5853;
+}
+
+footwear-orbit-classic .detail-size-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #5b5853;
+  margin: 0 0 10px;
+}
+
+footwear-orbit-classic .detail-grid .size-grid {
+  margin-bottom: 18px;
+}
+
+footwear-orbit-classic .add-button {
+  width: 100%;
+  height: 48px;
+  border: 0;
+  border-radius: 40px;
+  color: #ffffff;
+  background: #161616;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+footwear-orbit-classic .add-button:disabled {
+  background: #9c9892;
+  cursor: not-allowed;
+}
+
+footwear-orbit-classic .orbit-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #b82b14;
+}
+
+footwear-orbit-classic .orbit-error:empty {
+  display: none;
+}
+
+footwear-orbit-classic .detail-footer-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 12px;
+  color: #171716;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+footwear-orbit-classic .detail-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 26px;
+  direction: ltr;
+}
+
+footwear-orbit-classic .detail-pagination button {
+  background: transparent;
+  border: 1px solid #c9c6c0;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+}
+
+footwear-orbit-classic .detail-pagination span {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: #5b5853;
+}
+
+@media (min-width: 1024px) and (max-width: 1199px) {
+  footwear-orbit-classic .orbit-sizes-box {
+    width: 244px;
+    bottom: 52px;
+  }
+}
+
+@media (max-width: 1023px) {
+  footwear-orbit-classic .orbit-section {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 0 32px;
+    gap: 14px;
+  }
+
+  footwear-orbit-classic .orbit-info {
+    order: 1;
+    position: static;
+    top: auto;
+    inset-inline-start: auto;
+    max-width: none;
+    padding: 0 20px;
+    pointer-events: auto;
+  }
+
+  footwear-orbit-classic .orbit {
+    order: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(260px, 44vw, 340px);
+    flex: 0 0 auto;
+  }
+
+  footwear-orbit-classic .orbit-shoe {
+    width: clamp(185px, 34vw, 260px);
+  }
+
+  footwear-orbit-classic .orbit-nav {
+    order: 3;
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    justify-content: center;
+    width: 100%;
+    padding: 0 20px;
+    gap: 10px;
+  }
+
+  footwear-orbit-classic .nav-center {
+    width: clamp(136px, 38vw, 200px);
+  }
+
+  footwear-orbit-classic .orbit-sizes-box {
+    order: 4;
+    position: static;
+    inset: auto;
+    width: calc(100% - 40px);
+    max-width: 420px;
+    margin: 2px auto 0;
+    padding: 14px;
+    border-radius: 10px;
+    background: rgba(var(--color-background-rgb, 247, 246, 242), 0.96);
+    border: 1px solid rgba(var(--color-foreground-rgb, 23, 23, 22), 0.1);
+  }
+}
+
+@media (max-width: 749px) {
+  footwear-orbit-classic .orbit {
+    height: clamp(250px, 64vw, 310px);
+  }
+
+  footwear-orbit-classic .orbit-shoe {
+    width: clamp(175px, 56vw, 240px);
+  }
+
+  footwear-orbit-classic .orbit-info h1,
+  footwear-orbit-classic .orbit-info h2 {
+    font-size: 1.32rem;
+    margin-bottom: 8px;
+  }
+
+  footwear-orbit-classic .orbit-nav {
+    gap: 6px;
+  }
+
+  footwear-orbit-classic .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 60px 22px 30px;
+    align-content: start;
+  }
+
+  footwear-orbit-classic .detail-visual {
+    height: min(39vh, 330px);
+  }
+
+  footwear-orbit-classic .detail-info {
+    max-width: none;
+  }
+
+  footwear-orbit-classic .detail-title {
+    font-size: 1.36rem;
+  }
+
+  footwear-orbit-classic .dialog-close {
+    top: 8px;
+    inset-inline-end: 12px;
+  }
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .orbit-section {
+  background: radial-gradient(ellipse at 65% 45%, #23211e 0%, #141312 68%, #0e0d0c 100%);
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"][dir="rtl"] footwear-orbit-classic .orbit-section {
+  background: radial-gradient(ellipse at 35% 45%, #23211e 0%, #141312 68%, #0e0d0c 100%);
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .size-grid button {
+  background: rgba(247, 245, 240, 0.08);
+  border-color: #5c5750;
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .size-grid button[aria-pressed="true"],
+html[data-color-mode="dark"] footwear-orbit-classic .orbit-quick-add,
+html[data-color-mode="dark"] footwear-orbit-classic .add-button {
+  background: #f7f5f0;
+  color: #11100f;
+  border-color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .orbit-quick-add:disabled,
+html[data-color-mode="dark"] footwear-orbit-classic .add-button:disabled {
+  background: #2e2c29;
+  color: #c7c1b8;
+  border: 1px solid #4a4640;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .nav-btn {
+  background: rgba(247, 245, 240, 0.08);
+  border-color: #5c5750;
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .nav-btn:hover {
+  background: #f7f5f0;
+  color: #11100f;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .nav-meta,
+html[data-color-mode="dark"] footwear-orbit-classic .hint,
+html[data-color-mode="dark"] footwear-orbit-classic .detail-kicker,
+html[data-color-mode="dark"] footwear-orbit-classic .detail-size-label,
+html[data-color-mode="dark"] footwear-orbit-classic .detail-pagination,
+html[data-color-mode="dark"] footwear-orbit-classic .detail-pagination span {
+  color: #aca69e;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .track {
+  background: rgba(247, 245, 240, 0.22);
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .track span {
+  background: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic dialog.orbit-dialog {
+  background: #171614;
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .dialog-close,
+html[data-color-mode="dark"] footwear-orbit-classic .detail-footer-link {
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .detail-pagination button {
+  border-color: #5c5750;
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] footwear-orbit-classic .orbit-error {
+  color: #e08274;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  footwear-orbit-classic *,
+  footwear-orbit-classic *::before,
+  footwear-orbit-classic *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  footwear-orbit-classic .orbit .orbit-shoe:hover img {
+    transform: none !important;
+  }
+
+  footwear-orbit-classic .orbit .orbit-shoe:hover::before {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

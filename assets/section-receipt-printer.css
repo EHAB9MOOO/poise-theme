@@ -1,0 +1,487 @@
+/* POISE Receipt Printer — section styles.
+   Every class is prefixed `pp-` so nothing leaks into the rest of the theme.
+   Dark mode follows the POISE color-mode toggle (html[data-color-mode="dark"])
+   and the system preference as a fallback. */
+
+.pp-section {
+  padding-block: 2rem;
+}
+
+.pp-section-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: 1rem;
+}
+
+.pp-empty {
+  max-width: 24rem;
+  padding: 2rem 1.5rem;
+  border: 1px dashed rgba(27, 22, 21, 0.3);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+.pp-empty-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #7a1f28;
+  font-weight: 600;
+}
+
+.pp-root {
+  --pp-ivory: #faf7f2;
+  --pp-cream: #f5f0e8;
+  --pp-ink: #1b1615;
+  --pp-wine: #7a1f28;
+  --pp-wine-soft: #e8998d;
+  --pp-ember: #b82b14;
+  --pp-machine: #261417;
+  --pp-machine-edge: #3a2023;
+  --pp-paper: #fdfbf7;
+  --pp-radius: 1.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 24rem;
+  color: var(--pp-ink);
+  font-family: inherit;
+}
+
+.pp-root[data-theme="dark"],
+html[data-color-mode="dark"] .pp-root {
+  --pp-machine: #171110;
+  --pp-machine-edge: #2c2224;
+  --pp-paper: #241316;
+  --pp-ink: #f8f4ee;
+}
+
+@media (prefers-color-scheme: dark) {
+  .pp-root[data-theme="auto"] {
+    --pp-machine: #171110;
+    --pp-machine-edge: #2c2224;
+    --pp-paper: #241316;
+    --pp-ink: #f8f4ee;
+  }
+}
+
+.pp-machine {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--pp-radius);
+  border: 1px solid var(--pp-machine-edge);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(232, 153, 141, 0.16), transparent 55%),
+    linear-gradient(180deg, #2e1a1d 0%, var(--pp-machine) 60%, #1b0f11 100%);
+  padding: 0.75rem 0.75rem 2rem;
+  box-shadow:
+    0 24px 40px -22px rgba(27, 22, 21, 0.55),
+    0 6px 16px -10px rgba(27, 22, 21, 0.3),
+    inset 0 1px 0 rgba(250, 247, 242, 0.14);
+}
+
+.pp-machine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(250, 247, 242, 0.025) 0 2px,
+    transparent 2px 6px
+  );
+}
+
+.pp-slot {
+  position: absolute;
+  inset-inline: 1.5rem;
+  bottom: 0.75rem;
+  z-index: 40;
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  background: #0e0a0b;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.pp-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.25rem 0.25rem 0.75rem;
+}
+
+.pp-screen {
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  border-radius: calc(var(--pp-radius) - 0.75rem);
+  border: 1px solid rgba(0, 0, 0, 0.65);
+  background: linear-gradient(180deg, #141210, #1e1b19);
+  padding: 1rem;
+  color: var(--pp-ivory);
+  box-shadow: inset 0 0 22px 4px rgba(0, 0, 0, 0.55);
+}
+
+.pp-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, rgba(250, 247, 242, 0.07) 0%, transparent 32%);
+}
+
+.pp-screen-word {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.32em;
+  line-height: 1;
+  color: var(--pp-ivory);
+}
+
+.pp-screen-sub {
+  margin-top: 0.35rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--pp-wine-soft);
+}
+
+.pp-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pp-status {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--pp-ivory);
+}
+
+.pp-status-icon {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  place-items: center;
+}
+
+.pp-spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 9999px;
+  border: 2px solid rgba(250, 247, 242, 0.25);
+  border-top-color: var(--pp-wine-soft);
+  animation: pp-spin 0.9s linear infinite;
+}
+
+.pp-check {
+  display: grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 9999px;
+  background: var(--pp-wine);
+  color: var(--pp-ivory);
+  animation: pp-seal-pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+
+.pp-status-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.pp-status-text--animate {
+  animation: pp-fade-slide 0.22s ease-out both;
+}
+
+.pp-mute {
+  display: grid;
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  place-items: center;
+  border: 1px solid rgba(250, 247, 242, 0.25);
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--pp-ivory);
+  cursor: pointer;
+}
+
+.pp-mute:hover {
+  border-color: rgba(232, 153, 141, 0.6);
+}
+
+.pp-mute-slash {
+  display: none;
+}
+
+.pp-mute--off .pp-mute-slash {
+  display: block;
+}
+
+.pp-mute--off .pp-mute-waves {
+  display: none;
+}
+
+.pp-output {
+  position: relative;
+  z-index: 50;
+  margin-top: -1rem;
+  height: 32rem;
+  width: calc(80% + 3rem);
+  max-width: 100%;
+  overflow: hidden;
+  padding-inline: 1.5rem;
+}
+
+.pp-output-shadow {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 1.5rem;
+  top: -0.25rem;
+  z-index: 20;
+  height: 0.5rem;
+  background: rgba(0, 0, 0, 0.55);
+  filter: blur(6px);
+}
+
+.pp-paper-wrap {
+  position: relative;
+  isolation: isolate;
+}
+
+.pp-paper-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0.75rem 0.75rem 1rem;
+  z-index: 0;
+  border-radius: 0.25rem;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+.pp-feed--hidden {
+  opacity: 0;
+  transform: translateY(-102%);
+}
+
+.pp-feed--done {
+  opacity: 1;
+  transform: translateY(0);
+  animation: pp-settle 0.55s ease-out both;
+}
+
+.pp-feed--smooth {
+  animation: pp-feed-smooth 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pp-feed--stepped {
+  /* One glide, chopped into 9 visible steps by steps() — the paper
+     visibly pauses between lines, like a real thermal printer. */
+  animation: pp-feed-smooth 2s steps(9, end) both;
+}
+
+.pp-paper {
+  position: relative;
+  z-index: 10;
+  min-height: 20rem;
+  padding: 1.75rem 1.5rem 2.25rem;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace;
+  color: #241316;
+  background-color: var(--pp-paper);
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 1.55rem,
+    rgba(27, 22, 21, 0.045) 1.55rem calc(1.55rem + 1px)
+  );
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.04);
+}
+
+.pp-root[data-theme="dark"] .pp-paper,
+html[data-color-mode="dark"] .pp-paper {
+  color: #f8f4ee;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 1.55rem,
+    rgba(248, 244, 238, 0.06) 1.55rem calc(1.55rem + 1px)
+  );
+}
+
+.pp-seal {
+  position: absolute;
+  right: 2.25rem;
+  bottom: 5.5rem;
+  z-index: 30;
+  display: grid;
+  width: 3.25rem;
+  height: 3.25rem;
+  place-items: center;
+  border-radius: 9999px;
+  border: 2px dashed rgba(250, 247, 242, 0.55);
+  outline: 2px solid var(--pp-wine);
+  outline-offset: 3px;
+  background: var(--pp-wine);
+  color: var(--pp-ivory);
+  box-shadow: 0 10px 22px rgba(122, 31, 40, 0.45);
+  animation: pp-seal-pop 0.5s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s both;
+}
+
+[dir="rtl"] .pp-seal {
+  right: auto;
+  left: 2.25rem;
+}
+
+.pp-receipt {
+  font-size: 0.78rem;
+  line-height: 1.6;
+}
+
+.pp-receipt-head {
+  text-align: center;
+}
+
+.pp-receipt-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.3em;
+  line-height: 1.2;
+}
+
+.pp-receipt-sub {
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.pp-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.pp-row > span:last-child {
+  flex-shrink: 0;
+}
+
+.pp-dash {
+  margin: 0.6rem 0;
+  border-top: 1px dashed rgba(27, 22, 21, 0.35);
+}
+
+.pp-root[data-theme="dark"] .pp-dash,
+html[data-color-mode="dark"] .pp-dash {
+  border-top-color: rgba(248, 244, 238, 0.35);
+}
+
+.pp-total {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.pp-barcode {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 2px;
+  height: 2.5rem;
+  margin-top: 0.9rem;
+}
+
+.pp-barcode i {
+  display: block;
+  height: 100%;
+  background: #1b1615;
+}
+
+.pp-root[data-theme="dark"] .pp-barcode i,
+html[data-color-mode="dark"] .pp-barcode i {
+  background: #f8f4ee;
+}
+
+.pp-receipt-foot {
+  margin-top: 0.55rem;
+  text-align: center;
+  font-size: 0.7rem;
+}
+
+.pp-receipt-foot--dim {
+  opacity: 0.6;
+}
+
+.pp-start,
+.pp-reprint {
+  margin-top: 1rem;
+  padding: 0.7rem 1.4rem;
+  border: none;
+  border-radius: 9999px;
+  background: var(--pp-wine);
+  color: var(--pp-ivory);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+}
+
+.pp-start:hover,
+.pp-reprint:hover {
+  background: var(--pp-ember);
+}
+
+@keyframes pp-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pp-fade-slide {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pp-seal-pop {
+  0% { opacity: 0; transform: scale(1.7) rotate(-10deg); }
+  60% { opacity: 1; transform: scale(0.94) rotate(2deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes pp-feed-smooth {
+  from { opacity: 0.4; transform: translateY(-102%); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pp-settle {
+  0% { transform: translateY(0); }
+  30% { transform: translateY(3px); }
+  60% { transform: translateY(-1px); }
+  100% { transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-spinner,
+  .pp-check,
+  .pp-seal,
+  .pp-status-text--animate,
+  .pp-feed--smooth,
+  .pp-feed--stepped,
+  .pp-feed--done {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,0 +1,84 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "campaign_reel": {
+      "type": "atelier-video-banner",
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
+    },
+    "lookbook_accordion": {
+      "type": "atelier-lookbook-accordion",
+      "blocks": {
+        "p-1": {
+          "type": "panel",
+          "settings": {}
+        },
+        "p-2": {
+          "type": "panel",
+          "settings": {}
+        },
+        "p-3": {
+          "type": "panel",
+          "settings": {}
+        },
+        "p-4": {
+          "type": "panel",
+          "settings": {}
+        },
+        "p-5": {
+          "type": "panel",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "p-1",
+        "p-2",
+        "p-3",
+        "p-4",
+        "p-5"
+      ],
+      "settings": {
+        "color_scheme": "scheme-3"
+      }
+    },
+    "collage": {
+      "type": "atelier-collage-grid",
+      "blocks": {
+        "t-1": {
+          "type": "tile",
+          "settings": {}
+        },
+        "t-2": {
+          "type": "tile",
+          "settings": {}
+        },
+        "t-3": {
+          "type": "tile",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "t-1",
+        "t-2",
+        "t-3"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "campaign_reel",
+    "lookbook_accordion",
+    "collage"
+  ]
+}

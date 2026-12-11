@@ -1,0 +1,105 @@
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    <div class="vq-editorial{% if section.settings.layout == 'image_last' %} is-reversed{% endif %}">
+      <div class="vq-editorial__media">
+        {%- if section.settings.image != blank -%}
+          {{
+            section.settings.image
+            | image_url: width: 1200
+            | image_tag:
+              widths: '480, 720, 960, 1200',
+              sizes: '(min-width: 900px) 50vw, 100vw',
+              loading: 'lazy',
+              decoding: 'async',
+              alt: section.settings.image.alt | default: section.settings.heading | escape
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+        {%- endif -%}
+      </div>
+
+      <div class="vq-editorial__copy">
+        {%- if section.settings.kicker != blank -%}
+          <p class="vq-kicker">{{ section.settings.kicker | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="vq-editorial__title">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.body != blank -%}
+          <div class="vq-editorial__body vq-rte">{{ section.settings.body }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank and section.settings.button_link != blank -%}
+          <a href="{{ section.settings.button_link }}" class="vq-btn vq-btn--primary">
+            {{ section.settings.button_label | escape }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.editorial_banner.name",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-2"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.editorial_banner.settings.layout.label",
+      "default": "image_first",
+      "options": [
+        { "value": "image_first", "label": "t:sections.editorial_banner.settings.layout.image_first" },
+        { "value": "image_last", "label": "t:sections.editorial_banner.settings.layout.image_last" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.editorial_banner.settings.image.label"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.editorial_banner.settings.kicker.label",
+      "default": "ATELIER CRAFT"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.editorial_banner.settings.heading.label",
+      "default": "Architectural proportion, cut for movement."
+    },
+    {
+      "type": "richtext",
+      "id": "body",
+      "label": "t:sections.editorial_banner.settings.body.label",
+      "default": "<p>Heavyweight combed cotton, Italian suede, and vulcanized soles assembled in limited numbered runs.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.editorial_banner.settings.button_label.label",
+      "default": "View collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.editorial_banner.settings.button_link.label"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.editorial_banner.presets.name"
+    }
+  ]
+}
+{% endschema %}

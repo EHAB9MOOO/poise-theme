@@ -1,0 +1,560 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "meta": {
+      "tags": "موسوم بـ \"{{ tags }}\"",
+      "page": "صفحة {{ page }}"
+    },
+    "breadcrumbs": {
+      "home": "الرئيسية"
+    },
+    "pagination": {
+      "label": "ترقيم الصفحات",
+      "page": "صفحة {{ number }}",
+      "next": "التالي",
+      "previous": "السابق"
+    },
+    "search": {
+      "search": "بحث",
+      "placeholder": "ابحث عن القطع، الأحذية، المجموعات",
+      "reset": "مسح"
+    },
+    "continue_shopping": "متابعة التسوق",
+    "share": {
+      "share_label": "مشاركة",
+      "copied": "تم نسخ الرابط"
+    },
+    "password_page": {
+      "opening_soon": "نفتح قريبًا",
+      "login_form_password_label": "كلمة المرور",
+      "login_form_password_placeholder": "أدخل كلمة مرور المتجر",
+      "login_form_submit": "دخول",
+      "login_form_error": "كلمة المرور غير صحيحة. يرجى المحاولة مرة أخرى."
+    },
+    "studio_switcher": {
+      "trigger": "الاستوديو",
+      "aria_open": "فتح لوحة التحكم في الإصدارات والحركة",
+      "title": "استوديو الإصدارات والحركة",
+      "subtitle": "معاينة خاصة بالمالك والموظفين داخل محرر شوبيفاي فقط. احفظ الاختيار للزوار من القائمة الجانبية.",
+      "preset_atelier": "كل الأقسام أتيليه",
+      "preset_classic": "كل الأقسام كلاسيك",
+      "group_editions": "الأقسام المزدوجة (أصلية + أتيليه)",
+      "group_sections": "الأقسام التحريرية والقوائم",
+      "group_fx": "مؤثرات الحركة التفاعلية",
+      "sec_rail": "حامل الكبسولة المعلّق",
+      "sec_runway": "منصة الإطلالات المتكاملة",
+      "sec_orbit": "مدار الكوتشي والأحذية",
+      "sec_footer": "الفوتر (التذييل)",
+      "sec_mega": "القائمة العملاقة المصوّرة",
+      "sec_marquee": "شريط الأتيليه المتحرك",
+      "sec_depts": "فهرس الأقسام المصوّر",
+      "sec_lookbook": "أكورديون الكتالوج",
+      "sec_craft": "تشريح الخامات",
+      "sec_collage": "لوحة المختارات التفاعلية",
+      "sec_care": "العناية والشحن الدولي",
+      "fx_kinetic": "الظهور الحركي للعناوين",
+      "fx_glare": "إضاءة اللمعان على البطاقات",
+      "fx_magnet": "الاستجابة المغناطيسية للأزرار",
+      "fx_reticle": "مؤشر القياس على المنصات",
+      "mode_atelier": "أتيليه",
+      "mode_classic": "كلاسيك",
+      "mode_on": "تفعيل",
+      "mode_off": "إيقاف"
+    }
+  },
+  "accessibility": {
+    "skip_to_text": "تخطّ إلى المحتوى",
+    "close": "إغلاق",
+    "loading": "جارٍ التحميل...",
+    "breadcrumbs": "مسار التنقل",
+    "pause_autoplay": "إيقاف التشغيل التلقائي",
+    "resume_autoplay": "استئناف التشغيل التلقائي",
+    "toggle_autoplay": "تبديل التشغيل التلقائي",
+    "toggle_color_mode": "تبديل الوضع الداكن والفاتح"
+  },
+  "localization": {
+    "country_label": "الدولة / العملة",
+    "language_label": "اللغة",
+    "update_country": "تحديث الدولة",
+    "update_language": "تحديث اللغة"
+  },
+  "customer": {
+    "account_fallback": "الحساب",
+    "log_in": "تسجيل الدخول",
+    "log_out": "تسجيل الخروج",
+    "account": {
+      "title": "حسابي",
+      "details": "تفاصيل الحساب",
+      "view_addresses": "عرض العناوين",
+      "return": "العودة إلى الحساب"
+    },
+    "orders": {
+      "title": "سجل الطلبات",
+      "order_number": "رقم الطلب",
+      "date": "التاريخ",
+      "payment_status": "حالة الدفع",
+      "fulfillment_status": "حالة الشحن",
+      "total": "الإجمالي",
+      "none": "لم تقم بإجراء أي طلبات بعد."
+    },
+    "order": {
+      "title": "الطلب {{ name }}",
+      "date_html": "تاريخ الطلب: {{ date }}",
+      "cancelled_html": "تم إلغاء الطلب في {{ date }}",
+      "cancelled_reason": "السبب: {{ reason }}",
+      "product": "القطعة",
+      "sku": "الرمز",
+      "price": "السعر",
+      "quantity": "الكمية",
+      "total": "الإجمالي",
+      "fulfilled_at_html": "تم الشحن في {{ date }}",
+      "track_shipment": "تتبّع الشحنة",
+      "subtotal": "المجموع الفرعي",
+      "discount": "الخصم",
+      "shipping": "الشحن",
+      "tax": "الضريبة",
+      "billing_address": "عنوان الفوترة",
+      "payment_status": "حالة الدفع",
+      "shipping_address": "عنوان الشحن",
+      "fulfillment_status": "حالة الشحن"
+    },
+    "login_page": {
+      "title": "تسجيل الدخول",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "sign_in": "دخول",
+      "forgot_password": "نسيت كلمة المرور؟",
+      "create_account": "إنشاء حساب جديد",
+      "submit": "إرسال",
+      "cancel": "إلغاء",
+      "guest_title": "المتابعة كضيف",
+      "guest_continue": "متابعة"
+    },
+    "recover_password": {
+      "title": "استعادة كلمة المرور",
+      "subtext": "سنرسل لك رابطًا لإعادة تعيين كلمة المرور عبر بريدك الإلكتروني.",
+      "success": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني."
+    },
+    "register": {
+      "title": "إنشاء حساب",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "submit": "إنشاء الحساب"
+    },
+    "auth": {
+      "eyebrow": "وصول الأتيليه",
+      "login_heading": "مرحبًا بعودتك.",
+      "login_subtext": "سجّل دخولك لمتابعة طلباتك وعناوينك المحفوظة والإصدارات الخاصة.",
+      "register_heading": "انضم إلى الدار.",
+      "register_subtext": "أنشئ حسابًا لإتمام شراء أسرع، وحفظ عناوين الشحن، ومتابعة سجل طلباتك بالكامل.",
+      "perk_orders": "تتبع الطلبات وسجل المشتريات",
+      "perk_addresses": "دفتر عناوين محفوظ للشحن السريع",
+      "perk_checkout": "إتمام شراء أسرع عبر كل الأجهزة",
+      "show_password": "إظهار كلمة المرور",
+      "hide_password": "إخفاء كلمة المرور",
+      "password_hint": "5 أحرف على الأقل",
+      "password_ready": "طول كلمة المرور مناسب",
+      "back_to_sign_in": "العودة لتسجيل الدخول",
+      "no_account": "جديد معنا؟",
+      "have_account": "لديك حساب بالفعل؟"
+    },
+    "addresses": {
+      "title": "العناوين",
+      "add_new": "إضافة عنوان جديد",
+      "first_name": "الاسم الأول",
+      "last_name": "اسم العائلة",
+      "company": "الشركة",
+      "address1": "العنوان 1",
+      "address2": "العنوان 2",
+      "city": "المدينة",
+      "country": "الدولة / المنطقة",
+      "province": "المحافظة / الولاية",
+      "zip": "الرمز البريدي",
+      "phone": "رقم الهاتف",
+      "set_default": "تعيين كعنوان افتراضي",
+      "add": "حفظ العنوان",
+      "cancel": "إلغاء",
+      "default": "الافتراضي",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "delete_confirm": "هل أنت متأكد من حذف هذا العنوان؟",
+      "update": "تحديث العنوان"
+    },
+    "reset_password": {
+      "title": "تعيين كلمة مرور جديدة",
+      "subtext": "أدخل كلمة المرور الجديدة لحسابك.",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "حفظ كلمة المرور"
+    },
+    "activate_account": {
+      "title": "تفعيل الحساب",
+      "subtext": "أنشئ كلمة مرور لتفعيل حسابك.",
+      "password": "كلمة المرور",
+      "password_confirm": "تأكيد كلمة المرور",
+      "submit": "تفعيل الحساب",
+      "cancel": "رفض الدعوة"
+    }
+  },
+  "onboarding": {
+    "product_title": "قطعة أتيليه تجريبية"
+  },
+  "products": {
+    "product": {
+      "add_to_cart": "أضف إلى الحقيبة",
+      "try_me": "جرّب القطعة",
+      "add_to_cart_with_title": "أضف {{ title }} إلى الحقيبة",
+      "added_to_cart": "تمت الإضافة إلى الحقيبة",
+      "choose_options": "اختر المقاس",
+      "sold_out": "نفدت الكمية",
+      "on_sale": "خصم",
+      "unavailable": "غير متاح",
+      "size": "المقاس",
+      "shoe_size": "مقاس الحذاء",
+      "select_size": "اختر المقاس",
+      "one_size": "مقاس موحد",
+      "sku": "الرمز",
+      "view_full_details": "عرض التفاصيل الكاملة",
+      "purchase_options": "خيارات الشراء",
+      "one_time_purchase": "شراء لمرة واحدة",
+      "price": {
+        "from_price_html": "ابتداءً من {{ price }}",
+        "regular_price": "السعر الأصلي",
+        "sale_price": "سعر الخصم",
+        "unit_price": "سعر الوحدة"
+      },
+      "quantity": {
+        "label": "الكمية",
+        "increase": "زيادة كمية {{ product }}",
+        "decrease": "تقليل كمية {{ product }}"
+      },
+      "media": {
+        "gallery_viewer": "معرض صور القطعة",
+        "load_image": "عرض الصورة {{ index }}",
+        "zoom": "تكبير",
+        "open_zoom": "عرض الصورة بالحجم الكامل {{ index }}"
+      },
+      "pickup_availability": {
+        "view_store_info": "عرض تفاصيل الفرع",
+        "check_other_stores": "تحقق من التوفر في الفروع الأخرى",
+        "pick_up_available": "الاستلام من الفرع متاح",
+        "pick_up_unavailable": "الاستلام من الفرع غير متاح حاليًا",
+        "pick_up_available_at_html": "الاستلام متاح في <strong>{{ location_name }}</strong>",
+        "pick_up_unavailable_at_html": "الاستلام غير متاح حاليًا في <strong>{{ location_name }}</strong>"
+      },
+      "size_guide": {
+        "trigger": "دليل المقاسات والقصّة",
+        "title": "دليل المقاسات والقصّة",
+        "units": "وحدة القياس",
+        "apparel": "مقاسات الملابس (قصّة أتيليه مريحة)",
+        "footwear": "مقاسات الأحذية",
+        "accessories": "مقاسات الإكسسوارات والجلديات",
+        "chest": "الصدر",
+        "shoulder": "الكتف",
+        "length": "الطول",
+        "foot_length": "طول القدم",
+        "belt_waist": "محيط الحزام",
+        "bag_width": "عرض الحقيبة",
+        "strap_drop": "طول الحمالة"
+      },
+      "complementary_heading": "أكمل الإطلالة",
+      "recommendations_heading": "قطع قد تليق بك",
+      "quick_view": "معاينة سريعة",
+      "inventory_in_stock": "متوفر وجاهز للشحن الفوري من الأتيليه",
+      "inventory_low_stock": "إصدار محدود: تبقى {{ count }} فقط في الأتيليه",
+      "inventory_out_of_stock": "غير متوفر حالياً بهذا المقاس",
+      "trust_returns": "استرجاع واستبدال مجاني للمقاس خلال 30 يوماً بحالة الأتيليه الأصلية."
+    },
+    "facets": {
+      "apply": "تطبيق",
+      "clear_all": "مسح الكل",
+      "filter_button": "تصفية",
+      "filter_by_label": "تصفية حسب",
+      "from": "من",
+      "to": "إلى",
+      "sort_by_label": "ترتيب حسب",
+      "sort_button": "ترتيب",
+      "product_count_simple": {
+        "one": "{{ count }} قطعة",
+        "other": "{{ count }} قطعة"
+      },
+      "product_count": {
+        "one": "{{ product_count }} من أصل {{ count }} قطعة",
+        "other": "{{ product_count }} من أصل {{ count }} قطعة"
+      },
+      "grid_density": "أعمدة العرض"
+    }
+  },
+  "sections": {
+    "announcement_bar": {
+      "label": "إعلان",
+      "free_shipping_threshold": "توصيل دولي مجاني للطلبات بقيمة {{ amount }} فأكثر",
+      "default_fallback": "شحن دولي متتبّع مباشرة من الأتيليه"
+    },
+    "header": {
+      "menu": "القائمة",
+      "main_navigation": "القائمة الرئيسية",
+      "mobile_navigation": "قائمة الهاتف",
+      "catalog": "الكتالوج",
+      "departments": "الأقسام",
+      "bag": "الحقيبة",
+      "cart_count": {
+        "one": "افتح حقيبة التسوق، بها {{ count }} قطعة",
+        "other": "افتح حقيبة التسوق، بها {{ count }} قطع"
+      },
+      "view_all": "عرض كل {{ title }}"
+    },
+    "capsule_rail": {
+      "aria_label": "حامل قطع الكبسولة",
+      "stage_label": "اسحب القطع على الحامل أو استخدم أزرار الأسهم",
+      "piece_details": "تفاصيل القطعة",
+      "product_view": "زاوية العرض",
+      "view_front": "الأمام",
+      "view_back": "الخلف",
+      "onboarding_hint": "اختر مجموعة أو أضف قطعًا من محرر القالب لعرضها على الحامل.",
+      "default_kicker": "المجموعة الجديدة",
+      "default_kicker_extra": "أتيليه الكبسولة",
+      "default_heading": "صُمّمت للحركة.",
+      "default_subheading": "قطع يومية متقنة بإيقاع معاصر.",
+      "default_intro": ""
+    },
+    "runway": {
+      "aria_label": "أتيليه قياسات الإطلالات",
+      "default_kicker": "أرشيف التنسيقات",
+      "stage_label": "استخدم الأسهم أو اسحب للتنقل بين التنسيقات",
+      "look_word": "تنسيق",
+      "look_number": "تنسيق {{ number }}: {{ title }}",
+      "view_look": "معاينة التنسيق: {{ title }}",
+      "view_look_generic": "معاينة التنسيق",
+      "previous_look": "التنسيق السابق",
+      "next_look": "التنسيق التالي",
+      "cursor_drag": "اسحب",
+      "cursor_view": "تكبير",
+      "tap_pin_hint": "",
+      "in_this_look": "بطاقة تفصيل الطقم",
+      "pieces_count": {
+        "one": "{{ count }} قطعة",
+        "other": "{{ count }} قطع"
+      },
+      "complete_the_look": "التنسيق المختار",
+      "bundle_note": "اجمع {{ count }} قطع معاً ووفّر {{ percent }}%",
+      "add_full_look": "أضف القطع المختارة للحقيبة",
+      "full_look_added": "تمت إضافة الطقم إلى حقيبتك",
+      "choose_options": "اختر المقاس لـ: [items]",
+      "look_finish": "تنسيق الإطلالة",
+      "choose_finish": "اختر لون وتنسيق الإطلالة",
+      "default_heading": "قياسات الإطلالة المتكاملة.",
+      "default_subheading": "توليفات متناغمة تجمع المعاطف والأزياء والأحذية والمصنوعات الجلدية."
+    },
+    "footwear_orbit": {
+      "aria_label": "منصة القطع النحتية والأحذية",
+      "stage_label": "منصة العرض التفاعلية. اسحب أو استخدم الأسهم للتنقل بين القطع.",
+      "view_details": "معاينة القطعة",
+      "previous_shoe": "القطعة السابقة",
+      "next_shoe": "القطعة التالية",
+      "drag_hint": "",
+      "onboarding_hint": "اختر مجموعة أحذية أو حقائب وإكسسوارات من محرر القالب.",
+      "default_kicker": "أتيليه القطع النحتية"
+    },
+    "atelier_departments": {
+      "default_kicker": "أرشيف الدار",
+      "default_heading": "الملابس والأحذية والإكسسوارات الفاخرة",
+      "default_item": "قسم الأتيليه"
+    },
+    "atelier_craft": {
+      "default_kicker": "تشريح الخامات",
+      "default_heading": "حرفية دقيقة في النسيج والجلد الطبيعي",
+      "default_spec_title": "بناء أتيليه بمعايير خياطة دقيقة",
+      "default_spec_body": "منسوجات ثقيلة وجلود طبيعية مدعّمة بخياطة مزدوجة وإكسسوارات معدنية مصقولة."
+    },
+    "atelier_marquee": {
+      "default_1": "ملابس جاهزة ومعاطف بتفصيل الأتيليه",
+      "default_2": "أحذية نحتية وحقائب جلدية وإكسسوارات",
+      "default_3": "شحن دولي متتبّع إلى جميع أنحاء العالم"
+    },
+    "atelier_lookbook": {
+      "default_kicker": "ملف الإصدارات",
+      "default_heading": "دراسات الكبسولة الموسمية",
+      "default_subheading": "أربع دراسات موسمية في القطن الثقيل والمعاطف والجلود الطبيعية.",
+      "inspect_piece": "معاينة القطعة",
+      "default_tag": "إصدار الأتيليه"
+    },
+    "atelier_video": {
+      "default_kicker": "فيلم الموسم",
+      "default_heading": "انسياب النسيج والكتلة في الحركة",
+      "default_subheading": "قطن عضوي ثقيل ومعاطف مفصلة وأحذية نحتية مصورة في استوديو الدار.",
+      "default_cta": "تصفح كتالوج الموسم"
+    },
+    "atelier_collage": {
+      "default_kicker": "مختارات الدار",
+      "default_heading": "الأزياء والأحذية والمصنوعات الجلدية"
+    },
+    "atelier_care": {
+      "default_kicker": "خدمة العملاء والعناية بالقطع",
+      "default_heading": "الخامات والمقاسات والشحن الدولي",
+      "default_subheading": "مواصفات العناية بالمنسوجات الثقيلة والجلود الطبيعية وتفاصيل الشحن الدولي.",
+      "q_1": "كيف أعتني بالقطن العضوي الثقيل والجلد الطبيعي؟",
+      "a_1": "يُغسل القطن الثقيل مقلوباً بماء بارد ويجفف مسطحاً بعيداً عن الحرارة المباشرة، وتُمسح الجلود الطبيعية بقطعة قماش ناعمة وتحفظ في كيس القماش المرفق.",
+      "q_2": "كيف يتم الشحن الدولي السريع وإجراءات الجمارك؟",
+      "a_2": "تُشحن الطلبات من الاستوديو خلال يومي عمل عبر شركات الشحن السريع مع رقم تتبع فوري ومستندات الشحن الرسمية.",
+      "q_3": "كيف أختار مقاس الملابس أو الحذاء أو الحزام بدقة؟",
+      "a_3": "تأتي الملابس بقصّة أتيليه مريحة، وتتوفر أبعاد كل قطعة ومقاسات الأحذية والأحزمة بالسنتيمتر والبوصة في جدول المقاسات.",
+      "q_4": "ما هي سياسة الاسترجاع واستبدال المقاس؟",
+      "a_4": "يمكن استرجاع أو استبدال القطع غير الملبوسة ببطاقاتها الأصلية خلال 30 يوماً من تاريخ الاستلام."
+    },
+    "featured_collection": {
+      "view_all": "عرض الكل"
+    },
+    "collection_template": {
+      "empty": "لا توجد قطع تطابق خيارات التصفية المحددة."
+    },
+    "cart": {
+      "title": "الحقيبة",
+      "empty": "حقيبة التسوق فارغة حاليًا.",
+      "empty_sub": "استكشف كبسولات الموسم والأحذية المصممة في الأتيليه.",
+      "remove": "حذف",
+      "remove_title": "حذف {{ title }}",
+      "note": "ملاحظة الطلب",
+      "note_placeholder": "أضف تعليمات التوصيل أو رسالة هدية",
+      "estimated_total": "الإجمالي التقديري",
+      "checkout": "إتمام الطلب",
+      "update": "تحديث",
+      "view_cart": "عرض الحقيبة كاملة",
+      "cart_error": "حدث خطأ أثناء تحديث الحقيبة. يرجى المحاولة مجددًا.",
+      "cart_quantity_error_html": "يمكن إضافة [quantity] فقط من هذه القطعة إلى الحقيبة.",
+      "free_shipping_remaining_html": "أضف <strong>{{ amount }}</strong> للحصول على توصيل دولي مجاني.",
+      "free_shipping_unlocked": "حصلت على توصيل دولي مجاني.",
+      "taxes_included_and_shipping_policy_html": "السعر شامل الضريبة. يُحتسب <a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+      "taxes_included_but_shipping_at_checkout": "السعر شامل الضريبة. يُحتسب الشحن والخصومات عند الدفع.",
+      "taxes_and_shipping_policy_at_checkout_html": "تُحتسب الضرائب والخصومات و<a href=\"{{ link }}\">الشحن</a> عند الدفع.",
+      "taxes_and_shipping_at_checkout": "تُحتسب الضرائب والخصومات والشحن عند الدفع.",
+      "headings": {
+        "product": "القطعة",
+        "quantity": "الكمية",
+        "total": "الإجمالي"
+      }
+    },
+    "footer": {
+      "navigation": "روابط التذييل",
+      "email_label": "البريد الإلكتروني",
+      "email_placeholder": "أدخل بريدك الإلكتروني",
+      "subscribe": "اشتراك",
+      "newsletter_success": "شكرًا لك. تم تسجيلك في قائمة {{ shop_name }}.",
+      "newsletter_footnote": "اشترك لتصلك مواعيد الإصدارات الموسمية. يمكنك الإلغاء في أي وقت.",
+      "direct_contact": "تواصل مباشر",
+      "back_to_top": "الأعلى",
+      "payment": "وسائل الدفع المتاحة",
+      "default_newsletter_kicker": "قائمة الدعوات الخاصة",
+      "default_newsletter_heading": "انضم إلى دائرة الأتيليه",
+      "default_newsletter_description": "أولوية الوصول إلى الإصدارات الموسمية المحدودة وعروض الأتيليه الخاصة.",
+      "colophon_label": "خاتمة الأتيليه // الإصدار العالمي",
+      "social_heading": "القنوات الرسمية",
+      "social_subtext": "تابع دراسات الإطلالات الموسمية وكواليس التصميم والإصدارات الجديدة عبر منصاتنا الرسمية.",
+      "pillar_1_title": "شحن دولي متتبع",
+      "pillar_1_text": "توصيل سريع إلى كافة الدول مع تتبع فوري للشحنات.",
+      "pillar_2_title": "دفع متعدد العملات",
+      "pillar_2_text": "بوابات دفع مشفرة تدعم البطاقات العالمية والمحافظ الرقمية.",
+      "pillar_3_title": "مواصفات قياس دقيقة",
+      "pillar_3_text": "جداول مقاسات معايرة للملابس والأحذية والمصنوعات الجلدية.",
+      "contact_us": "تواصل معنا",
+      "all_rights_reserved": "جميع الحقوق محفوظة.",
+      "contact_desk_title": "تواصل مع الأتيليه",
+      "contact_desk_subtitle": "خدمة عملاء مباشرة للاستفسار عن المقاسات والطلبات والقطع الخاصة.",
+      "legal_heading": "خدمة العملاء والسياسات",
+      "col_rail": "رف الكبسولات",
+      "col_runway": "قياسات الإطلالة",
+      "col_footwear": "مدار الأحذية",
+      "col_departments": "الأقسام",
+      "col_lookbook": "دليل الإطلالات",
+      "col_care": "العناية والشحن"
+    }
+  },
+  "templates": {
+    "404": {
+      "title": "الصفحة غير موجودة",
+      "subtext": "تعذّر العثور على الصفحة التي تبحث عنها."
+    },
+    "collections": {
+      "title": "المجموعات"
+    },
+    "search": {
+      "title": "نتائج البحث",
+      "no_results": "لم يتم العثور على نتائج لـ \"{{ terms }}\".",
+      "suggestions": "اقتراحات",
+      "products": "القطع",
+      "article_badge": "المجلة",
+      "page_badge": "صفحة",
+      "search_for": "ابحث عن \"{{ terms }}\"",
+      "results_with_count": {
+        "one": "{{ count }} نتيجة لـ \"{{ terms }}\"",
+        "other": "{{ count }} نتيجة لـ \"{{ terms }}\""
+      }
+    },
+    "contact": {
+      "form": {
+        "name": "الاسم",
+        "name_placeholder": "اسمك الكامل",
+        "email": "البريد الإلكتروني",
+        "email_placeholder": "email@example.com",
+        "phone": "رقم الهاتف",
+        "phone_placeholder": "+20 000 000 0000",
+        "comment": "الرسالة",
+        "comment_placeholder": "كيف يمكن لفريق خدمة العملاء مساعدتك؟",
+        "send": "إرسال الرسالة",
+        "post_success": "شكرًا لتواصلك معنا. سنرد عليك خلال يومي عمل."
+      }
+    }
+  },
+  "blogs": {
+    "article": {
+      "back_to_blog": "العودة إلى {{ title }}",
+      "comments": {
+        "one": "{{ count }} تعليق",
+        "other": "{{ count }} تعليق"
+      },
+      "comment_form_title": "أضف تعليقًا",
+      "name": "الاسم",
+      "email": "البريد الإلكتروني",
+      "message": "التعليق",
+      "post": "نشر التعليق",
+      "success": "تم نشر تعليقك بنجاح.",
+      "success_moderated": "تم إرسال تعليقك وسيظهر بعد المراجعة."
+    }
+  },
+  "gift_cards": {
+    "issued": {
+      "title": "إليك بطاقة هدية بقيمة {{ value }} من {{ shop }}",
+      "subtext": "بطاقة الهدية الخاصة بك",
+      "gift_card_code": "رمز بطاقة الهدية",
+      "expired": "منتهية الصلاحية",
+      "copy_code": "نسخ الرمز",
+      "copy_code_success": "تم نسخ الرمز بنجاح",
+      "add_to_apple_wallet": "أضف إلى Apple Wallet",
+      "shop_link": "زيارة المتجر",
+      "print_gift_card": "طباعة"
+    }
+  },
+  "recipient": {
+    "form": {
+      "checkbox": "أرغب في إرسال هذه البطاقة كهدية",
+      "email_label": "البريد الإلكتروني للمُهدى إليه",
+      "email": "recipient@example.com",
+      "name_label": "اسم المُهدى إليه (اختياري)",
+      "name": "الاسم الكامل",
+      "message_label": "رسالة شخصية (اختياري)",
+      "message": "اكتب إهداءك هنا",
+      "max_characters": "بحد أقصى {{ max_chars }} حرفًا",
+      "send_on_label": "تاريخ الإرسال (اختياري)"
+    }
+  }
+}

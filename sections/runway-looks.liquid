@@ -1,0 +1,1583 @@
+{% comment %} POISE Runway Lab — reversible preview, first look only. {% endcomment %}
+{% assign lab_look = section.blocks | where: 'type', 'look' | first %}
+{% assign lab_lang = request.locale.iso_code | slice: 0, 2 %}
+{% assign lab_count = 0 %}
+{% for lab_i in (1..3) %}
+  {% assign lab_key = 'product_' | append: lab_i %}
+  {% if lab_look.settings[lab_key] != blank %}{% assign lab_count = lab_count | plus: 1 %}{% endif %}
+{% endfor %}
+{% if section.settings.enable_section != false and lab_count > 0 and lab_look.settings.model_image != blank %}
+<section id="runway-lab" class="prl" aria-labelledby="prl-title-{{ section.id }}" data-currency="{{ cart.currency.iso_code | default: localization.country.currency.iso_code | default: shop.currency | escape }}" data-lang="{{ request.locale.iso_code | escape }}" data-ar="{% if lab_lang == 'ar' %}1{% else %}0{% endif %}">
+  <div class="prl-grid">
+    <figure class="prl-stage">
+      {{ lab_look.settings.model_image | image_url: width: 1080 | image_tag: widths: '360, 480, 640, 820, 1080', sizes: '(min-width: 800px) 48vw, 94vw', loading: 'lazy', decoding: 'async', alt: lab_look.settings.title }}
+      <figcaption><span>RUNWAY / 01</span><a href="#looks">{% if lab_lang == 'ar' %}كل الإطلالات{% else %}ALL LOOKS{% endif %} <span aria-hidden="true">↓</span></a></figcaption>
+    </figure>
+    <div class="prl-shop">
+      <p class="prl-kicker">{% if lab_lang == 'ar' %}مختبر الرانواي · ٠١{% else %}RUNWAY LAB · 01{% endif %}</p>
+      <h2 id="prl-title-{{ section.id }}" dir="auto">{{ lab_look.settings.title | escape }}</h2>
+      <p class="prl-intro">{% if lab_lang == 'ar' %}كوّن إطلالتك. اختار المقاس والقطع اللي تحب تضيفها.{% else %}Build the look. Pick your sizes and keep the pieces you want.{% endif %}</p>
+      <form class="prl-form">
+        {% for lab_i in (1..3) %}
+          {% assign lab_key = 'product_' | append: lab_i %}
+          {% assign lab_product = lab_look.settings[lab_key] %}
+          {% if lab_product != blank %}
+            {% assign lab_variant = lab_product.selected_or_first_available_variant %}
+            {% assign lab_title = lab_product.title %}
+            {% if settings.brand_name != blank %}
+              {% assign lab_brand_prefix = settings.brand_name | append: ' ' %}
+              {% assign lab_title = lab_title | replace: 'VELTRIQ ', lab_brand_prefix %}
+            {% endif %}
+            <div class="prl-row" data-piece style="--step:{{ forloop.index0 }}">
+              <label class="prl-check"><input type="checkbox" data-include {% if lab_product.available %}checked{% else %}disabled{% endif %}><span class="prl-sr">{% if lab_lang == 'ar' %}إضافة{% else %}Include{% endif %} {{ lab_title | escape }}</span></label>
+              {% if lab_product.featured_image %}{{ lab_product.featured_image | image_url: width: 144 | image_tag: widths: '72, 144', sizes: '56px', loading: 'lazy', alt: '' }}{% else %}<span class="prl-image-spacer" aria-hidden="true"></span>{% endif %}
+              <div class="prl-detail">
+                <a href="{{ lab_product.url }}" dir="auto">{{ lab_title | escape }}</a>
+                <select aria-label="{% if lab_lang == 'ar' %}اختيار النسخة{% else %}Variant{% endif %}: {{ lab_title | escape }}" {% unless lab_product.available %}disabled{% endunless %}>
+                  {% for lab_v in lab_product.variants %}
+                    <option value="{{ lab_v.id }}" data-price="{{ lab_v.price }}" {% if lab_v.id == lab_variant.id %}selected{% endif %} {% unless lab_v.available %}disabled{% endunless %}>{{ lab_v.title | escape }}{% unless lab_v.available %} · {% if lab_lang == 'ar' %}نفد{% else %}Sold out{% endif %}{% endunless %}</option>
+                  {% endfor %}
+                </select>
+              </div>
+              <bdi class="prl-item-price" data-item-price>{{ lab_variant.price | default: lab_product.price | money_with_currency }}</bdi>
+            </div>
+          {% endif %}
+        {% endfor %}
+        <div class="prl-foot">
+          <div><span>{% if lab_lang == 'ar' %}إجمالي القطع{% else %}ITEMS SUBTOTAL{% endif %}</span><bdi data-total aria-live="polite">—</bdi></div>
+          <button type="submit" disabled>{% if lab_lang == 'ar' %}أضف القطع للسلة{% else %}Add selected to bag{% endif %} <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="prl-status" role="status"></p>
+        <noscript><a href="{{ routes.cart_url }}">{% if lab_lang == 'ar' %}السلة{% else %}View bag{% endif %}</a></noscript>
+      </form>
+    </div>
+  </div>
+</section>
+<style>
+.prl{--lab-paper:#191715;--lab-ink:#f8f2e8;--lab-muted:#c8bcab;--lab-accent:#dfbb87;--lab-rule:#51483e;scroll-margin-top:5.5rem;background:var(--lab-paper);color:var(--lab-ink);padding:clamp(16px,4vw,58px);margin-block:clamp(22px,4vw,64px);font-family:inherit}.prl *{box-sizing:border-box}.prl a{color:inherit}.prl-grid{margin:auto;max-width:1250px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(22px,5vw,76px);align-items:center}.prl-stage{margin:0;position:relative;overflow:hidden;isolation:isolate;min-height:320px;aspect-ratio:4/5;background:radial-gradient(ellipse at 52% 40%,#51453a,#302925 55%,#231f1b 90%);border:1px solid var(--lab-rule);border-radius:3px}.prl-stage img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:contain;object-position:center bottom}.prl-stage figcaption{position:absolute;z-index:1;inset-inline:14px;top:14px;display:flex;justify-content:space-between;gap:10px;font-size:11px;letter-spacing:.1em}.prl-stage figcaption>*{padding:0 10px;display:inline-flex;align-items:center;gap:6px;min-height:44px;border:1px solid var(--lab-rule);background:#191715;color:var(--lab-ink)}.prl-kicker,.prl-foot span{font-size:.72rem;letter-spacing:.13em;color:var(--lab-accent);font-weight:650;margin:0}.prl h2{color:inherit;margin:.35em 0 .18em;font-size:clamp(2rem,4.6vw,4.6rem);line-height:1.02;letter-spacing:-.04em;overflow-wrap:anywhere}.prl-intro{color:var(--lab-muted);margin:0 0 18px;line-height:1.5}.prl-row{display:grid;grid-template-columns:44px 56px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px 0;border-block-start:1px solid var(--lab-rule);transition:background-color .2s}.prl-row[data-omitted]{background:#211f1d}.prl-row[data-omitted] .prl-item-price{color:var(--lab-muted)}.prl-row>img{width:56px;height:62px;object-fit:contain;background:#2c2621;border-radius:3px}.prl-check{display:grid;place-items:center;min-height:44px;cursor:pointer}.prl-check input{appearance:auto;width:20px;height:20px;accent-color:var(--lab-accent);margin:0}.prl-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.prl-detail a{font-weight:650;font-size:.9rem;line-height:1.2;text-decoration:none}.prl-detail select{display:block;width:100%;margin-top:4px;background:#211d19;color:var(--lab-ink);border:1px solid var(--lab-rule);border-radius:3px;min-height:44px;font:inherit;font-size:.85rem;padding-inline:8px}.prl-item-price{font-size:.83rem;color:var(--lab-accent);white-space:nowrap}.prl-foot{border-block-start:1px solid var(--lab-rule);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px;padding-top:14px}.prl-foot bdi{display:block;font-size:1.25rem;font-weight:700}.prl-foot button{background:var(--lab-accent);color:#211913;border:0;border-radius:3px;min-height:48px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}.prl-foot button span{color:inherit;margin-inline-start:6px}.prl-foot button:disabled{opacity:.55;cursor:not-allowed}.prl :focus-visible{outline:2px solid #ffdea6;outline-offset:3px}.prl-status{min-height:1.5em;color:var(--lab-muted);margin:.6em 0 0;font-size:.86rem}.prl.is-playing .prl-stage img{animation:prl-enter .55s cubic-bezier(.23,.84,.32,1) both}.prl.is-playing .prl-row{animation:prl-item .34s ease-out both;animation-delay:calc(.18s + var(--step)*.065s)}@keyframes prl-enter{from{opacity:.3;transform:translateY(-22px) scale(1.025)}to{opacity:1;transform:none}}@keyframes prl-item{from{opacity:.6;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:799px){.prl-grid{grid-template-columns:minmax(0,1fr)}.prl-stage{min-height:0;max-height:45vh;aspect-ratio:4/4}.prl-row{grid-template-columns:44px 44px minmax(0,1fr) auto;gap:6px}.prl-row>img{width:44px;height:52px}.prl-foot button{padding-inline:10px}.prl-item-price{font-size:.75rem}}@media(prefers-reduced-motion:reduce){.prl .prl-stage img,.prl .prl-row{animation:none!important;transition:none!important}}
+</style>
+<script>
+(() => {
+  const root = document.currentScript.previousElementSibling.previousElementSibling;
+  if (!root || !root.classList.contains('prl')) return;
+  const form = root.querySelector('form'), button = form.querySelector('button'), total = form.querySelector('[data-total]'), status = form.querySelector('[role=status]');
+  const ar = root.dataset.ar === '1', rows = [...form.querySelectorAll('[data-piece]')];
+  let working = false, formatter;
+  try { formatter = new Intl.NumberFormat(root.dataset.lang, {style:'currency',currency:root.dataset.currency}); }
+  catch (_) { formatter = new Intl.NumberFormat('en', {style:'currency',currency:root.dataset.currency}); }
+  const money = cents => formatter.format(cents / 100);
+  const choices = () => rows.map(row => {
+    const opt = row.querySelector('select').selectedOptions[0], include = row.querySelector('[data-include]');
+    const price = Number(opt?.dataset.price);
+    if (Number.isFinite(price)) row.querySelector('[data-item-price]').textContent = money(price);
+    row.toggleAttribute('data-omitted', !include.checked);
+    if (!opt?.disabled && opt?.value && Number.isFinite(price) && include.checked && !include.disabled) return {id:Number(opt.value),price};
+    return null;
+  }).filter(Boolean);
+  const update = () => {
+    const selected = choices(); total.textContent = money(selected.reduce((c, i) => c + i.price, 0));
+    button.disabled = working || selected.length === 0;
+    return selected;
+  };
+  form.addEventListener('change', () => { if (!working) status.textContent = ''; update(); });
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (working) return;
+    const items = update().map(i => ({id:i.id,quantity:1}));
+    if (!items.length) return;
+    const cart = window.VeltriqCart;
+    if (!cart?.add) { status.textContent = ar ? 'السلة لسه بتحمّل. جرّب تاني.' : 'The bag is still loading. Try again.'; return; }
+    working = true; update(); status.textContent = ar ? 'بنضيف القطع…' : 'Adding your pieces…';
+    try {
+      await cart.add(items, {openDrawer:true,trigger:button});
+      status.textContent = ar ? 'تمت إضافة القطع المختارة.' : 'Selected pieces added to the bag.';
+    } catch (_) { status.textContent = ar ? 'ما قدرناش نأكد الإضافة. راجع السلة قبل المحاولة تاني.' : 'Could not confirm the update. Check your bag before retrying.'; }
+    finally { working = false; update(); }
+  });
+  update();
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) { root.classList.add('is-playing'); observer.disconnect(); }
+    }, {threshold:.12});
+    observer.observe(root);
+  }
+})();
+</script>
+{% endif %}
+
+{%- if section.settings.enable_section != false -%}
+{%- liquid
+  assign runway_edition = section.settings.edition
+  if runway_edition == blank
+    assign runway_edition = 'atelier'
+  endif
+  assign look_blocks = section.blocks | where: 'type', 'look'
+  assign rw_kicker = section.settings.kicker
+  if rw_kicker == blank
+    assign rw_kicker = 'sections.runway.default_kicker' | t
+  endif
+  assign rw_heading = section.settings.heading
+  if rw_heading == blank
+    assign rw_heading = 'sections.runway.default_heading' | t
+  endif
+  assign rw_subheading = section.settings.subheading
+  if rw_subheading == blank
+    assign rw_subheading = 'sections.runway.default_subheading' | t
+  endif
+  assign first_look_title = look_blocks.first.settings.title | default: rw_heading
+  assign total_looks_padded = look_blocks.size
+  if total_looks_padded < 10
+    assign total_looks_padded = '0' | append: total_looks_padded
+  endif
+  assign rw_brand_prefix = ''
+  if settings.brand_name != blank
+    assign rw_brand_prefix = settings.brand_name | append: ' '
+  endif
+-%}
+
+{%- capture runway_actors_markup -%}
+  <div class="rw__actors" data-rw-actors>
+    {%- for block in look_blocks -%}
+      {%- assign look_title = block.settings.title | default: 'Silhouette' -%}
+      <div class="rw__model" data-rw-model data-index="{{ forloop.index0 }}" aria-hidden="true">
+        <span class="rw__shadow" aria-hidden="true"></span>
+        <div class="rw__figure" style="--rw-ar: 0.5625;">
+          <div class="rw__art">
+            {%- if block.settings.model_image != blank -%}
+              {{
+                block.settings.model_image
+                | image_url: width: 1080
+                | image_tag:
+                  widths: '480, 640, 900, 1080',
+                  sizes: '(min-width: 1600px) 540px, (min-width: 750px) 420px, 320px',
+                  loading: 'lazy',
+                  decoding: 'async',
+                  data-model-image: '',
+                  draggable: 'false',
+                  alt: look_title | escape
+              }}
+            {%- else -%}
+              {{ 'lifestyle-1' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+            {%- endif -%}
+            <button
+              type="button"
+              class="rw__hit"
+              data-rw-go="{{ forloop.index0 }}"
+              aria-label="{{ 'sections.runway.look_number' | t: number: forloop.index, title: look_title }}"
+              tabindex="-1"
+            ></button>
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+{%- endcapture -%}
+
+{%- capture runway_atelier_markup -%}
+<section id="looks" data-vq-slot="runway" data-vq-edition="atelier" aria-label="{{ rw_heading | escape }}">
+  <runway-section
+    id="Runway-{{ section.id }}"
+    class="rw rw--triptych rw--add-icon rw--popup rw--list has-dividers has-border color-{{ section.settings.color_scheme }}"
+    data-feel="{{ section.settings.walk_feel }}"
+    data-blur="{{ section.settings.depth_blur }}"
+    data-mblur="{{ section.settings.motion_blur }}"
+    data-style="{{ section.settings.desktop_style }}"
+    data-mstyle="{{ section.settings.mobile_style }}"
+    data-fit="true"
+    data-height-mode="original"
+    data-height-vh="100"
+    data-mheight-mode="original"
+    data-mheight-vh="100"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+    data-after-add="{{ section.settings.after_add }}"
+    data-msg-choose="{{ 'sections.runway.choose_options' | t | escape }}"
+    data-msg-error="{{ 'sections.cart.cart_error' | t | escape }}"
+    data-msg-soldout="{{ 'products.product.sold_out' | t | escape }}"
+    data-size-label="{{ 'products.product.size' | t | escape }}"
+    style="--rw-speed: {{ section.settings.autoplay_speed }}s;"
+  >
+    <div class="rw__sticky">
+      <div class="rw__grid">
+        <div class="rw__ledger">
+          <div class="rw__head">
+            <div class="rw__intro">
+              <p class="rw__eyebrow" dir="auto">{{ rw_kicker | escape }}</p>
+              {%- if rw_heading != blank -%}
+                <h2 class="rw__title" dir="auto">{{ rw_heading | escape }}</h2>
+              {%- endif -%}
+              {%- if rw_subheading != blank -%}
+                <p class="rw__sub" dir="auto">{{ rw_subheading | escape }}</p>
+              {%- endif -%}
+            </div>
+            <span class="rw__sr" aria-live="polite" aria-atomic="true" data-rw-live></span>
+          </div>
+
+          <div class="rw__ticks" role="tablist" aria-label="{{ rw_kicker | escape }}">
+            {%- for block in look_blocks -%}
+              {%- assign look_title = block.settings.title | default: 'Silhouette' -%}
+              <button
+                type="button"
+                class="rw__tick"
+                data-rw-tick="{{ forloop.index0 }}"
+                aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                aria-label="{{ 'sections.runway.look_number' | t: number: forloop.index, title: look_title }}"
+              >
+                <span class="rw__tick-bar" aria-hidden="true"></span>
+                <span class="rw__tick-idx" aria-hidden="true">{%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}</span>
+                <span class="rw__tick-name" dir="auto">{{ look_title | escape }}</span>
+              </button>
+            {%- endfor -%}
+          </div>
+
+          <div class="rw__controls">
+            <button type="button" class="rw__icon" data-rw-prev aria-label="{{ 'sections.runway.previous_look' | t }}">
+              <svg width="20" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M25 7H1M7 1L1 7l6 6"/></svg>
+            </button>
+
+            <span class="rw__ledger-counter" data-rw-counter aria-hidden="true">01 / {{ total_looks_padded }}</span>
+
+            <button type="button" class="rw__icon rw__auto" data-rw-auto aria-pressed="false" aria-label="{{ 'accessibility.toggle_autoplay' | t }}">
+              <svg class="rw__i-play" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+              <svg class="rw__i-pause" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z"/></svg>
+            </button>
+
+            <button type="button" class="rw__icon" data-rw-next aria-label="{{ 'sections.runway.next_look' | t }}">
+              <svg width="20" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="rw__left">
+          <div class="rw__stage-bar" aria-hidden="true">
+            <span class="rw__stage-plate" data-rw-stage-code>ARCHIVE 01 // {{ first_look_title | escape }}</span>
+            <span class="rw__stage-scale">00 &middot; 25 &middot; 50 &middot; 75 &middot; 100</span>
+          </div>
+
+          <div
+            class="rw__stage"
+            data-rw-stage
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="{{ 'sections.runway.stage_label' | t }}"
+          >
+            <div class="rw__floor" aria-hidden="true"></div>
+            <div class="rw__spot" aria-hidden="true"></div>
+
+            {{ runway_actors_markup }}
+
+            <div class="rw__heroes" data-rw-heroes>
+              {%- for block in look_blocks -%}
+                {%- assign look_title = block.settings.title | default: 'Silhouette' -%}
+                <div
+                  class="rw__hero{% if forloop.first %} is-on{% endif %}"
+                  data-rw-hero
+                  data-index="{{ forloop.index0 }}"
+                  data-name="{{ look_title | escape }}"
+                  data-label="{{ 'sections.runway.look_number' | t: number: forloop.index, title: look_title }}"
+                  {%- if block.settings.model_image != blank -%}
+                    data-probe="{{ block.settings.model_image | image_url: width: 120 }}"
+                  {%- endif -%}
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="rw__morph">
+                    <span class="rw__shadow" aria-hidden="true"></span>
+                    <div class="rw__figure" style="--rw-ar: 0.5625;">
+                      <div class="rw__art">
+                        {%- if block.settings.model_image != blank -%}
+                          {{
+                            block.settings.model_image
+                            | image_url: width: 1080
+                            | image_tag:
+                              widths: '480, 640, 900, 1080',
+                              sizes: '(min-width: 1600px) 540px, (min-width: 750px) 420px, 320px',
+                              loading: 'lazy',
+                              decoding: 'async',
+                              data-model-image: '',
+                              draggable: 'false',
+                              alt: look_title | escape
+                          }}
+                        {%- else -%}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+                        {%- endif -%}
+
+                        <button
+                          type="button"
+                          class="rw__zoom"
+                          data-rw-zoom
+                          aria-label="{{ 'sections.runway.view_look' | t: title: look_title }}"
+                          tabindex="-1"
+                        ></button>
+
+                        <div class="rw__pins">
+                          {%- for slot in (1..5) -%}
+                            {%- assign prod_key = 'product_' | append: slot -%}
+                            {%- assign x_key = 'pin_' | append: slot | append: '_x' -%}
+                            {%- assign y_key = 'pin_' | append: slot | append: '_y' -%}
+                            {%- assign p = block.settings[prod_key] -%}
+                            {%- assign editorial_notes = block.settings.outfit_pieces_en -%}
+                            {%- assign pin_locale = request.locale.iso_code | slice: 0, 2 -%}
+                            {%- if pin_locale == 'ar' -%}
+                              {%- assign editorial_notes = block.settings.outfit_pieces_ar | default: block.settings.outfit_pieces_en -%}
+                            {%- endif -%}
+                            {%- assign editorial_labels = editorial_notes | newline_to_br | split: '<br />' -%}
+                            {%- assign rw_pin_index = slot | minus: 1 -%}
+                            {%- assign rw_ed_label = editorial_labels[rw_pin_index] | strip -%}
+                            {%- if p != blank or rw_ed_label != blank -%}
+                              {%- assign pin_title = p.title | default: rw_ed_label -%}
+                              {%- if rw_brand_prefix != '' -%}
+                                {%- assign pin_title = pin_title | replace: 'VELTRIQ ', rw_brand_prefix -%}
+                              {%- endif -%}
+                              <button
+                                type="button"
+                                class="rw__pin"
+                                data-rw-pin="{{ slot }}"
+                                data-tip="0{{ slot }} · {{ pin_title | escape }}"
+                                style="left: {{ block.settings[x_key] }}%; top: {{ block.settings[y_key] }}%; --pi: {{ slot }};"
+                                aria-label="{{ slot }}: {{ pin_title | escape }}"
+                                tabindex="-1"
+                              >
+                                <span class="rw__pin-dot" aria-hidden="true">0{{ slot }}</span>
+                              </button>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {%- if block.settings.alt_2_image != blank or block.settings.alt_3_image != blank or block.settings.alt_4_image != blank -%}
+                    {%- liquid
+                      assign base_sw_label = block.settings.swatch_1_label
+                      if base_sw_label == blank
+                        assign base_sw_label = block.settings.product_1.title | default: look_title
+                      endif
+                      assign base_piece_title = block.settings.product_1.title | default: ''
+                      if rw_brand_prefix != ''
+                        assign base_sw_label = base_sw_label | replace: 'VELTRIQ ', rw_brand_prefix
+                        assign base_piece_title = base_piece_title | replace: 'VELTRIQ ', rw_brand_prefix
+                      endif
+                      assign base_sw_color = block.settings.swatch_1_color | default: '#48627a'
+                      assign base_src = ''
+                      assign base_probe = ''
+                      if block.settings.model_image != blank
+                        assign base_src = block.settings.model_image | image_url: width: 1080
+                        assign base_probe = block.settings.model_image | image_url: width: 120
+                      endif
+                    -%}
+                    <script type="application/json" data-rw-look-variants>
+                      [
+                        {
+                          "idx": 0,
+                          "color": {{ base_sw_color | json }},
+                          "label": {{ base_sw_label | json }},
+                          "src": {{ base_src | json }},
+                          "probe": {{ base_probe | json }},
+                          "pieceTitle": {{ base_piece_title | json }}
+                        }
+                        {%- for alt_n in (2..4) -%}
+                          {%- assign a_img_key = 'alt_' | append: alt_n | append: '_image' -%}
+                          {%- assign a_col_key = 'alt_' | append: alt_n | append: '_color' -%}
+                          {%- assign a_lbl_key = 'alt_' | append: alt_n | append: '_label' -%}
+                          {%- assign a_prd_key = 'alt_' | append: alt_n | append: '_product' -%}
+                          {%- assign a_img = block.settings[a_img_key] -%}
+                          {%- if a_img != blank -%}
+                            {%- assign a_prd = block.settings[a_prd_key] -%}
+                            {%- assign a_lbl = block.settings[a_lbl_key] -%}
+                            {%- if a_lbl == blank -%}
+                              {%- assign a_lbl = a_prd.title | default: look_title -%}
+                            {%- endif -%}
+                            {%- assign a_col = block.settings[a_col_key] | default: '#1f4a36' -%}
+                            {%- assign a_piece_title = a_prd.title | default: block.settings.product_1.title | default: '' -%}
+                            {%- if rw_brand_prefix != '' -%}
+                              {%- assign a_lbl = a_lbl | replace: 'VELTRIQ ', rw_brand_prefix -%}
+                              {%- assign a_piece_title = a_piece_title | replace: 'VELTRIQ ', rw_brand_prefix -%}
+                            {%- endif -%}
+                            ,{
+                              "idx": {{ alt_n | minus: 1 }},
+                              "color": {{ a_col | json }},
+                              "label": {{ a_lbl | json }},
+                              "src": {{ a_img | image_url: width: 1080 | json }},
+                              "probe": {{ a_img | image_url: width: 120 | json }},
+                              "pieceTitle": {{ a_piece_title | json }}
+                            }
+                          {%- endif -%}
+                        {%- endfor -%}
+                      ]
+                    </script>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <span class="rw__sweep" aria-hidden="true"></span>
+            <span class="rw__cursor" data-rw-cursor aria-hidden="true">
+              <span class="rw__cursor-in">
+                <span class="rw__cursor-label rw__cursor-drag">{{ 'sections.runway.cursor_drag' | t }}</span>
+                <span class="rw__cursor-label rw__cursor-view">{{ 'sections.runway.cursor_view' | t }}</span>
+              </span>
+            </span>
+            <span class="rw__walk" aria-hidden="true"><span class="rw__walk-line"></span></span>
+          </div>
+
+          <div class="rw__floor-ruler" aria-hidden="true">
+            <span>00</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90</span>
+          </div>
+
+          <div
+            class="rw__lb"
+            data-rw-lb
+            data-word="{{ 'sections.runway.look_word' | t | escape }}"
+            role="region"
+            aria-label="{{ 'sections.runway.view_look_generic' | t }}"
+            aria-hidden="true"
+          >
+            <div class="rw__lb-stage" data-rw-lb-stage></div>
+            <div class="rw__lb-top">
+              <p class="rw__lb-cap">
+                <span class="rw__lb-kicker" data-rw-lb-kicker></span>
+                <span class="rw__lb-name" data-rw-lb-name></span>
+              </p>
+              <button type="button" class="rw__lb-close" data-rw-zoom-close aria-label="{{ 'accessibility.close' | t }}">
+                {%- render 'icon', name: 'close', size: 16 -%}
+              </button>
+            </div>
+            <p class="rw__lb-hint">{{ 'sections.runway.tap_pin_hint' | t }}</p>
+          </div>
+        </div>
+
+        <aside class="rw__panel has-rule" aria-label="{{ 'sections.runway.in_this_look' | t }}">
+          <div class="rw__panel-inner">
+            <div class="rw__panel-head">
+              <div class="rw__panel-meta">
+                <span class="rw__dossier-tag" data-rw-dossier-idx>{{ 'sections.runway.in_this_look' | t }} // 01</span>
+                <span class="rw__label" data-rw-pieces></span>
+              </div>
+              <h3 class="rw__panel-title" data-rw-active-title dir="auto">{{ first_look_title | escape }}</h3>
+            </div>
+
+            {%- for block in look_blocks -%}
+              {%- liquid
+                assign look_title = block.settings.title | default: 'Silhouette'
+                assign piece_count = 0
+                assign display_piece_count = 0
+                assign rw_is_ar = false
+                assign rw_locale = request.locale.iso_code | slice: 0, 2
+                assign rw_outfit_notes = block.settings.outfit_pieces_en
+                if rw_locale == 'ar'
+                  assign rw_is_ar = true
+                  assign rw_outfit_notes = block.settings.outfit_pieces_ar | default: block.settings.outfit_pieces_en
+                endif
+                assign rw_outfit_rows = rw_outfit_notes | newline_to_br | split: '<br />'
+                assign bundle_total = 0
+                for slot in (1..5)
+                  assign pk = 'product_' | append: slot
+                  assign prod = block.settings[pk]
+                  assign rw_slot_index = slot | minus: 1
+                  assign rw_slot_label = rw_outfit_rows[rw_slot_index] | strip
+                  if prod != blank
+                    assign piece_count = piece_count | plus: 1
+                    if prod.available
+                      assign slot_price = prod.selected_or_first_available_variant.price | default: prod.price
+                      assign bundle_total = bundle_total | plus: slot_price
+                    endif
+                  endif
+                  if prod != blank or rw_slot_label != blank
+                    assign display_piece_count = display_piece_count | plus: 1
+                  endif
+                endfor
+                assign discount_pct = section.settings.bundle_discount | default: 0
+                assign discounted_total = bundle_total
+                if discount_pct > 0
+                  assign keep_pct = 100 | minus: discount_pct
+                  assign discounted_total = bundle_total | times: keep_pct | divided_by: 100
+                endif
+              -%}
+
+              <div class="rw__look-panel{% if forloop.first %} is-in{% endif %}" data-rw-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                <div class="rw__mhead">
+                  <span class="rw__mhead-title" dir="auto">{{ look_title | escape }}</span>
+                  <span class="rw__label">{{ 'sections.runway.pieces_count' | t: count: display_piece_count }}</span>
+                </div>
+
+                {%- if block.settings.alt_2_image != blank or block.settings.alt_3_image != blank or block.settings.alt_4_image != blank -%}
+                  {%- liquid
+                    assign sw1_label = block.settings.swatch_1_label
+                    if sw1_label == blank
+                      assign sw1_label = block.settings.product_1.title | default: look_title
+                    endif
+                    assign sw1_color = block.settings.swatch_1_color | default: '#48627a'
+                  -%}
+                  <div class="rw__swatches" data-rw-swatches>
+                    <span class="rw__swatches-meta" dir="auto">
+                      <span class="rw__swatches-kicker">{{ 'sections.runway.look_finish' | t }}:</span>
+                      <strong class="rw__swatch-name" data-rw-swatch-name>{{ sw1_label | escape }}</strong>
+                    </span>
+                    <div class="rw__swatch-row" role="group" aria-label="{{ 'sections.runway.choose_finish' | t }}">
+                      <button
+                        type="button"
+                        class="rw__swatch-btn is-active"
+                        data-rw-variant="0"
+                        aria-pressed="true"
+                        aria-label="{{ sw1_label | escape }}"
+                        title="{{ sw1_label | escape }}"
+                      >
+                        <span class="rw__swatch-chip" style="--rw-sw: {{ sw1_color }};" aria-hidden="true"></span>
+                      </button>
+                      {%- for alt_n in (2..4) -%}
+                        {%- assign a_img_key = 'alt_' | append: alt_n | append: '_image' -%}
+                        {%- assign a_col_key = 'alt_' | append: alt_n | append: '_color' -%}
+                        {%- assign a_lbl_key = 'alt_' | append: alt_n | append: '_label' -%}
+                        {%- assign a_prd_key = 'alt_' | append: alt_n | append: '_product' -%}
+                        {%- if block.settings[a_img_key] != blank -%}
+                          {%- assign a_lbl = block.settings[a_lbl_key] -%}
+                          {%- if a_lbl == blank -%}
+                            {%- assign a_lbl = block.settings[a_prd_key].title | default: look_title -%}
+                          {%- endif -%}
+                          {%- assign a_col = block.settings[a_col_key] | default: '#1f4a36' -%}
+                          <button
+                            type="button"
+                            class="rw__swatch-btn"
+                            data-rw-variant="{{ alt_n | minus: 1 }}"
+                            aria-pressed="false"
+                            aria-label="{{ a_lbl | escape }}"
+                            title="{{ a_lbl | escape }}"
+                          >
+                            <span class="rw__swatch-chip" style="--rw-sw: {{ a_col }};" aria-hidden="true"></span>
+                          </button>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+
+                <ul class="rw__items" role="list">
+                  {%- for slot in (1..5) -%}
+                    {%- assign pk = 'product_' | append: slot -%}
+                    {%- assign p = block.settings[pk] -%}
+                    {%- if p != blank -%}
+                      {%- render 'runway-card', p: p, slot: slot, section_id: section.id, block_id: block.id, edition: 'atelier', variant_idx: 0 -%}
+                    {%- else -%}
+                      {%- assign rw_piece_index = slot | minus: 1 -%}
+                      {%- assign rw_piece_label = rw_outfit_rows[rw_piece_index] | strip -%}
+                      {%- if rw_piece_label != blank -%}
+                        <li class="rw__item rw__item--editorial{% if slot == 1 %} rw__item--lead{% else %} rw__item--sub{% endif %}" data-rw-editorial-slot="{{ slot }}" style="--i: {{ slot }};">
+                          <span class="rw__media rw__editorial-media" aria-hidden="true"><span class="rw__num">0{{ slot }}</span><span class="rw__editorial-mark">✧</span></span>
+                          <div class="rw__info">
+                            <span class="rw__type">{% if rw_is_ar %}قطعة من اللوك{% else %}LOOK PIECE{% endif %}</span>
+                            <span class="rw__name" dir="auto">{{ rw_piece_label | escape }}</span>
+                            <span class="rw__editorial-note">{% if rw_is_ar %}للعرض فقط{% else %}Showcase only{% endif %}</span>
+                          </div>
+                        </li>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+
+                {%- assign has_alt_prd = false -%}
+                {%- if block.settings.alt_2_product != blank or block.settings.alt_3_product != blank or block.settings.alt_4_product != blank -%}
+                  {%- assign has_alt_prd = true -%}
+                {%- endif -%}
+                {%- if block.settings.product_1 != blank and has_alt_prd -%}
+                  <template data-rw-card-slot="0">
+                    {%- render 'runway-card', p: block.settings.product_1, slot: 1, section_id: section.id, block_id: block.id, edition: 'atelier', variant_idx: 0 -%}
+                  </template>
+                  {%- for alt_n in (2..4) -%}
+                    {%- assign a_prd_key = 'alt_' | append: alt_n | append: '_product' -%}
+                    {%- assign a_img_key = 'alt_' | append: alt_n | append: '_image' -%}
+                    {%- assign a_prd = block.settings[a_prd_key] -%}
+                    {%- if block.settings[a_img_key] != blank -%}
+                      {%- assign slot_prd = a_prd -%}
+                      {%- if slot_prd == blank -%}
+                        {%- assign slot_prd = block.settings.product_1 -%}
+                      {%- endif -%}
+                      {%- assign slot_vidx = alt_n | minus: 1 -%}
+                      <template data-rw-card-slot="{{ slot_vidx }}">
+                        {%- render 'runway-card', p: slot_prd, slot: 1, section_id: section.id, block_id: block.id, edition: 'atelier', variant_idx: slot_vidx -%}
+                      </template>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+
+                {%- if piece_count > 0 -%}
+                  <div
+                    class="rw__bundle has-rule"
+                    data-rw-bundle
+                    data-discount="{{ discount_pct }}"
+                    data-base-cents="{{ discounted_total }}"
+                    data-sample-formatted="{{ discounted_total | money | escape }}"
+                  >
+                    <p class="rw__msg" data-rw-msg role="status" aria-live="polite"></p>
+                    <div class="rw__bundle-row">
+                      <div class="rw__bundle-copy">
+                        <span class="rw__bundle-title">{{ 'sections.runway.complete_the_look' | t }}</span>
+                        {%- if discount_pct > 0 -%}
+                          <span class="rw__bundle-note">{{ 'sections.runway.bundle_note' | t: count: piece_count, percent: discount_pct }}</span>
+                        {%- endif -%}
+                      </div>
+                      <div class="rw__bundle-price">
+                        {%- if discount_pct > 0 -%}
+                          <s>{{ bundle_total | money }}</s>
+                          <strong data-rw-bundle-total>{{ discounted_total | money }}</strong>
+                        {%- else -%}
+                          <strong data-rw-bundle-total>{{ bundle_total | money }}</strong>
+                        {%- endif -%}
+                      </div>
+                    </div>
+
+                    <button type="button" class="rw__cta" data-rw-all>
+                      <span class="rw__cta-add">{{ 'sections.runway.add_full_look' | t }}</span>
+                      <span class="rw__cta-m"><span data-rw-cta-m-label>{{ 'sections.runway.add_full_look' | t }}</span> &middot; <span data-rw-bundle-total-m>{{ discounted_total | money }}</span></span>
+                      <span class="rw__cta-done">{{ 'sections.runway.full_look_added' | t }}</span>
+                      <svg class="rw__i-arrow" width="20" height="11" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
+                      <svg class="rw__i-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+                    </button>
+                  </div>
+                {%- endif -%}
+
+                <template data-rw-pieces-text>{{ 'sections.runway.pieces_count' | t: count: display_piece_count }}</template>
+              </div>
+            {%- endfor -%}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </runway-section>
+</section>
+{%- endcapture -%}
+
+{%- capture runway_classic_markup -%}
+<section id="looks" data-vq-slot="runway" data-vq-edition="classic" aria-label="{{ rw_heading | escape }}">
+  <runway-section-classic
+    id="RunwayClassic-{{ section.id }}"
+    class="rw rw--add-icon rw--popup rw--list has-dividers has-border color-{{ section.settings.color_scheme }}"
+    data-feel="{{ section.settings.walk_feel }}"
+    data-blur="{{ section.settings.depth_blur }}"
+    data-mblur="{{ section.settings.motion_blur }}"
+    data-style="{{ section.settings.desktop_style }}"
+    data-mstyle="{{ section.settings.mobile_style }}"
+    data-fit="true"
+    data-height-mode="original"
+    data-height-vh="100"
+    data-mheight-mode="custom"
+    data-mheight-vh="108"
+    data-autoplay="{{ section.settings.autoplay }}"
+    data-speed="{{ section.settings.autoplay_speed | times: 1000 }}"
+    data-after-add="{{ section.settings.after_add }}"
+    data-msg-choose="{{ 'sections.runway.choose_options' | t | escape }}"
+    data-msg-error="{{ 'sections.cart.cart_error' | t | escape }}"
+    data-msg-soldout="{{ 'products.product.sold_out' | t | escape }}"
+    style="--rw-speed: {{ section.settings.autoplay_speed }}s;"
+  >
+    <div class="rw__sticky">
+      <div class="rw__grid">
+        <div class="rw__left">
+          <div class="rw__head">
+            <div class="rw__intro">
+              {%- if rw_heading != blank -%}
+                <h2 class="rw__title" dir="auto">{{ rw_heading | escape }}</h2>
+              {%- endif -%}
+              {%- if rw_subheading != blank -%}
+                <p class="rw__sub" dir="auto">{{ rw_subheading | escape }}</p>
+              {%- endif -%}
+            </div>
+            <span class="rw__sr" aria-live="polite" aria-atomic="true" data-rw-live></span>
+          </div>
+
+          <div
+            class="rw__stage"
+            data-rw-stage
+            tabindex="0"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="{{ 'sections.runway.stage_label' | t }}"
+          >
+            {{ runway_actors_markup }}
+
+            <div class="rw__heroes" data-rw-heroes>
+              {%- for block in look_blocks -%}
+                {%- assign look_title = block.settings.title | default: 'Look' -%}
+                <div
+                  class="rw__hero{% if forloop.first %} is-on{% endif %}"
+                  data-rw-hero
+                  data-index="{{ forloop.index0 }}"
+                  data-name="{{ look_title | escape }}"
+                  data-label="{{ 'sections.runway.look_number' | t: number: forloop.index, title: look_title }}"
+                  {%- if block.settings.model_image != blank -%}
+                    data-probe="{{ block.settings.model_image | image_url: width: 120 }}"
+                  {%- endif -%}
+                  {{ block.shopify_attributes }}
+                >
+                  <div class="rw__morph">
+                    <span class="rw__shadow" aria-hidden="true"></span>
+                    <div class="rw__figure" style="--rw-ar: 0.5625;">
+                      <div class="rw__art">
+                        {%- if block.settings.model_image != blank -%}
+                          {{
+                            block.settings.model_image
+                            | image_url: width: 1080
+                            | image_tag:
+                              widths: '480, 640, 900, 1080',
+                              sizes: '(min-width: 1600px) 540px, (min-width: 750px) 420px, 320px',
+                              loading: 'lazy',
+                              decoding: 'async',
+                              data-model-image: '',
+                              draggable: 'false',
+                              alt: look_title | escape
+                          }}
+                        {%- else -%}
+                          {{ 'lifestyle-1' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+                        {%- endif -%}
+
+                        <button
+                          type="button"
+                          class="rw__zoom"
+                          data-rw-zoom
+                          aria-label="{{ 'sections.runway.view_look' | t: title: look_title }}"
+                          tabindex="-1"
+                        ></button>
+
+                        <div class="rw__pins">
+                          {%- for slot in (1..5) -%}
+                            {%- assign prod_key = 'product_' | append: slot -%}
+                            {%- assign x_key = 'pin_' | append: slot | append: '_x' -%}
+                            {%- assign y_key = 'pin_' | append: slot | append: '_y' -%}
+                            {%- assign p = block.settings[prod_key] -%}
+                            {%- assign editorial_notes = block.settings.outfit_pieces_en -%}
+                            {%- assign pin_locale = request.locale.iso_code | slice: 0, 2 -%}
+                            {%- if pin_locale == 'ar' -%}
+                              {%- assign editorial_notes = block.settings.outfit_pieces_ar | default: block.settings.outfit_pieces_en -%}
+                            {%- endif -%}
+                            {%- assign editorial_labels = editorial_notes | newline_to_br | split: '<br />' -%}
+                            {%- assign rw_pin_index = slot | minus: 1 -%}
+                            {%- assign rw_ed_label = editorial_labels[rw_pin_index] | strip -%}
+                            {%- if p != blank or rw_ed_label != blank -%}
+                              {%- assign pin_title = p.title | default: rw_ed_label -%}
+                              {%- if rw_brand_prefix != '' -%}
+                                {%- assign pin_title = pin_title | replace: 'VELTRIQ ', rw_brand_prefix -%}
+                              {%- endif -%}
+                              <button
+                                type="button"
+                                class="rw__pin"
+                                data-rw-pin="{{ slot }}"
+                                data-tip="{{ pin_title | escape }}"
+                                style="left: {{ block.settings[x_key] }}%; top: {{ block.settings[y_key] }}%; --pi: {{ slot }};"
+                                aria-label="{{ slot }}: {{ pin_title | escape }}"
+                                tabindex="-1"
+                              >
+                                <span class="rw__pin-dot" aria-hidden="true">{{ slot }}</span>
+                              </button>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {%- if block.settings.alt_2_image != blank or block.settings.alt_3_image != blank or block.settings.alt_4_image != blank -%}
+                    {%- liquid
+                      assign base_sw_label = block.settings.swatch_1_label
+                      if base_sw_label == blank
+                        assign base_sw_label = block.settings.product_1.title | default: look_title
+                      endif
+                      assign base_sw_color = block.settings.swatch_1_color | default: '#48627a'
+                      assign base_src = ''
+                      assign base_probe = ''
+                      if block.settings.model_image != blank
+                        assign base_src = block.settings.model_image | image_url: width: 1080
+                        assign base_probe = block.settings.model_image | image_url: width: 120
+                      endif
+                    -%}
+                    <script type="application/json" data-rw-look-variants>
+                      [
+                        {
+                          "idx": 0,
+                          "color": {{ base_sw_color | json }},
+                          "label": {{ base_sw_label | json }},
+                          "src": {{ base_src | json }},
+                          "probe": {{ base_probe | json }},
+                          "pieceTitle": {{ block.settings.product_1.title | default: '' | json }}
+                        }
+                        {%- for alt_n in (2..4) -%}
+                          {%- assign a_img_key = 'alt_' | append: alt_n | append: '_image' -%}
+                          {%- assign a_col_key = 'alt_' | append: alt_n | append: '_color' -%}
+                          {%- assign a_lbl_key = 'alt_' | append: alt_n | append: '_label' -%}
+                          {%- assign a_prd_key = 'alt_' | append: alt_n | append: '_product' -%}
+                          {%- assign a_img = block.settings[a_img_key] -%}
+                          {%- if a_img != blank -%}
+                            {%- assign a_prd = block.settings[a_prd_key] -%}
+                            {%- assign a_lbl = block.settings[a_lbl_key] -%}
+                            {%- if a_lbl == blank -%}
+                              {%- assign a_lbl = a_prd.title | default: look_title -%}
+                            {%- endif -%}
+                            {%- assign a_col = block.settings[a_col_key] | default: '#1f4a36' -%}
+                            {%- assign a_piece_title = a_prd.title | default: block.settings.product_1.title | default: '' -%}
+                            ,{
+                              "idx": {{ alt_n | minus: 1 }},
+                              "color": {{ a_col | json }},
+                              "label": {{ a_lbl | json }},
+                              "src": {{ a_img | image_url: width: 1080 | json }},
+                              "probe": {{ a_img | image_url: width: 120 | json }},
+                              "pieceTitle": {{ a_piece_title | json }}
+                            }
+                          {%- endif -%}
+                        {%- endfor -%}
+                      ]
+                    </script>
+                  {%- endif -%}
+                </div>
+              {%- endfor -%}
+            </div>
+
+            <span class="rw__sweep" aria-hidden="true"></span>
+            <span class="rw__cursor" data-rw-cursor aria-hidden="true">
+              <span class="rw__cursor-in">
+                <span class="rw__cursor-label rw__cursor-drag">{{ 'sections.runway.cursor_drag' | t }}</span>
+                <span class="rw__cursor-label rw__cursor-view">{{ 'sections.runway.cursor_view' | t }}</span>
+              </span>
+            </span>
+            <span class="rw__walk" aria-hidden="true"><span class="rw__walk-line"></span></span>
+          </div>
+
+          <div class="rw__controls">
+            <button type="button" class="rw__icon" data-rw-prev aria-label="{{ 'sections.runway.previous_look' | t }}">
+              <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M25 7H1M7 1L1 7l6 6"/></svg>
+            </button>
+
+            <div class="rw__ticks">
+              {%- for block in look_blocks -%}
+                {%- assign look_title = block.settings.title | default: 'Look' -%}
+                <button
+                  type="button"
+                  class="rw__tick"
+                  data-rw-tick="{{ forloop.index0 }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                  aria-label="{{ 'sections.runway.look_number' | t: number: forloop.index, title: look_title }}"
+                >
+                  <span class="rw__tick-bar" aria-hidden="true"></span>
+                  <span class="rw__tick-label" aria-hidden="true">
+                    {%- if forloop.index < 10 -%}0{%- endif -%}{{ forloop.index }}
+                    <span class="rw__tick-name">&nbsp;&nbsp;{{ look_title | escape }}</span>
+                  </span>
+                </button>
+              {%- endfor -%}
+            </div>
+
+            <button type="button" class="rw__icon rw__auto" data-rw-auto aria-pressed="false" aria-label="{{ 'accessibility.toggle_autoplay' | t }}">
+              <svg class="rw__i-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M7 4.5v15l12.5-7.5z"/></svg>
+              <svg class="rw__i-pause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.5 4.5h3.5v15H6.5zM14 4.5h3.5v15H14z"/></svg>
+            </button>
+
+            <button type="button" class="rw__icon" data-rw-next aria-label="{{ 'sections.runway.next_look' | t }}">
+              <svg width="26" height="14" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
+            </button>
+          </div>
+
+          <div
+            class="rw__lb"
+            data-rw-lb
+            data-word="{{ 'sections.runway.look_word' | t | escape }}"
+            role="region"
+            aria-label="{{ 'sections.runway.view_look_generic' | t }}"
+            aria-hidden="true"
+          >
+            <div class="rw__lb-stage" data-rw-lb-stage></div>
+            <div class="rw__lb-top">
+              <p class="rw__lb-cap">
+                <span class="rw__lb-kicker" data-rw-lb-kicker></span>
+                <span class="rw__lb-name" data-rw-lb-name></span>
+              </p>
+              <button type="button" class="rw__lb-close" data-rw-zoom-close aria-label="{{ 'accessibility.close' | t }}">
+                {%- render 'icon', name: 'close', size: 16 -%}
+              </button>
+            </div>
+            <p class="rw__lb-hint">{{ 'sections.runway.tap_pin_hint' | t }}</p>
+          </div>
+        </div>
+
+        <aside class="rw__panel has-rule" aria-label="{{ 'sections.runway.in_this_look' | t }}">
+          <div class="rw__panel-inner">
+            <div class="rw__panel-head">
+              <h3 class="rw__panel-title">{{ 'sections.runway.in_this_look' | t }}</h3>
+              <span class="rw__label" data-rw-pieces></span>
+            </div>
+
+            {%- for block in look_blocks -%}
+              {%- liquid
+                assign look_title = block.settings.title | default: 'Look'
+                assign piece_count = 0
+                assign display_piece_count = 0
+                assign rw_is_ar = false
+                assign rw_locale = request.locale.iso_code | slice: 0, 2
+                assign rw_outfit_notes = block.settings.outfit_pieces_en
+                if rw_locale == 'ar'
+                  assign rw_is_ar = true
+                  assign rw_outfit_notes = block.settings.outfit_pieces_ar | default: block.settings.outfit_pieces_en
+                endif
+                assign rw_outfit_rows = rw_outfit_notes | newline_to_br | split: '<br />'
+                assign bundle_total = 0
+                for slot in (1..5)
+                  assign pk = 'product_' | append: slot
+                  assign prod = block.settings[pk]
+                  assign rw_slot_index = slot | minus: 1
+                  assign rw_slot_label = rw_outfit_rows[rw_slot_index] | strip
+                  if prod != blank
+                    assign piece_count = piece_count | plus: 1
+                    if prod.available
+                      assign slot_price = prod.selected_or_first_available_variant.price | default: prod.price
+                      assign bundle_total = bundle_total | plus: slot_price
+                    endif
+                  endif
+                  if prod != blank or rw_slot_label != blank
+                    assign display_piece_count = display_piece_count | plus: 1
+                  endif
+                endfor
+                assign discount_pct = section.settings.bundle_discount | default: 0
+                assign discounted_total = bundle_total
+                if discount_pct > 0
+                  assign keep_pct = 100 | minus: discount_pct
+                  assign discounted_total = bundle_total | times: keep_pct | divided_by: 100
+                endif
+              -%}
+
+              <div class="rw__look-panel{% if forloop.first %} is-in{% endif %}" data-rw-panel="{{ forloop.index0 }}"{% unless forloop.first %} hidden{% endunless %}>
+                <div class="rw__mhead">
+                  <span class="rw__mhead-title" dir="auto">{{ look_title | escape }}</span>
+                  <span class="rw__label">{{ 'sections.runway.pieces_count' | t: count: display_piece_count }}</span>
+                </div>
+
+                {%- if block.settings.alt_2_image != blank or block.settings.alt_3_image != blank or block.settings.alt_4_image != blank -%}
+                  {%- liquid
+                    assign sw1_label = block.settings.swatch_1_label
+                    if sw1_label == blank
+                      assign sw1_label = block.settings.product_1.title | default: look_title
+                    endif
+                    assign sw1_color = block.settings.swatch_1_color | default: '#48627a'
+                  -%}
+                  <div class="rw__swatches" data-rw-swatches>
+                    <span class="rw__swatches-meta" dir="auto">
+                      <span class="rw__swatches-kicker">{{ 'sections.runway.look_finish' | t }}:</span>
+                      <strong class="rw__swatch-name" data-rw-swatch-name>{{ sw1_label | escape }}</strong>
+                    </span>
+                    <div class="rw__swatch-row" role="group" aria-label="{{ 'sections.runway.choose_finish' | t }}">
+                      <button
+                        type="button"
+                        class="rw__swatch-btn is-active"
+                        data-rw-variant="0"
+                        aria-pressed="true"
+                        aria-label="{{ sw1_label | escape }}"
+                        title="{{ sw1_label | escape }}"
+                      >
+                        <span class="rw__swatch-chip" style="--rw-sw: {{ sw1_color }};" aria-hidden="true"></span>
+                      </button>
+                      {%- for alt_n in (2..4) -%}
+                        {%- assign a_img_key = 'alt_' | append: alt_n | append: '_image' -%}
+                        {%- assign a_col_key = 'alt_' | append: alt_n | append: '_color' -%}
+                        {%- assign a_lbl_key = 'alt_' | append: alt_n | append: '_label' -%}
+                        {%- assign a_prd_key = 'alt_' | append: alt_n | append: '_product' -%}
+                        {%- if block.settings[a_img_key] != blank -%}
+                          {%- assign a_lbl = block.settings[a_lbl_key] -%}
+                          {%- if a_lbl == blank -%}
+                            {%- assign a_lbl = block.settings[a_prd_key].title | default: look_title -%}
+                          {%- endif -%}
+                          {%- assign a_col = block.settings[a_col_key] | default: '#1f4a36' -%}
+                          <button
+                            type="button"
+                            class="rw__swatch-btn"
+                            data-rw-variant="{{ alt_n | minus: 1 }}"
+                            aria-pressed="false"
+                            aria-label="{{ a_lbl | escape }}"
+                            title="{{ a_lbl | escape }}"
+                          >
+                            <span class="rw__swatch-chip" style="--rw-sw: {{ a_col }};" aria-hidden="true"></span>
+                          </button>
+                        {%- endif -%}
+                      {%- endfor -%}
+                    </div>
+                  </div>
+                {%- endif -%}
+
+                <ul class="rw__items" role="list">
+                  {%- for slot in (1..5) -%}
+                    {%- assign pk = 'product_' | append: slot -%}
+                    {%- assign p = block.settings[pk] -%}
+                    {%- if p != blank -%}
+                      {%- render 'runway-card', p: p, slot: slot, section_id: section.id, block_id: block.id, edition: 'classic', variant_idx: 0 -%}
+                    {%- else -%}
+                      {%- assign rw_piece_index = slot | minus: 1 -%}
+                      {%- assign rw_piece_label = rw_outfit_rows[rw_piece_index] | strip -%}
+                      {%- if rw_piece_label != blank -%}
+                        <li class="rw__item rw__item--editorial" data-rw-editorial-slot="{{ slot }}" style="--i: {{ slot }};">
+                          <span class="rw__media rw__editorial-media" aria-hidden="true"><span class="rw__num">0{{ slot }}</span><span class="rw__editorial-mark">✧</span></span>
+                          <div class="rw__info">
+                            <span class="rw__type">{% if rw_is_ar %}قطعة من اللوك{% else %}LOOK PIECE{% endif %}</span>
+                            <span class="rw__name" dir="auto">{{ rw_piece_label | escape }}</span>
+                            <span class="rw__editorial-note">{% if rw_is_ar %}للعرض فقط{% else %}Showcase only{% endif %}</span>
+                          </div>
+                        </li>
+                      {%- endif -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                </ul>
+
+                {%- assign has_alt_prd = false -%}
+                {%- if block.settings.alt_2_product != blank or block.settings.alt_3_product != blank or block.settings.alt_4_product != blank -%}
+                  {%- assign has_alt_prd = true -%}
+                {%- endif -%}
+                {%- if block.settings.product_1 != blank and has_alt_prd -%}
+                  <template data-rw-card-slot="0">
+                    {%- render 'runway-card', p: block.settings.product_1, slot: 1, section_id: section.id, block_id: block.id, edition: 'classic', variant_idx: 0 -%}
+                  </template>
+                  {%- for alt_n in (2..4) -%}
+                    {%- assign a_prd_key = 'alt_' | append: alt_n | append: '_product' -%}
+                    {%- assign a_img_key = 'alt_' | append: alt_n | append: '_image' -%}
+                    {%- assign a_prd = block.settings[a_prd_key] -%}
+                    {%- if block.settings[a_img_key] != blank -%}
+                      {%- assign slot_prd = a_prd -%}
+                      {%- if slot_prd == blank -%}
+                        {%- assign slot_prd = block.settings.product_1 -%}
+                      {%- endif -%}
+                      {%- assign slot_vidx = alt_n | minus: 1 -%}
+                      <template data-rw-card-slot="{{ slot_vidx }}">
+                        {%- render 'runway-card', p: slot_prd, slot: 1, section_id: section.id, block_id: block.id, edition: 'classic', variant_idx: slot_vidx -%}
+                      </template>
+                    {%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+
+                {%- if piece_count > 0 -%}
+                  <div
+                    class="rw__bundle has-rule"
+                    data-rw-bundle
+                    data-discount="{{ discount_pct }}"
+                    data-base-cents="{{ discounted_total }}"
+                    data-sample-formatted="{{ discounted_total | money | escape }}"
+                  >
+                    <p class="rw__msg" data-rw-msg role="status" aria-live="polite"></p>
+                    <div class="rw__bundle-row">
+                      <div class="rw__bundle-copy">
+                        <span class="rw__bundle-title">{{ 'sections.runway.complete_the_look' | t }}</span>
+                        {%- if discount_pct > 0 -%}
+                          <span class="rw__bundle-note">{{ 'sections.runway.bundle_note' | t: count: piece_count, percent: discount_pct }}</span>
+                        {%- endif -%}
+                      </div>
+                      <div class="rw__bundle-price">
+                        {%- if discount_pct > 0 -%}
+                          <s>{{ bundle_total | money }}</s>
+                          <strong data-rw-bundle-total>{{ discounted_total | money }}</strong>
+                        {%- else -%}
+                          <strong data-rw-bundle-total>{{ bundle_total | money }}</strong>
+                        {%- endif -%}
+                      </div>
+                    </div>
+
+                    <button type="button" class="rw__cta" data-rw-all>
+                      <span class="rw__cta-add">{{ 'sections.runway.add_full_look' | t }}</span>
+                      <span class="rw__cta-m">{{ 'sections.runway.add_full_look' | t }} &middot; <span data-rw-bundle-total-m>{{ discounted_total | money }}</span></span>
+                      <span class="rw__cta-done">{{ 'sections.runway.full_look_added' | t }}</span>
+                      <svg class="rw__i-arrow" width="22" height="12" viewBox="0 0 26 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 7h24M19 1l6 6-6 6"/></svg>
+                      <svg class="rw__i-spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M12 3a9 9 0 1 1-9 9"/></svg>
+                    </button>
+                  </div>
+                {%- endif -%}
+
+                <template data-rw-pieces-text>{{ 'sections.runway.pieces_count' | t: count: display_piece_count }}</template>
+              </div>
+            {%- endfor -%}
+          </div>
+        </aside>
+      </div>
+    </div>
+  </runway-section-classic>
+</section>
+{%- endcapture -%}
+
+{%- if runway_edition == 'classic' -%}
+  {{ 'section-runway-looks-classic.css' | asset_url | stylesheet_tag }}
+  {{ runway_classic_markup }}
+  <script src="{{ 'section-runway-looks-classic.js' | asset_url }}" defer></script>
+  {%- if request.design_mode -%}
+    <template
+      data-vq-tpl="runway"
+      data-vq-tpl-edition="atelier"
+      data-css="{{ 'section-runway-looks.css' | asset_url }}"
+      data-js="{{ 'section-runway-looks.js' | asset_url }}"
+    >{{ runway_atelier_markup }}</template>
+  {%- endif -%}
+{%- else -%}
+  {{ 'section-runway-looks.css' | asset_url | stylesheet_tag }}
+  {{ runway_atelier_markup }}
+  <script src="{{ 'section-runway-looks.js' | asset_url }}" defer></script>
+  {%- if request.design_mode -%}
+    <template
+      data-vq-tpl="runway"
+      data-vq-tpl-edition="classic"
+      data-css="{{ 'section-runway-looks-classic.css' | asset_url }}"
+      data-js="{{ 'section-runway-looks-classic.js' | asset_url }}"
+    >{{ runway_classic_markup }}</template>
+  {%- endif -%}
+{%- endif -%}
+{%- endif -%}
+
+<style>
+[data-vq-slot="runway"] .rw__item--editorial .rw__editorial-media{display:grid;place-items:center;min-height:56px;position:relative;background:color-mix(in srgb,currentColor 7%,transparent)}
+[data-vq-slot="runway"] .rw__editorial-mark{font-size:1.35rem;opacity:.65;line-height:1}
+[data-vq-slot="runway"] .rw__item--editorial.is-hot{outline:1px solid currentColor;outline-offset:-2px;background:color-mix(in srgb,currentColor 8%,transparent)}
+[data-vq-slot="runway"] .rw__editorial-note{display:block;margin-block-start:.3rem;font-size:.72rem;opacity:.75}
+</style>
+
+{% schema %}
+{
+  "name": "t:sections.runway.name",
+  "tag": "div",
+  "class": "section-runway-looks",
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "edition",
+      "label": "t:sections.all.edition.label",
+      "default": "atelier",
+      "options": [
+        {
+          "value": "atelier",
+          "label": "t:sections.all.edition.atelier"
+        },
+        {
+          "value": "classic",
+          "label": "t:sections.all.edition.classic"
+        }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:sections.atelier_departments.settings.kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.runway.settings.heading.label"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:sections.runway.settings.subheading.label"
+    },
+    {
+      "type": "select",
+      "id": "desktop_style",
+      "label": "t:sections.runway.settings.desktop_style.label",
+      "default": "cinema",
+      "options": [
+        {
+          "value": "cinema",
+          "label": "t:sections.runway.settings.style.cinema"
+        },
+        {
+          "value": "ring",
+          "label": "t:sections.runway.settings.style.ring"
+        },
+        {
+          "value": "classic",
+          "label": "t:sections.runway.settings.style.classic"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "mobile_style",
+      "label": "t:sections.runway.settings.mobile_style.label",
+      "default": "classic",
+      "options": [
+        {
+          "value": "classic",
+          "label": "t:sections.runway.settings.style.classic"
+        },
+        {
+          "value": "cinema",
+          "label": "t:sections.runway.settings.style.cinema"
+        },
+        {
+          "value": "ring",
+          "label": "t:sections.runway.settings.style.ring"
+        }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "walk_feel",
+      "label": "t:sections.runway.settings.walk_feel.label",
+      "default": "balanced",
+      "options": [
+        {
+          "value": "soft",
+          "label": "t:sections.runway.settings.feel.soft"
+        },
+        {
+          "value": "balanced",
+          "label": "t:sections.runway.settings.feel.balanced"
+        },
+        {
+          "value": "snappy",
+          "label": "t:sections.runway.settings.feel.snappy"
+        }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "depth_blur",
+      "label": "t:sections.runway.settings.depth_blur.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "motion_blur",
+      "label": "t:sections.runway.settings.motion_blur.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.runway.settings.autoplay.label",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "autoplay_speed",
+      "label": "t:sections.runway.settings.autoplay_speed.label",
+      "min": 3,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "after_add",
+      "label": "t:sections.runway.settings.after_add.label",
+      "default": "drawer",
+      "options": [
+        {
+          "value": "drawer",
+          "label": "t:sections.runway.settings.after_add.drawer"
+        },
+        {
+          "value": "stay",
+          "label": "t:sections.runway.settings.after_add.stay"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "bundle_discount",
+      "label": "t:sections.runway.settings.bundle_discount.label",
+      "info": "t:sections.runway.settings.bundle_discount.info",
+      "min": 0,
+      "max": 30,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "t:sections.runway.blocks.look.name",
+      "limit": 11,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.runway.blocks.look.settings.title.label",
+          "default": "Atelier Overlayer"
+        },
+        {
+          "type": "image_picker",
+          "id": "model_image",
+          "label": "t:sections.runway.blocks.look.settings.model_image.label",
+          "info": "t:sections.runway.blocks.look.settings.model_image.info"
+        },
+        {
+          "type": "header",
+          "content": "Outfit pieces"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "t:sections.runway.blocks.look.settings.product_1.label"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "t:sections.runway.blocks.look.settings.product_2.label"
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "t:sections.runway.blocks.look.settings.product_3.label"
+        },
+        {
+          "type": "product",
+          "id": "product_4",
+          "label": "Piece 4"
+        },
+        {
+          "type": "product",
+          "id": "product_5",
+          "label": "Piece 5"
+        },
+        {
+          "type": "textarea",
+          "id": "outfit_pieces_en",
+          "label": "Display-only piece names (English)",
+          "info": "One line per slot. Used when that slot has no linked product."
+        },
+        {
+          "type": "textarea",
+          "id": "outfit_pieces_ar",
+          "label": "Display-only piece names (Arabic)",
+          "info": "Same slot order as English."
+        },
+        {
+          "type": "header",
+          "content": "Product pin positions"
+        },
+        {
+          "type": "range",
+          "id": "pin_1_x",
+          "label": "t:sections.runway.blocks.look.settings.pin_1_x.label",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "pin_1_y",
+          "label": "t:sections.runway.blocks.look.settings.pin_1_y.label",
+          "min": 10,
+          "max": 96,
+          "step": 1,
+          "unit": "%",
+          "default": 32
+        },
+        {
+          "type": "range",
+          "id": "pin_2_x",
+          "label": "t:sections.runway.blocks.look.settings.pin_2_x.label",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 48
+        },
+        {
+          "type": "range",
+          "id": "pin_2_y",
+          "label": "t:sections.runway.blocks.look.settings.pin_2_y.label",
+          "min": 10,
+          "max": 96,
+          "step": 1,
+          "unit": "%",
+          "default": 58
+        },
+        {
+          "type": "range",
+          "id": "pin_3_x",
+          "label": "t:sections.runway.blocks.look.settings.pin_3_x.label",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 46
+        },
+        {
+          "type": "range",
+          "id": "pin_3_y",
+          "label": "t:sections.runway.blocks.look.settings.pin_3_y.label",
+          "min": 10,
+          "max": 96,
+          "step": 1,
+          "unit": "%",
+          "default": 90
+        },
+        {
+          "type": "range",
+          "id": "pin_4_x",
+          "label": "Piece 4 pin X",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 65
+        },
+        {
+          "type": "range",
+          "id": "pin_4_y",
+          "label": "Piece 4 pin Y",
+          "min": 10,
+          "max": 96,
+          "step": 1,
+          "unit": "%",
+          "default": 72
+        },
+        {
+          "type": "range",
+          "id": "pin_5_x",
+          "label": "Piece 5 pin X",
+          "min": 10,
+          "max": 90,
+          "step": 1,
+          "unit": "%",
+          "default": 62
+        },
+        {
+          "type": "range",
+          "id": "pin_5_y",
+          "label": "Piece 5 pin Y",
+          "min": 10,
+          "max": 96,
+          "step": 1,
+          "unit": "%",
+          "default": 88
+        },
+        {
+          "type": "header",
+          "content": "t:sections.runway.blocks.look.settings.header_colorways.content"
+        },
+        {
+          "type": "color",
+          "id": "swatch_1_color",
+          "label": "t:sections.runway.blocks.look.settings.swatch_1_color.label",
+          "default": "#48627a"
+        },
+        {
+          "type": "text",
+          "id": "swatch_1_label",
+          "label": "t:sections.runway.blocks.look.settings.swatch_1_label.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.runway.blocks.look.settings.header_alt_2.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "alt_2_image",
+          "label": "t:sections.runway.blocks.look.settings.alt_2_image.label",
+          "info": "t:sections.runway.blocks.look.settings.alt_2_image.info"
+        },
+        {
+          "type": "color",
+          "id": "alt_2_color",
+          "label": "t:sections.runway.blocks.look.settings.alt_2_color.label",
+          "default": "#1f4a36"
+        },
+        {
+          "type": "text",
+          "id": "alt_2_label",
+          "label": "t:sections.runway.blocks.look.settings.alt_2_label.label"
+        },
+        {
+          "type": "product",
+          "id": "alt_2_product",
+          "label": "t:sections.runway.blocks.look.settings.alt_2_product.label",
+          "info": "t:sections.runway.blocks.look.settings.alt_2_product.info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.runway.blocks.look.settings.header_alt_3.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "alt_3_image",
+          "label": "t:sections.runway.blocks.look.settings.alt_3_image.label"
+        },
+        {
+          "type": "color",
+          "id": "alt_3_color",
+          "label": "t:sections.runway.blocks.look.settings.alt_3_color.label",
+          "default": "#7d3b32"
+        },
+        {
+          "type": "text",
+          "id": "alt_3_label",
+          "label": "t:sections.runway.blocks.look.settings.alt_3_label.label"
+        },
+        {
+          "type": "product",
+          "id": "alt_3_product",
+          "label": "t:sections.runway.blocks.look.settings.alt_3_product.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.runway.blocks.look.settings.header_alt_4.content"
+        },
+        {
+          "type": "image_picker",
+          "id": "alt_4_image",
+          "label": "t:sections.runway.blocks.look.settings.alt_4_image.label"
+        },
+        {
+          "type": "color",
+          "id": "alt_4_color",
+          "label": "t:sections.runway.blocks.look.settings.alt_4_color.label",
+          "default": "#1c1d1f"
+        },
+        {
+          "type": "text",
+          "id": "alt_4_label",
+          "label": "t:sections.runway.blocks.look.settings.alt_4_label.label"
+        },
+        {
+          "type": "product",
+          "id": "alt_4_product",
+          "label": "t:sections.runway.blocks.look.settings.alt_4_product.label"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.runway.presets.name",
+      "blocks": [
+        {
+          "type": "look",
+          "settings": {
+            "title": "Atelier Overlayer"
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "title": "Nocturne Tailoring"
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "title": "Concrete Drape"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

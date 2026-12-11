@@ -1,0 +1,828 @@
+{%- if section.settings.enable_section != false -%}
+{%- liquid
+  assign footer_edition = section.settings.edition
+  if footer_edition == blank
+    assign footer_edition = 'atelier'
+  endif
+  assign ig_url = settings.social_instagram_link
+  assign tt_url = settings.social_tiktok_link
+  assign pin_url = settings.social_pinterest_link
+  assign yt_url = settings.social_youtube_link
+  assign x_url = settings.social_x_link
+  assign fb_url = settings.social_facebook_link
+
+
+  if section.settings.show_instagram == false
+    assign ig_url = blank
+  endif
+  if section.settings.show_tiktok == false
+    assign tt_url = blank
+  endif
+  if section.settings.show_pinterest == false
+    assign pin_url = blank
+  endif
+  if section.settings.show_youtube == false
+    assign yt_url = blank
+  endif
+  if section.settings.show_x == false
+    assign x_url = blank
+  endif
+  if section.settings.show_facebook == false
+    assign fb_url = blank
+  endif
+
+  assign any_social_url = ig_url | append: tt_url | append: fb_url | append: pin_url | append: yt_url | append: x_url
+  assign has_visible_social = false
+  if section.settings.show_social and any_social_url != blank
+    assign has_visible_social = true
+  endif
+
+  assign nl_kicker = section.settings.newsletter_kicker
+  if nl_kicker == blank
+    assign nl_kicker = 'sections.footer.default_newsletter_kicker' | t
+  endif
+  assign nl_heading = section.settings.newsletter_heading
+  if nl_heading == blank
+    assign nl_heading = 'sections.footer.default_newsletter_heading' | t
+  endif
+  assign nl_desc = section.settings.newsletter_description
+  if nl_desc == blank
+    assign nl_desc = 'sections.footer.default_newsletter_description' | t
+  endif
+
+  assign brand_block = blank
+  assign contact_email = blank
+  for block in section.blocks
+    if block.type == 'brand_info'
+      if brand_block == blank
+        assign brand_block = block
+      endif
+      if contact_email == blank and block.settings.contact_email != blank
+        assign contact_email = block.settings.contact_email
+      endif
+    endif
+  endfor
+
+  assign studio_email = contact_email
+  if studio_email == blank
+    assign studio_email = settings.seo_contact_email
+  endif
+
+  assign cta_label = section.settings.contact_label
+  if cta_label == blank
+    assign cta_label = 'sections.footer.contact_us' | t
+  endif
+
+  assign cta_href = blank
+  if section.settings.contact_url != blank
+    assign cta_href = section.settings.contact_url
+  endif
+
+  assign brand_display = settings.brand_name | default: shop.name
+  assign mon_brand = brand_display
+-%}
+
+{%- assign footer_lang_base = request.locale.iso_code | slice: 0, 2 -%}
+{%- capture footer_atelier_markup -%}
+<footer
+  class="vq-footer color-{{ section.settings.color_scheme }}"
+  data-vq-slot="footer"
+  data-vq-edition="atelier"
+  data-vq-footer-reveal
+  role="contentinfo"
+>
+  <div class="vq-footer__container">
+    <div class="vq-footer__main">
+      <div class="vq-footer__brand-col" {% if brand_block != blank %}{{ brand_block.shopify_attributes }}{% endif %}>
+        <a href="{{ routes.root_url }}" class="vq-footer__brand-link" aria-label="{{ brand_display | escape }}">
+          {%- render 'brand-logo', context: 'footer' -%}
+        </a>
+
+        {%- if brand_block != blank and brand_block.settings.description != blank -%}
+          <div class="vq-footer__brand-desc" dir="auto">
+            {{ brand_block.settings.description }}
+          </div>
+        {%- else -%}
+          <p class="vq-footer__brand-desc" dir="auto">
+            {{ 'sections.atelier_craft.default_spec_body' | t }}
+          </p>
+        {%- endif -%}
+
+        {%- if studio_email != blank -%}
+          <div class="vq-footer__direct-meta">
+            <span class="vq-footer__direct-kicker">{{ 'sections.footer.direct_contact' | t }}</span>
+            <a href="mailto:{{ studio_email | escape }}" class="vq-footer__direct-email">{{ studio_email | escape }}</a>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if shop.shipping_policy != blank or shop.refund_policy != blank or pages['contact'] != blank -%}
+        <nav class="vq-footer__quick" aria-label="{% if footer_lang_base == 'ar' %}روابط خدمة العملاء{% else %}Client service shortcuts{% endif %}">
+          {%- if shop.shipping_policy != blank -%}<a href="{{ shop.shipping_policy.url }}">{% if footer_lang_base == 'ar' %}الشحن{% else %}Shipping{% endif %}</a>{%- endif -%}
+          {%- if shop.refund_policy != blank -%}<a href="{{ shop.refund_policy.url }}">{% if footer_lang_base == 'ar' %}الاسترجاع{% else %}Returns{% endif %}</a>{%- endif -%}
+          {%- if pages['contact'] != blank -%}<a data-vq-footer-quick-contact href="{{ pages['contact'].url }}">{% if footer_lang_base == 'ar' %}تواصل معنا{% else %}Contact{% endif %}</a>{%- endif -%}
+        </nav>
+      {%- endif -%}
+
+      <div class="vq-footer__nav-cols">
+        {%- assign nav_idx = 0 -%}
+        {%- assign shown_footer_urls = '|' -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'link_list' -%}
+            {%- assign nav_idx = nav_idx | plus: 1 -%}
+            {%- if block.settings.heading != blank -%}
+              {%- assign footer_nav_label = block.settings.heading | escape -%}
+            {%- else -%}
+              {%- assign footer_nav_label = 'sections.footer.navigation' | t -%}
+            {%- endif -%}
+            {%- if footer_lang_base == 'ar' -%}
+              {%- case footer_nav_label -%}
+                {%- when 'Collections' -%}{%- assign footer_nav_label = 'المجموعات' -%}
+                {%- when 'Client Desk' -%}{%- assign footer_nav_label = 'خدمة العملاء' -%}
+                {%- when 'Policies' -%}{%- assign footer_nav_label = 'السياسات' -%}
+              {%- endcase -%}
+            {%- endif -%}
+            <nav
+              class="vq-footer__link-col"
+              style="--vq-col-i: {{ nav_idx }};"
+              aria-label="{{ footer_nav_label }}"
+              {{ block.shopify_attributes }}
+            >
+              <details class="vq-footer__disclosure" open data-vq-footer-disclosure>
+              <summary class="vq-footer__toggle" dir="auto"><span>{{ footer_nav_label }}</span><span class="vq-footer__toggle-icon" aria-hidden="true"></span></summary>
+              {%- if section.settings.show_column_headings and block.settings.heading != blank -%}
+                <h3 class="vq-footer__col-title" dir="auto">{{ footer_nav_label }}</h3>
+              {%- endif -%}
+
+              {%- liquid
+                assign footer_menu = linklists[block.settings.menu]
+                assign use_custom_menu = false
+                if footer_menu != blank and footer_menu.links.size > 0
+                  assign use_custom_menu = true
+                  if nav_idx == 1 and footer_menu.links.size <= 2 and footer_menu.links.first.url == routes.search_url
+                    assign use_custom_menu = false
+                  endif
+                endif
+              -%}
+              {%- if use_custom_menu -%}
+                <ul class="vq-footer__nav-list" role="list">
+                  {%- for link in footer_menu.links -%}
+                    {%- assign footer_link_token = link.url | prepend: '|' | append: '|' -%}
+                    {%- unless shown_footer_urls contains footer_link_token -%}
+                      {%- assign shown_footer_urls = shown_footer_urls | append: link.url | append: '|' -%}
+                    <li>
+                      <a href="{{ link.url }}" class="vq-footer__nav-link" {% if link.current %}aria-current="page"{% endif %}>
+                        <span class="vq-footer__nav-text">{{ link.title | escape }}</span>
+                      </a>
+                    </li>
+                    {%- endunless -%}
+                  {%- endfor -%}
+                </ul>
+              {%- elsif nav_idx == 1 -%}
+                <ul class="vq-footer__nav-list" role="list">
+                  <li><a href="{{ routes.all_products_collection_url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.header.catalog' | t }}</span></a></li>
+                  <li><a href="{{ routes.collections_url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'templates.collections.title' | t }}</span></a></li>
+                  <li><a href="{{ routes.root_url }}#rail" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.footer.col_rail' | t }}</span></a></li>
+                  <li><a href="{{ routes.root_url }}#looks" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.footer.col_runway' | t }}</span></a></li>
+                  <li><a href="{{ routes.root_url }}#shoes" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.footer.col_footwear' | t }}</span></a></li>
+                </ul>
+              {%- elsif nav_idx == 2 -%}
+                <ul class="vq-footer__nav-list" role="list">
+                  {%- if pages['contact'] != blank -%}
+                    <li><a href="{{ pages['contact'].url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.footer.contact_us' | t }}</span></a></li>
+                  {%- endif -%}
+                  <li><a href="{{ routes.search_url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'general.search.search' | t }}</span></a></li>
+                  <li><a href="{{ routes.cart_url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.cart.title' | t }}</span></a></li>
+                  {%- if shop.customer_accounts_enabled -%}
+                    <li><a href="{{ routes.account_login_url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'customer.login_page.sign_in' | t }}</span></a></li>
+                    <li><a href="{{ routes.account_register_url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'customer.login_page.create_account' | t }}</span></a></li>
+                  {%- endif -%}
+                </ul>
+              {%- else -%}
+                <ul class="vq-footer__nav-list" role="list">
+                  {%- if shop.policies.size > 0 -%}
+                    {%- for policy in shop.policies limit: 4 -%}
+                      {%- if policy != blank -%}
+                        {%- assign shown_footer_urls = shown_footer_urls | append: policy.url | append: '|' -%}
+                        <li><a href="{{ policy.url }}" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ policy.title | escape }}</span></a></li>
+                      {%- endif -%}
+                    {%- endfor -%}
+                  {%- else -%}
+                    <li><a href="{{ routes.root_url }}#atelier-departments" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.footer.col_departments' | t }}</span></a></li>
+                    <li><a href="{{ routes.root_url }}#atelier-lookbook" class="vq-footer__nav-link"><span class="vq-footer__nav-text">{{ 'sections.footer.col_lookbook' | t }}</span></a></li>
+                  {%- endif -%}
+                </ul>
+              {%- endif -%}
+              </details>
+            </nav>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="vq-footer__social-col" style="--vq-col-i: 4;">
+        {%- if has_visible_social -%}
+          <ul class="vq-footer__social-row" role="list">
+            {%- for slot in (1..6) -%}
+              {%- liquid
+                case slot
+                  when 1
+                    assign s_url = ig_url
+                    assign s_icon = 'instagram'
+                    assign s_name = 'Instagram'
+                    assign s_sz = 18
+                  when 2
+                    assign s_url = tt_url
+                    assign s_icon = 'tiktok'
+                    assign s_name = 'TikTok'
+                    assign s_sz = 18
+                  when 3
+                    assign s_url = fb_url
+                    assign s_icon = 'facebook'
+                    assign s_name = 'Facebook'
+                    assign s_sz = 18
+                  when 4
+                    assign s_url = pin_url
+                    assign s_icon = 'pinterest'
+                    assign s_name = 'Pinterest'
+                    assign s_sz = 18
+                  when 5
+                    assign s_url = yt_url
+                    assign s_icon = 'youtube'
+                    assign s_name = 'YouTube'
+                    assign s_sz = 18
+                  when 6
+                    assign s_url = x_url
+                    assign s_icon = 'x'
+                    assign s_name = 'X'
+                    assign s_sz = 16
+                endcase
+              -%}
+              {%- if s_url != blank -%}
+                <li>
+                  <a
+                    href="{{ s_url }}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="vq-footer__social-card"
+                    aria-label="{{ s_name }}"
+                  >
+                    {%- render 'icon', name: s_icon, size: s_sz -%}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if cta_href != blank -%}
+          <a href="{{ cta_href | escape }}" class="vq-footer__contact-btn" data-vq-cta-pill>
+            <span class="vq-footer__cta-track">
+              <span class="vq-footer__cta-text">{{ cta_label | escape }}</span>
+              <span class="vq-footer__cta-clone" aria-hidden="true">{{ cta_label | escape }}</span>
+            </span>
+          </a>
+        {%- else -%}
+          <button
+            type="button"
+            class="vq-footer__contact-btn"
+            data-vq-drawer-open="vq-contact-drawer"
+            aria-haspopup="dialog"
+            aria-controls="vq-contact-drawer"
+            data-vq-cta-pill
+          >
+            <span class="vq-footer__cta-track">
+              <span class="vq-footer__cta-text">{{ cta_label | escape }}</span>
+              <span class="vq-footer__cta-clone" aria-hidden="true">{{ cta_label | escape }}</span>
+            </span>
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.show_newsletter -%}
+      <div class="vq-footer__nl">
+        <div class="vq-footer__nl-copy">
+          <h2 id="FooterNewsletterHeading-{{ section.id }}" class="vq-footer__nl-title" dir="auto">{{ nl_heading | escape }}</h2>
+          {%- if nl_desc != blank -%}
+            <p class="vq-footer__nl-desc" dir="auto">{{ nl_desc | escape }}</p>
+          {%- endif -%}
+        </div>
+        <div class="vq-footer__nl-form">
+          {%- form 'customer', id: 'FooterNewsletterForm', class: 'vq-newsletter-form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+            {%- if form.posted_successfully? -%}
+              <div class="vq-newsletter__status vq-newsletter__status--success" role="status" tabindex="-1" autofocus>
+                {%- render 'icon', name: 'check', size: 16 -%}
+                <span>{{ 'sections.footer.newsletter_success' | t: shop_name: brand_display }}</span>
+              </div>
+            {%- else -%}
+              <label for="FooterNewsletterEmail-{{ section.id }}" class="vq-sr-only">
+                {{ 'sections.footer.email_label' | t }}
+              </label>
+              <div class="vq-newsletter__group">
+                <input
+                  id="FooterNewsletterEmail-{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  value="{{ form.email }}"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                  aria-required="true"
+                  {% if form.errors %}aria-invalid="true" aria-describedby="FooterNewsletterError-{{ section.id }}"{% endif %}
+                  placeholder="{{ 'sections.footer.email_placeholder' | t }}"
+                  class="vq-newsletter__input"
+                >
+                <button type="submit" class="vq-newsletter__submit" name="commit">
+                  <span>{{ 'sections.footer.subscribe' | t }}</span>
+                  {%- render 'icon', name: 'arrow-right', size: 14 -%}
+                </button>
+              </div>
+
+              {%- if form.errors -%}
+                <p id="FooterNewsletterError-{{ section.id }}" class="vq-newsletter__status vq-newsletter__status--error" role="alert">
+                  {{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}
+                </p>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <div class="vq-footer__divider" aria-hidden="true"></div>
+
+    <div class="vq-footer__bottom">
+      <div class="vq-footer__bottom-start">
+        {%- if section.settings.show_localization -%}
+          {%- render 'localization-form', id_prefix: 'Footer', show_language: true, show_country: true -%}
+        {%- endif -%}
+      </div>
+
+      <small class="vq-footer__copyright">
+        &copy; {{ 'now' | date: '%Y' }} {{ brand_display | escape | link_to: routes.root_url }}. {{ 'sections.footer.all_rights_reserved' | t }}
+      </small>
+
+      <div class="vq-footer__bottom-end">
+        {%- if section.settings.show_policies and shop.policies.size > 0 -%}
+          {%- capture remaining_footer_policies -%}
+            {%- for policy in shop.policies -%}
+              {%- assign policy_token = policy.url | prepend: '|' | append: '|' -%}
+              {%- if policy != blank -%}
+                {%- unless shown_footer_urls contains policy_token -%}
+                  <li><a href="{{ policy.url }}" class="vq-footer__policy-link">{{ policy.title | escape }}</a></li>
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- if remaining_footer_policies != blank -%}<ul class="vq-footer__policies" role="list">{{ remaining_footer_policies }}</ul>{%- endif -%}
+        {%- endif -%}
+
+        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <div class="vq-footer__payments">
+            <span class="vq-sr-only">{{ 'sections.footer.payment' | t }}</span>
+            <ul class="vq-footer__payment-list" role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li>{{ type | payment_type_svg_tag: class: 'vq-footer__payment-icon' }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_back_to_top -%}
+          <button
+            type="button"
+            class="vq-footer__top-btn"
+            data-vq-scroll-top
+            aria-label="{{ 'sections.footer.back_to_top' | t }}"
+          >
+            <span>{{ 'sections.footer.back_to_top' | t }}</span>
+            {%- render 'icon', name: 'arrow-up', size: 13 -%}
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+{%- endcapture -%}
+
+{%- capture footer_classic_markup -%}
+<footer class="vq-footer--classic color-{{ section.settings.color_scheme }}" data-vq-slot="footer" data-vq-edition="classic" role="contentinfo">
+  <div class="vq-fc__container">
+    <section class="vq-fc__invitation" aria-labelledby="FooterClassicNewsletterHeading-{{ section.id }}">
+      <div class="vq-fc__invitation-grid">
+        <div class="vq-fc__invitation-copy">
+          {%- if nl_kicker != blank -%}
+            <p class="vq-fc__kicker" dir="auto">{{ nl_kicker | escape }}</p>
+          {%- endif -%}
+          <h2 id="FooterClassicNewsletterHeading-{{ section.id }}" class="vq-fc__title" dir="auto">
+            {{ nl_heading | escape }}
+          </h2>
+          {%- if nl_desc != blank -%}
+            <p class="vq-fc__desc" dir="auto">{{ nl_desc | escape }}</p>
+          {%- endif -%}
+        </div>
+
+        <div class="vq-fc__invitation-form">
+          {%- form 'customer', id: 'FooterClassicNewsletterForm', class: 'vq-fc__form' -%}
+            <input type="hidden" name="contact[tags]" value="newsletter">
+
+            {%- if form.posted_successfully? -%}
+              <div class="vq-fc__status vq-fc__status--success" role="status" tabindex="-1" autofocus>
+                {%- render 'icon', name: 'check', size: 16 -%}
+                <span>{{ 'sections.footer.newsletter_success' | t: shop_name: brand_display }}</span>
+              </div>
+            {%- else -%}
+              <div class="vq-fc__group">
+                <label for="FooterClassicEmail-{{ section.id }}" class="vq-sr-only">
+                  {{ 'sections.footer.email_label' | t }}
+                </label>
+                <input
+                  id="FooterClassicEmail-{{ section.id }}"
+                  type="email"
+                  name="contact[email]"
+                  value="{{ form.email }}"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                  aria-required="true"
+                  placeholder="{{ 'sections.footer.email_placeholder' | t }}"
+                  class="vq-fc__input"
+                >
+                <button type="submit" class="vq-fc__submit" name="commit">
+                  <span>{{ 'sections.footer.subscribe' | t }}</span>
+                  {%- render 'icon', name: 'arrow-right', size: 14 -%}
+                </button>
+              </div>
+
+              <p class="vq-fc__footnote" dir="auto">
+                {{ 'sections.footer.newsletter_footnote' | t }}
+              </p>
+            {%- endif -%}
+          {%- endform -%}
+        </div>
+      </div>
+    </section>
+
+    {%- if section.blocks.size > 0 -%}
+      <div class="vq-fc__directory">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'link_list' -%}
+              {%- if block.settings.heading != blank -%}
+                {%- assign footer_nav_label = block.settings.heading | escape -%}
+              {%- else -%}
+                {%- assign footer_nav_label = 'sections.footer.navigation' | t -%}
+              {%- endif -%}
+              <nav class="vq-fc__col" aria-label="{{ footer_nav_label }}" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="vq-fc__col-title" dir="auto">{{ block.settings.heading | escape }}</h3>
+                {%- endif -%}
+                {%- assign footer_menu = linklists[block.settings.menu] -%}
+                {%- if footer_menu != blank and footer_menu.links.size > 0 -%}
+                  <ul class="vq-fc__nav-list" role="list">
+                    {%- for link in footer_menu.links -%}
+                      <li>
+                        <a href="{{ link.url }}" class="vq-fc__nav-link" {% if link.current %}aria-current="page"{% endif %}>
+                          {{ link.title | escape }}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- else -%}
+                  <ul class="vq-fc__nav-list" role="list">
+                    <li><a href="{{ routes.all_products_collection_url }}" class="vq-fc__nav-link">{{ 'sections.header.catalog' | t }}</a></li>
+                    <li><a href="{{ routes.collections_url }}" class="vq-fc__nav-link">{{ 'templates.collections.title' | t }}</a></li>
+                    <li><a href="{{ routes.search_url }}" class="vq-fc__nav-link">{{ 'general.search.search' | t }}</a></li>
+                  </ul>
+                {%- endif -%}
+              </nav>
+
+            {%- when 'brand_info' -%}
+              <div class="vq-fc__col" {{ block.shopify_attributes }}>
+                {%- if block.settings.heading != blank -%}
+                  <h3 class="vq-fc__col-title" dir="auto">{{ block.settings.heading | escape }}</h3>
+                {%- endif -%}
+                {%- if block.settings.description != blank -%}
+                  <div class="vq-fc__rte" dir="auto">{{ block.settings.description }}</div>
+                {%- endif -%}
+                {%- if block.settings.contact_email != blank -%}
+                  <div class="vq-fc__direct">
+                    <span class="vq-fc__direct-label">{{ 'sections.footer.direct_contact' | t }}</span>
+                    <a href="mailto:{{ block.settings.contact_email | escape }}" class="vq-fc__direct-link">
+                      {{ block.settings.contact_email | escape }}
+                    </a>
+                  </div>
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="vq-fc__monument" aria-hidden="true">
+      <p class="vq-fc__monument-brand">{{ mon_brand | escape }}</p>
+      {%- if section.settings.monument_subtext != blank -%}
+        <div class="vq-fc__monument-subtext">{{ section.settings.monument_subtext | escape }}</div>
+      {%- endif -%}
+    </div>
+
+    <div class="vq-fc__sub">
+      <div class="vq-fc__sub-start">
+        {%- if section.settings.show_localization -%}
+          {%- render 'localization-form', id_prefix: 'FooterClassic', show_language: true, show_country: true -%}
+        {%- endif -%}
+        <small class="vq-fc__copyright">
+          &copy; {{ 'now' | date: '%Y' }} {{ brand_display | escape | link_to: routes.root_url }}. {{ powered_by_link }}
+        </small>
+      </div>
+
+      {%- if has_visible_social -%}
+        <div class="vq-fc__sub-center">
+          {%- if ig_url != blank -%}
+            <a href="{{ ig_url }}" target="_blank" rel="noopener noreferrer" class="vq-fc__social-link">Instagram</a>
+          {%- endif -%}
+          {%- if tt_url != blank -%}
+            <a href="{{ tt_url }}" target="_blank" rel="noopener noreferrer" class="vq-fc__social-link">TikTok</a>
+          {%- endif -%}
+          {%- if pin_url != blank -%}
+            <a href="{{ pin_url }}" target="_blank" rel="noopener noreferrer" class="vq-fc__social-link">Pinterest</a>
+          {%- endif -%}
+          {%- if yt_url != blank -%}
+            <a href="{{ yt_url }}" target="_blank" rel="noopener noreferrer" class="vq-fc__social-link">YouTube</a>
+          {%- endif -%}
+          {%- if x_url != blank -%}
+            <a href="{{ x_url }}" target="_blank" rel="noopener noreferrer" class="vq-fc__social-link">X</a>
+          {%- endif -%}
+          {%- if fb_url != blank -%}
+            <a href="{{ fb_url }}" target="_blank" rel="noopener noreferrer" class="vq-fc__social-link">Facebook</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="vq-fc__sub-end">
+        {%- if section.settings.show_back_to_top -%}
+          <button
+            type="button"
+            class="vq-fc__top-btn"
+            data-vq-scroll-top
+            aria-label="{{ 'sections.footer.back_to_top' | t }}"
+          >
+            <span>{{ 'sections.footer.back_to_top' | t }}</span>
+            {%- render 'icon', name: 'arrow-up', size: 13 -%}
+          </button>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</footer>
+{%- endcapture -%}
+
+{%- if footer_edition == 'classic' -%}
+  {{ 'section-footer-classic.css' | asset_url | stylesheet_tag }}
+  {{ footer_classic_markup }}
+  {%- if request.design_mode -%}
+    <template
+      data-vq-tpl="footer"
+      data-vq-tpl-edition="atelier"
+      data-css="{{ 'section-footer.css' | asset_url }}"
+    >{{ footer_atelier_markup }}</template>
+  {%- endif -%}
+{%- else -%}
+  {{ 'section-footer.css' | asset_url | stylesheet_tag }}
+  {{ footer_atelier_markup }}
+  {%- if request.design_mode -%}
+    <template
+      data-vq-tpl="footer"
+      data-vq-tpl-edition="classic"
+      data-css="{{ 'section-footer-classic.css' | asset_url }}"
+    >{{ footer_classic_markup }}</template>
+  {%- endif -%}
+{%- endif -%}
+
+{%- if cta_href == blank -%}
+  {%- render 'footer-contact-drawer', studio_email: studio_email -%}
+{%- endif -%}
+{%- endif -%}
+
+<script>
+(() => {
+  if(window.__kordFooterDisclosures) return;
+  window.__kordFooterDisclosures = true;
+  const wide = matchMedia('(min-width: 641px)');
+  const sync = root => root.querySelectorAll('[data-vq-footer-disclosure]').forEach(item => { item.open = wide.matches; });
+  const ready = () => sync(document);
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ready, {once:true}); else ready();
+  wide.addEventListener?.('change', ready);
+  document.addEventListener('shopify:section:load', event => sync(event.target));
+})();
+</script>
+
+<style>
+.vq-footer__quick{display:none}
+@media(max-width:640px){
+ .vq-footer__quick{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+ .vq-footer__quick a{min-height:44px;display:inline-flex;align-items:center;padding-inline:.7rem;color:inherit;text-decoration:none;border:1px solid var(--vq-ft-line);border-radius:4px;font-size:.83rem}
+ .vq-footer:has([data-vq-footer-quick-contact]) .vq-footer__social-col .vq-footer__contact-btn{display:none}
+ .vq-sticky-bar button.vq-btn{min-height:44px}
+}
+</style>
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "enabled_on": {
+    "groups": ["footer"]
+  },
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "enable_section",
+      "label": "t:sections.all.enable_section.label",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "edition",
+      "label": "t:sections.all.edition.label",
+      "default": "atelier",
+      "options": [
+        { "value": "atelier", "label": "t:sections.all.edition.atelier" },
+        { "value": "classic", "label": "t:sections.all.edition.classic" }
+      ]
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-3"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_column_headings",
+      "label": "t:sections.footer.settings.show_column_headings.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "t:sections.footer.settings.show_social.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_instagram",
+      "label": "t:sections.footer.settings.show_instagram.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tiktok",
+      "label": "t:sections.footer.settings.show_tiktok.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_facebook",
+      "label": "t:sections.footer.settings.show_facebook.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pinterest",
+      "label": "t:sections.footer.settings.show_pinterest.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_youtube",
+      "label": "t:sections.footer.settings.show_youtube.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_x",
+      "label": "t:sections.footer.settings.show_x.label",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "contact_label",
+      "label": "t:sections.footer.settings.contact_label.label"
+    },
+    {
+      "type": "url",
+      "id": "contact_url",
+      "label": "t:sections.footer.settings.contact_url.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_newsletter",
+      "label": "t:sections.footer.settings.show_newsletter.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "newsletter_kicker",
+      "label": "t:sections.footer.settings.newsletter_kicker.label"
+    },
+    {
+      "type": "text",
+      "id": "newsletter_heading",
+      "label": "t:sections.footer.settings.newsletter_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "newsletter_description",
+      "label": "t:sections.footer.settings.newsletter_description.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pillars",
+      "label": "t:sections.footer.settings.show_pillars.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_monument",
+      "label": "t:sections.footer.settings.show_monument.label",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "monument_subtext",
+      "label": "t:sections.footer.settings.monument_subtext.label",
+      "default": "HAUTE PRET-A-PORTER · ATELIER & STUDIO"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_localization",
+      "label": "t:sections.footer.settings.show_localization.label",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_policies",
+      "label": "t:sections.footer.settings.show_policies.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:sections.footer.settings.show_payment_icons.label",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_back_to_top",
+      "label": "t:sections.footer.settings.show_back_to_top.label",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "link_list",
+      "name": "t:sections.footer.blocks.link_list.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.link_list.settings.heading.label",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer.blocks.link_list.settings.menu.label",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "brand_info",
+      "name": "t:sections.footer.blocks.brand_info.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.brand_info.settings.heading.label",
+          "default": "The Atelier"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "t:sections.footer.blocks.brand_info.settings.description.label",
+          "default": "<p>Ready-to-wear apparel, tailored outerwear, sculptural footwear, and leather goods crafted in limited seasonal capsules.</p>"
+        },
+        {
+          "type": "text",
+          "id": "contact_email",
+          "label": "t:sections.footer.blocks.brand_info.settings.contact_email.label"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

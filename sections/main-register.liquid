@@ -1,0 +1,179 @@
+{{ 'section-customer.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section vq-customer vq-customer--auth color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    <div class="vq-auth-shell{% if section.settings.image_position == 'end' %} vq-auth-shell--reverse{% endif %}">
+      {%- render 'auth-showcase', section: section, mode: 'register' -%}
+
+      <div class="vq-auth-chamber">
+        <div class="vq-auth-chamber__inner">
+          <nav class="vq-auth-tabs" aria-label="{{ 'customer.account.title' | t }}">
+            <a href="{{ routes.account_login_url }}" class="vq-auth-tab">
+              {{ 'customer.login_page.sign_in' | t }}
+            </a>
+            <a href="{{ routes.account_register_url }}" class="vq-auth-tab is-active" aria-current="page">
+              {{ 'customer.login_page.create_account' | t }}
+            </a>
+          </nav>
+
+          <div class="vq-auth__panel">
+            <div class="vq-auth__header">
+              <h1 class="vq-auth__title">{{ 'customer.register.title' | t }}</h1>
+              <p class="vq-auth__sub vq-auth__sub--mobile-only">{{ 'customer.auth.register_subtext' | t }}</p>
+              <span class="vq-auth__rule" aria-hidden="true"></span>
+            </div>
+
+            {%- form 'create_customer', novalidate: 'novalidate', class: 'vq-auth__form' -%}
+              {%- if form.errors -%}
+                <div class="vq-form-alert" role="alert">{{ form.errors | default_errors }}</div>
+              {%- endif -%}
+
+              <div class="vq-auth-row">
+                <div class="vq-auth-field">
+                  <label for="RegisterForm-FirstName" class="vq-auth-field__label">{{ 'customer.register.first_name' | t }}</label>
+                  <input
+                    id="RegisterForm-FirstName"
+                    class="vq-auth-field__input"
+                    type="text"
+                    name="customer[first_name]"
+                    value="{{ form.first_name }}"
+                    autocomplete="given-name"
+                  >
+                </div>
+
+                <div class="vq-auth-field">
+                  <label for="RegisterForm-LastName" class="vq-auth-field__label">{{ 'customer.register.last_name' | t }}</label>
+                  <input
+                    id="RegisterForm-LastName"
+                    class="vq-auth-field__input"
+                    type="text"
+                    name="customer[last_name]"
+                    value="{{ form.last_name }}"
+                    autocomplete="family-name"
+                  >
+                </div>
+              </div>
+
+              <div class="vq-auth-field">
+                <label for="RegisterForm-Email" class="vq-auth-field__label">{{ 'customer.register.email' | t }}</label>
+                <input
+                  id="RegisterForm-Email"
+                  class="vq-auth-field__input"
+                  type="email"
+                  name="customer[email]"
+                  value="{{ form.email }}"
+                  autocomplete="email"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  required
+                >
+              </div>
+
+              <div class="vq-auth-field">
+                <label for="RegisterForm-Password" class="vq-auth-field__label">{{ 'customer.register.password' | t }}</label>
+                <div class="vq-auth-field__pw">
+                  <input
+                    id="RegisterForm-Password"
+                    class="vq-auth-field__input vq-auth-field__input--pw"
+                    type="password"
+                    name="customer[password]"
+                    autocomplete="new-password"
+                    minlength="5"
+                    aria-describedby="RegisterPasswordHint"
+                    data-vq-pw-check="RegisterPasswordHint"
+                    required
+                  >
+                  <button
+                    type="button"
+                    class="vq-pw-toggle"
+                    data-vq-pw-toggle="RegisterForm-Password"
+                    data-label-show="{{ 'customer.auth.show_password' | t }}"
+                    data-label-hide="{{ 'customer.auth.hide_password' | t }}"
+                    aria-label="{{ 'customer.auth.show_password' | t }}"
+                    aria-pressed="false"
+                  >
+                    <span class="vq-pw-toggle__eye">{%- render 'icon', name: 'eye', size: 18 -%}</span>
+                    <span class="vq-pw-toggle__eye-off" hidden>{%- render 'icon', name: 'eye-off', size: 18 -%}</span>
+                  </button>
+                </div>
+                <p
+                  id="RegisterPasswordHint"
+                  class="vq-pw-hint"
+                  data-hint-default="{{ 'customer.auth.password_hint' | t }}"
+                  data-hint-ready="{{ 'customer.auth.password_ready' | t }}"
+                >
+                  <span class="vq-pw-hint__icon" aria-hidden="true">{%- render 'icon', name: 'check', size: 13 -%}</span>
+                  <span data-vq-pw-hint-text>{{ 'customer.auth.password_hint' | t }}</span>
+                </p>
+              </div>
+
+              <div class="vq-auth__actions">
+                <button type="submit" class="vq-btn vq-btn--primary vq-btn--full vq-auth-submit">
+                  <span>{{ 'customer.register.submit' | t }}</span>
+                </button>
+                <p class="vq-auth__switch">
+                  <span>{{ 'customer.auth.have_account' | t }}</span>
+                  <a href="{{ routes.account_login_url }}" class="vq-link-underline">
+                    {{ 'customer.login_page.sign_in' | t }}
+                  </a>
+                </p>
+              </div>
+            {%- endform -%}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="{{ 'customer.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_register.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "image_picker",
+      "id": "editorial_image",
+      "label": "t:sections.main_auth.settings.editorial_image.label"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "t:sections.main_auth.settings.image_position.label",
+      "default": "start",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.main_auth.settings.image_position.start"
+        },
+        {
+          "value": "end",
+          "label": "t:sections.main_auth.settings.image_position.end"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "showcase_eyebrow",
+      "label": "t:sections.main_auth.settings.showcase_eyebrow.label"
+    },
+    {
+      "type": "text",
+      "id": "showcase_heading",
+      "label": "t:sections.main_auth.settings.showcase_heading.label"
+    },
+    {
+      "type": "textarea",
+      "id": "showcase_text",
+      "label": "t:sections.main_auth.settings.showcase_text.label"
+    }
+  ]
+}
+{% endschema %}

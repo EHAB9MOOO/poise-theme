@@ -1,0 +1,130 @@
+{{ 'section-pages.css' | asset_url | stylesheet_tag }}
+
+<section class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container">
+    {%- render 'breadcrumbs' -%}
+    <header class="vq-section__head">
+      <h1 class="vq-section__title">{{ 'sections.cart.title' | t }}</h1>
+      <a href="{{ routes.all_products_collection_url }}" class="vq-link-underline">
+        {{ 'general.continue_shopping' | t }}
+      </a>
+    </header>
+
+    {%- if cart == empty -%}
+      <div class="vq-empty-state">
+        <p class="vq-empty-state__title">{{ 'sections.cart.empty' | t }}</p>
+        <p>{{ 'sections.cart.empty_sub' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="vq-btn vq-btn--primary">
+          {{ 'general.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart" class="vq-cart-page">
+        <table class="vq-cart-table">
+          <thead>
+            <tr>
+              <th scope="col">{{ 'sections.cart.headings.product' | t }}</th>
+              <th scope="col">{{ 'sections.cart.headings.quantity' | t }}</th>
+              <th scope="col">{{ 'sections.cart.headings.total' | t }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {%- for item in cart.items -%}
+              <tr>
+                <td>
+                  <div class="vq-cart-table__product">
+                    {%- if item.image -%}
+                      <a href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                        {{ item.image | image_url: width: 200 | image_tag: width: 88, height: 110, loading: 'lazy', alt: item.product.title | escape }}
+                      </a>
+                    {%- endif -%}
+                    <div>
+                      <a href="{{ item.url }}" class="vq-cart-item__title">{{ item.product.title | escape }}</a>
+                      {%- unless item.product.has_only_default_variant -%}
+                        <p class="vq-cart-item__variant">{{ item.variant.title | escape }}</p>
+                      {%- endunless -%}
+                      {%- if item.properties.size > 0 -%}
+                        <dl class="vq-cart-item__props">
+                          {%- for property in item.properties -%}
+                            {%- assign prop_first = property.first | slice: 0 -%}
+                            {%- if property.last != blank and prop_first != '_' -%}
+                              <div class="vq-cart-item__prop">
+                                <dt>{{ property.first | escape }}:</dt>
+                                <dd>{{ property.last | escape }}</dd>
+                              </div>
+                            {%- endif -%}
+                          {%- endfor -%}
+                        </dl>
+                      {%- endif -%}
+                      <p>{{ item.final_price | money }}</p>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div class="vq-qty">
+                    <label for="Updates-{{ forloop.index }}" class="vq-sr-only">{{ 'products.product.quantity.label' | t }}</label>
+                    <input
+                      id="Updates-{{ forloop.index }}"
+                      type="number"
+                      name="updates[]"
+                      value="{{ item.quantity }}"
+                      min="0"
+                      max="99"
+                      class="vq-qty__input"
+                    >
+                  </div>
+                  <a href="{{ item.url_to_remove }}" class="vq-cart-item__remove">{{ 'sections.cart.remove' | t }}</a>
+                </td>
+                <td><strong>{{ item.final_line_price | money }}</strong></td>
+              </tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+
+        <div class="vq-cart-page__summary">
+          {%- if settings.show_cart_note -%}
+            <div class="vq-field">
+              <label for="Cart-Note">{{ 'sections.cart.note' | t }}</label>
+              <textarea id="Cart-Note" name="note" rows="3" class="vq-cart-note__input">{{ cart.note }}</textarea>
+            </div>
+          {%- endif -%}
+
+          <div class="vq-cart-page__totals">
+            <div class="vq-cart-subtotal">
+              <span>{{ 'sections.cart.estimated_total' | t }}</span>
+              <strong>{{ cart.total_price | money_with_currency }}</strong>
+            </div>
+            <p class="vq-cart-tax-note">{{ 'sections.cart.taxes_and_shipping_at_checkout' | t }}</p>
+            <div class="vq-cart-page__actions">
+              <button type="submit" name="update" class="vq-btn vq-btn--secondary">
+                {{ 'sections.cart.update' | t }}
+              </button>
+              <button type="submit" name="checkout" class="vq-btn vq-btn--primary">
+                {{ 'sections.cart.checkout' | t }}
+              </button>
+            </div>
+            {%- if settings.show_accelerated_checkout and additional_checkout_buttons -%}
+              <div class="vq-cart-dynamic-checkout">
+                {{ content_for_additional_checkout_buttons }}
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}

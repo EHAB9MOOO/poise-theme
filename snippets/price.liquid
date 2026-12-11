@@ -1,0 +1,73 @@
+{%- comment -%}
+  Renders product or variant price with compare-at price, sale/sold-out status, and unit pricing.
+  Parameters:
+    - product: Shopify product object
+    - use_variant: Boolean (true on PDP to render selected_or_first_available_variant)
+    - show_badges: Boolean
+{%- endcomment -%}
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 19900
+  assign available = target.available | default: false
+  assign money_price = price | money
+  if settings.currency_code_enabled
+    assign money_price = price | money_with_currency
+  endif
+
+  if target == product and product.price_varies
+    assign money_price = 'products.product.price.from_price_html' | t: price: money_price
+  endif
+
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="vq-price{% if on_sale %} vq-price--on-sale{% endif %}{% unless available %} vq-price--sold-out{% endunless %}">
+  <div class="vq-price__row">
+    {%- if on_sale -%}
+      <span class="vq-sr-only">{{ 'products.product.price.sale_price' | t }}</span>
+      <span class="vq-price__current vq-price__current--sale">{{ money_price }}</span>
+      <span class="vq-sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+      <s class="vq-price__compare">
+        {%- if settings.currency_code_enabled -%}
+          {{ compare_at_price | money_with_currency }}
+        {%- else -%}
+          {{ compare_at_price | money }}
+        {%- endif -%}
+      </s>
+    {%- else -%}
+      <span class="vq-sr-only">{{ 'products.product.price.regular_price' | t }}</span>
+      <span class="vq-price__current">{{ money_price }}</span>
+    {%- endif -%}
+
+    {%- if show_badges -%}
+      {%- unless available -%}
+        <span class="vq-badge vq-badge--soldout">{{ 'products.product.sold_out' | t }}</span>
+      {%- elsif on_sale -%}
+        <span class="vq-badge vq-badge--sale">{{ 'products.product.on_sale' | t }}</span>
+      {%- endunless -%}
+    {%- endif -%}
+  </div>
+
+  {%- if target.unit_price_measurement -%}
+    <small class="vq-price__unit">
+      <span class="vq-sr-only">{{ 'products.product.price.unit_price' | t }}</span>
+      <span>{{ target.unit_price | money }}</span>
+      <span aria-hidden="true">/</span>
+      <span>
+        {%- if target.unit_price_measurement.reference_value != 1 -%}
+          {{ target.unit_price_measurement.reference_value }}
+        {%- endif -%}
+        {{ target.unit_price_measurement.reference_unit }}
+      </span>
+    </small>
+  {%- endif -%}
+</div>

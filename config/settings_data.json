@@ -1,0 +1,348 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "current": {
+    "brand_name": "KORD STUDIO",
+    "logo_width": 160,
+    "type_header_font": "fraunces_n4",
+    "heading_scale": 100,
+    "type_body_font": "plus_jakarta_sans_n4",
+    "body_scale": 100,
+    "page_width": 1380,
+    "spacing_sections": 0,
+    "enable_motion": true,
+    "default_color_mode": "light",
+    "enable_color_mode_toggle": true,
+    "cart_type": "drawer",
+    "show_vendor": true,
+    "show_cart_note": true,
+    "show_accelerated_checkout": true,
+    "free_shipping_threshold": 250,
+    "predictive_search_enabled": true,
+    "predictive_search_show_vendor": true,
+    "predictive_search_show_price": true,
+    "social_instagram_link": "https://www.instagram.com/poiseatelier",
+    "social_tiktok_link": "https://www.tiktok.com/@poiseatelier",
+    "social_pinterest_link": "https://www.pinterest.com/poiseatelier",
+    "social_youtube_link": "https://www.youtube.com/@poiseatelier",
+    "social_x_link": "https://x.com/poiseatelier",
+    "social_facebook_link": "https://www.facebook.com/poiseatelier",
+    "currency_code_enabled": true,
+    "seo_brand_tagline": "Architectural Ready-to-Wear, Tailored Outerwear & Sculptural Footwear",
+    "seo_home_share_image": "shopify://shop_images/poise-atelier-social-1200x630.png",
+    "seo_home_description_ar": "اكتشف مجموعات الأزياء الموسمية: هوديز وأزياء جاهزة بأقمشة ثقيلة، وأحذية بتصاميم نحتية، وقطع جلدية.",
+    "seo_brand_description": "Contemporary fashion atelier crafting heavyweight organic cotton jersey, tailored outerwear, and full-grain calfskin footwear in limited seasonal capsules with worldwide courier dispatch.",
+    "seo_knows_about": "Ready-to-wear fashion, Tailored outerwear, Sculptural footwear, Leather goods",
+    "seo_contact_email": "clientcare@poise-atelier.com",
+    "seo_return_days": 30,
+    "seo_allow_ai_crawlers": true,
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
+      },
+      "poise-popup": {
+        "type": "poise-popup",
+        "settings": {
+          "show_popup": false,
+          "popup_heading": "انضم إلى قائمتنا",
+          "popup_heading_en": "Join the Atelier List",
+          "popup_subheading": "اللوكات الجديدة والقطع المحدودة — قبل ما تخلص.",
+          "popup_subheading_en": "Be first to discover new looks and limited releases.",
+          "image_layout": "portrait",
+          "show_email": true,
+          "email_placeholder": "بريدك الإلكتروني",
+          "email_placeholder_en": "Your email address",
+          "button_label": "اشترك",
+          "button_label_en": "Sign up",
+          "button_link": "",
+          "discount_code": "",
+          "delay_seconds": 45,
+          "show_every_days": 30,
+          "show_every_visit": true
+        }
+      },
+      "poise-assistant": {
+        "type": "poise-assistant",
+        "settings": {
+          "show_assistant": true,
+          "assistant_name": "NORI",
+          "contact_email": "clientcare@poise-atelier.com",
+          "whatsapp_number": "",
+          "show_email": true,
+          "show_whatsapp": false
+        }
+      }
+    },
+    "content_for_index": [],
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#faf7f2",
+          "background_gradient": "",
+          "text": "#1b1615",
+          "text_muted": "#59514b",
+          "button": "#261417",
+          "button_label": "#faf7f2",
+          "accent": "#7a1f28",
+          "border": "#e4ddd3"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#ffffff",
+          "background_gradient": "",
+          "text": "#1b1615",
+          "text_muted": "#59514b",
+          "button": "#261417",
+          "button_label": "#ffffff",
+          "accent": "#7a1f28",
+          "border": "#e8e2d9"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#241316",
+          "background_gradient": "",
+          "text": "#f8f4ee",
+          "text_muted": "#bfafa8",
+          "button": "#f8f4ee",
+          "button_label": "#241316",
+          "accent": "#e8998d",
+          "border": "#3b2327"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#f2ece2",
+          "background_gradient": "",
+          "text": "#1b1615",
+          "text_muted": "#564e48",
+          "button": "#261417",
+          "button_label": "#faf7f2",
+          "accent": "#7a1f28",
+          "border": "#ddd5c8"
+        }
+      }
+    }
+  },
+  "presets": {
+    "Atelier": {
+      "logo_width": 160,
+      "type_header_font": "playfair_display_n4",
+      "heading_scale": 100,
+      "type_body_font": "plus_jakarta_sans_n4",
+      "body_scale": 100,
+      "page_width": 1380,
+      "spacing_sections": 0,
+      "enable_motion": true,
+      "enable_color_mode_toggle": true,
+      "cart_type": "drawer",
+      "show_vendor": true,
+      "show_cart_note": true,
+      "show_accelerated_checkout": true,
+      "free_shipping_threshold": 250,
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": true,
+      "predictive_search_show_price": true,
+      "currency_code_enabled": true,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FAF7F2",
+            "background_gradient": "",
+            "text": "#1B1615",
+            "text_muted": "#59514B",
+            "button": "#261417",
+            "button_label": "#FAF7F2",
+            "accent": "#7A1F28",
+            "border": "#E4DDD3"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#1B1615",
+            "text_muted": "#59514B",
+            "button": "#261417",
+            "button_label": "#FFFFFF",
+            "accent": "#7A1F28",
+            "border": "#E8E2D9"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#241316",
+            "background_gradient": "",
+            "text": "#F8F4EE",
+            "text_muted": "#BFAFA8",
+            "button": "#F8F4EE",
+            "button_label": "#241316",
+            "accent": "#E8998D",
+            "border": "#3B2327"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F2ECE2",
+            "background_gradient": "",
+            "text": "#1B1615",
+            "text_muted": "#564E48",
+            "button": "#261417",
+            "button_label": "#FAF7F2",
+            "accent": "#7A1F28",
+            "border": "#DDD5C8"
+          }
+        }
+      }
+    },
+    "Noir": {
+      "logo_width": 160,
+      "type_header_font": "playfair_display_n4",
+      "heading_scale": 105,
+      "type_body_font": "inter_n4",
+      "body_scale": 100,
+      "page_width": 1400,
+      "spacing_sections": 0,
+      "enable_motion": true,
+      "enable_color_mode_toggle": true,
+      "cart_type": "drawer",
+      "show_vendor": true,
+      "show_cart_note": true,
+      "show_accelerated_checkout": true,
+      "free_shipping_threshold": 300,
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": true,
+      "predictive_search_show_price": true,
+      "currency_code_enabled": true,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#0F0E0D",
+            "background_gradient": "",
+            "text": "#F4F1EA",
+            "text_muted": "#ABA59C",
+            "button": "#F4F1EA",
+            "button_label": "#0F0E0D",
+            "accent": "#FF6B52",
+            "border": "#2A2825"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#181715",
+            "background_gradient": "",
+            "text": "#F4F1EA",
+            "text_muted": "#ABA59C",
+            "button": "#F4F1EA",
+            "button_label": "#0F0E0D",
+            "accent": "#FF6B52",
+            "border": "#2E2C28"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#F2EFE9",
+            "background_gradient": "",
+            "text": "#141414",
+            "text_muted": "#57534E",
+            "button": "#141414",
+            "button_label": "#F2EFE9",
+            "accent": "#B82B14",
+            "border": "#D8D2C8"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#141311",
+            "background_gradient": "",
+            "text": "#F4F1EA",
+            "text_muted": "#ABA59C",
+            "button": "#F4F1EA",
+            "button_label": "#0F0E0D",
+            "accent": "#FF6B52",
+            "border": "#2C2A27"
+          }
+        }
+      }
+    },
+    "Milan": {
+      "logo_width": 150,
+      "type_header_font": "dm_serif_display_n4",
+      "heading_scale": 100,
+      "type_body_font": "dm_sans_n4",
+      "body_scale": 100,
+      "page_width": 1360,
+      "spacing_sections": 0,
+      "enable_motion": true,
+      "enable_color_mode_toggle": true,
+      "cart_type": "drawer",
+      "show_vendor": true,
+      "show_cart_note": true,
+      "show_accelerated_checkout": true,
+      "free_shipping_threshold": 200,
+      "predictive_search_enabled": true,
+      "predictive_search_show_vendor": true,
+      "predictive_search_show_price": true,
+      "currency_code_enabled": true,
+      "color_schemes": {
+        "scheme-1": {
+          "settings": {
+            "background": "#FAF9F6",
+            "background_gradient": "",
+            "text": "#121212",
+            "text_muted": "#55524D",
+            "button": "#121212",
+            "button_label": "#FFFFFF",
+            "accent": "#8C4A2F",
+            "border": "#E5E2DC"
+          }
+        },
+        "scheme-2": {
+          "settings": {
+            "background": "#FFFFFF",
+            "background_gradient": "",
+            "text": "#121212",
+            "text_muted": "#55524D",
+            "button": "#121212",
+            "button_label": "#FFFFFF",
+            "accent": "#8C4A2F",
+            "border": "#E0DDD6"
+          }
+        },
+        "scheme-3": {
+          "settings": {
+            "background": "#141312",
+            "background_gradient": "",
+            "text": "#F7F5F0",
+            "text_muted": "#ABA69E",
+            "button": "#F7F5F0",
+            "button_label": "#141312",
+            "accent": "#D98A6C",
+            "border": "#2B2926"
+          }
+        },
+        "scheme-4": {
+          "settings": {
+            "background": "#F2F0EB",
+            "background_gradient": "",
+            "text": "#121212",
+            "text_muted": "#55524D",
+            "button": "#121212",
+            "button_label": "#FFFFFF",
+            "accent": "#8C4A2F",
+            "border": "#DCD8D0"
+          }
+        }
+      }
+    }
+  }
+}

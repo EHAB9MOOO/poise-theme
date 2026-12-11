@@ -1,0 +1,799 @@
+{{ 'section-product.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign product_form_id = 'ProductForm-' | append: section.id
+  assign color_triggers = 'color,colour,اللون,couleur,colore,farbe' | split: ','
+  assign image_media = product.media | where: 'media_type', 'image'
+-%}
+
+<section class="vq-pdp color-{{ section.settings.color_scheme }}" data-section-id="{{ section.id }}">
+  <div class="vq-container">
+    {%- render 'breadcrumbs' -%}
+
+    <product-form-controller
+      class="vq-pdp__grid"
+      data-section-id="{{ section.id }}"
+      data-product-url="{{ product.url }}"
+      data-update-url="true"
+    >
+      <div class="vq-pdp__media">
+        {%- if product.media.size > 0 -%}
+          <div class="vq-pdp__plate-bar" aria-hidden="true">
+            <span>{% assign vq_gallery_lang = request.locale.iso_code | downcase | split: '-' | first %}{% if vq_gallery_lang == 'ar' %}الصورة{% else %}PLATE{% endif %} 01 / {{ product.media.size | prepend: '0' | slice: -2, 2 }}</span>
+            <span>00 &middot; 15 &middot; 30 &middot; 45 &middot; 60</span>
+          </div>
+          <div class="vq-pdp__gallery" data-vq-gallery>
+            {%- for media in product.media -%}
+              <figure
+                class="vq-pdp__slide{% if media.id == current_variant.featured_media.id or forloop.first and current_variant.featured_media == blank %} is-active{% endif %}"
+                data-media-id="{{ media.id }}"
+              >
+                {%- case media.media_type -%}
+                  {%- when 'image' -%}
+                    {%- if forloop.first -%}
+                      {{
+                        media
+                        | image_url: width: 1600
+                        | image_tag:
+                          widths: '540, 720, 960, 1200, 1600',
+                          sizes: '(min-width: 990px) 55vw, 100vw',
+                          loading: 'eager',
+                          fetchpriority: 'high',
+                          alt: media.alt | default: product.title | escape
+                      }}
+                    {%- else -%}
+                      {{
+                        media
+                        | image_url: width: 1600
+                        | image_tag:
+                          widths: '540, 720, 960, 1200, 1600',
+                          sizes: '(min-width: 990px) 55vw, 100vw',
+                          loading: 'lazy',
+                          decoding: 'async',
+                          alt: media.alt | default: product.title | escape
+                      }}
+                    {%- endif -%}
+                    {%- if section.settings.enable_zoom -%}
+                      <button
+                        type="button"
+                        class="vq-pdp__zoom-btn"
+                        data-vq-zoom-open="{{ media | image_url: width: 2048 }}"
+                        data-zoom-index="{{ forloop.index0 }}"
+                        aria-label="{{ 'products.product.media.open_zoom' | t: index: forloop.index }}"
+                      >
+                        {%- render 'icon', name: 'plus', size: 16 -%}
+                        <span>{{ 'products.product.media.zoom' | t }}</span>
+                      </button>
+                    {%- endif -%}
+                  {%- when 'video' -%}
+                    {{ media | video_tag: controls: true, image_size: '1024x' }}
+                  {%- when 'external_video' -%}
+                    {{ media | external_video_tag }}
+                  {%- when 'model' -%}
+                    {{ media | model_viewer_tag }}
+                {%- endcase -%}
+              </figure>
+            {%- endfor -%}
+          </div>
+
+          {%- if product.media.size > 1 -%}
+            <div class="vq-pdp__thumbs" role="list" aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
+              {%- for media in product.media -%}
+                <button
+                  type="button"
+                  class="vq-pdp__thumb{% if media.id == current_variant.featured_media.id or forloop.first and current_variant.featured_media == blank %} is-active{% endif %}"
+                  data-vq-thumb="{{ media.id }}"
+                  aria-label="{{ 'products.product.media.load_image' | t: index: forloop.index }}"
+                  aria-current="{% if forloop.first %}true{% else %}false{% endif %}"
+                >
+                  {{
+                    media.preview_image
+                    | image_url: width: 200
+                    | image_tag:
+                      width: 84,
+                      height: 105,
+                      loading: 'lazy',
+                      decoding: 'async',
+                      alt: ''
+                  }}
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        {%- else -%}
+          <div class="vq-pdp__slide is-active">
+            {{ 'product-1' | placeholder_svg_tag: 'vq-placeholder-svg' }}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="vq-pdp__info">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="vq-pdp__app-block" {{ block.shopify_attributes }}>
+                {% render block %}
+              </div>
+
+            {%- when 'vendor' -%}
+              {%- if product.vendor != blank -%}
+                <p class="vq-pdp__vendor" {{ block.shopify_attributes }}>{%- render 'brand-vendor', vendor: product.vendor -%}</p>
+              {%- endif -%}
+
+            {%- when 'title' -%}
+              {%- liquid
+                assign pdp_disp_title = product.title
+                if settings.brand_name != blank
+                  assign pdp_brand_prefix = settings.brand_name | append: ' '
+                  assign pdp_disp_title = pdp_disp_title | replace: 'VELTRIQ ', pdp_brand_prefix
+                endif
+              -%}
+              <h1 class="vq-pdp__title" dir="auto" {{ block.shopify_attributes }}>{{ pdp_disp_title | escape }}</h1>
+
+            {%- when 'price' -%}
+              <div class="vq-pdp__price" id="Price-{{ section.id }}" data-vq-pdp-price {{ block.shopify_attributes }}>
+                {%- render 'price', product: product, use_variant: true, show_badges: true -%}
+              </div>
+              <div class="vq-pdp__installments" data-vq-installments>
+                {%- assign installments_form_id = 'InstallmentsForm-' | append: section.id -%}
+                {%- form 'product', product, id: installments_form_id -%}
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" data-vq-variant-input>
+                  {{ form | payment_terms }}
+                {%- endform -%}
+              </div>
+
+            {%- when 'sku' -%}
+              <p class="vq-pdp__sku" data-vq-sku {% if current_variant.sku == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
+                {{ 'products.product.sku' | t }}: <span data-vq-sku-val>{{ current_variant.sku }}</span>
+              </p>
+
+            {%- when 'variant_picker' -%}
+              {%- unless product.has_only_default_variant -%}
+                <div class="vq-pdp__variants" data-vq-variant-picker {{ block.shopify_attributes }}>
+                  {%- for option in product.options_with_values -%}
+                    {%- liquid
+                      assign opt_name_lc = option.name | downcase | strip
+                      assign is_swatch_option = false
+                      if color_triggers contains opt_name_lc or option.values.first.swatch.color != blank or option.values.first.swatch.image != blank
+                        assign is_swatch_option = true
+                      endif
+                    -%}
+                    <fieldset class="vq-variant-group">
+                      <legend class="vq-variant-group__label">
+                        {{ option.name | escape }}:
+                        <span data-vq-selected-option="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span>
+                      </legend>
+                      <div class="vq-variant-group__values">
+                        {%- for value in option.values -%}
+                          {%- assign input_id = section.id | append: '-opt-' | append: forloop.parentloop.index0 | append: '-' | append: forloop.index0 -%}
+                          <div class="vq-variant-pill{% if is_swatch_option %} vq-variant-pill--swatch{% endif %}">
+                            <input
+                              type="radio"
+                              id="{{ input_id }}"
+                              name="options[{{ option.name | escape }}]"
+                              value="{{ value | escape }}"
+                              data-option-position="{{ forloop.parentloop.index0 }}"
+                              {% if option.selected_value == value %}checked{% endif %}
+                            >
+                            <label for="{{ input_id }}" class="vq-variant-pill__label" title="{{ value | escape }}">
+                              {%- if is_swatch_option -%}
+                                {%- render 'swatch', swatch: value.swatch, label: value, size: 'md' -%}
+                                <span class="vq-sr-only">{{ value | escape }}</span>
+                              {%- else -%}
+                                {{ value | escape }}
+                              {%- endif -%}
+                            </label>
+                          </div>
+                        {%- endfor -%}
+                      </div>
+                    </fieldset>
+                  {%- endfor -%}
+                </div>
+              {%- endunless -%}
+
+            {%- when 'size_guide' -%}
+              <div class="vq-pdp__size-guide-row" {{ block.shopify_attributes }}>
+                <button
+                  type="button"
+                  class="vq-size-guide-trigger"
+                  data-vq-size-guide-open
+                  aria-haspopup="dialog"
+                >
+                  <span>
+                    {%- if block.settings.label != blank -%}
+                      {{ block.settings.label | escape }}
+                    {%- else -%}
+                      {{ 'products.product.size_guide.trigger' | t }}
+                    {%- endif -%}
+                  </span>
+                  <span aria-hidden="true">&#8599;</span>
+                </button>
+              </div>
+
+            {%- when 'quantity_selector' -%}
+              <div class="vq-pdp__qty" {{ block.shopify_attributes }}>
+                <label for="Quantity-{{ section.id }}" class="vq-variant-group__label">
+                  {{ 'products.product.quantity.label' | t }}
+                </label>
+                <div class="vq-qty vq-qty--lg">
+                  <button type="button" class="vq-qty__btn" data-vq-pdp-qty="-1" aria-label="{{ 'products.product.quantity.decrease' | t: product: product.title }}">
+                    {%- render 'icon', name: 'minus', size: 14 -%}
+                  </button>
+                  <input
+                    id="Quantity-{{ section.id }}"
+                    type="number"
+                    name="quantity"
+                    form="{{ product_form_id }}"
+                    value="1"
+                    min="1"
+                    max="99"
+                    class="vq-qty__input"
+                    data-vq-pdp-qty-input
+                  >
+                  <button type="button" class="vq-qty__btn" data-vq-pdp-qty="1" aria-label="{{ 'products.product.quantity.increase' | t: product: product.title }}">
+                    {%- render 'icon', name: 'plus', size: 14 -%}
+                  </button>
+                </div>
+              </div>
+
+            {%- when 'inventory_status' -%}
+              {%- liquid
+                assign inv_thresh = block.settings.threshold | default: 10
+                assign inv_qty = current_variant.inventory_quantity | default: 0
+                assign inv_managed = false
+                if current_variant.inventory_management != blank
+                  assign inv_managed = true
+                endif
+                assign inv_state = 'in'
+                assign inv_pct = 100
+                if current_variant.available == false
+                  assign inv_state = 'out'
+                  assign inv_pct = 0
+                elsif inv_managed and inv_qty > 0 and inv_qty <= inv_thresh
+                  assign inv_state = 'low'
+                  assign inv_pct = inv_qty | times: 100 | divided_by: inv_thresh
+                  if inv_pct < 15
+                    assign inv_pct = 15
+                  endif
+                endif
+              -%}
+              <div
+                class="vq-inventory is-{{ inv_state }}"
+                data-vq-inventory
+                data-threshold="{{ inv_thresh }}"
+                data-in-label="{{ 'products.product.inventory_in_stock' | t | escape }}"
+                data-low-template="{{ 'products.product.inventory_low_stock' | t: count: '[count]' | escape }}"
+                data-out-label="{{ 'products.product.inventory_out_of_stock' | t | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                <div class="vq-inventory__row">
+                  <span class="vq-inventory__dot" aria-hidden="true"></span>
+                  <span class="vq-inventory__text" data-vq-inventory-text>
+                    {%- if inv_state == 'out' -%}
+                      {{ 'products.product.inventory_out_of_stock' | t }}
+                    {%- elsif inv_state == 'low' -%}
+                      {{ 'products.product.inventory_low_stock' | t: count: inv_qty }}
+                    {%- else -%}
+                      {{ 'products.product.inventory_in_stock' | t }}
+                    {%- endif -%}
+                  </span>
+                </div>
+                <div class="vq-inventory__track" aria-hidden="true">
+                  <span class="vq-inventory__fill" data-vq-inventory-fill style="width: {{ inv_pct }}%;"></span>
+                </div>
+              </div>
+
+            {%- when 'atelier_commitments' -%}
+              <div class="vq-pdp-trust" {{ block.shopify_attributes }}>
+                <div class="vq-pdp-trust__item">
+                  <span class="vq-pdp-trust__idx" aria-hidden="true">01</span>
+                  <span dir="auto">
+                    {%- if block.settings.item_1 != blank -%}
+                      {{ block.settings.item_1 | escape }}
+                    {%- else -%}
+                      {{ 'sections.footer.pillar_1_title' | t }}: {{ 'sections.footer.pillar_1_text' | t }}
+                    {%- endif -%}
+                  </span>
+                </div>
+                <div class="vq-pdp-trust__item">
+                  <span class="vq-pdp-trust__idx" aria-hidden="true">02</span>
+                  <span dir="auto">
+                    {%- if block.settings.item_2 != blank -%}
+                      {{ block.settings.item_2 | escape }}
+                    {%- else -%}
+                      {{ 'products.product.trust_returns' | t }}
+                    {%- endif -%}
+                  </span>
+                </div>
+                <div class="vq-pdp-trust__item">
+                  <span class="vq-pdp-trust__idx" aria-hidden="true">03</span>
+                  <span dir="auto">
+                    {%- if block.settings.item_3 != blank -%}
+                      {{ block.settings.item_3 | escape }}
+                    {%- else -%}
+                      {{ 'sections.footer.pillar_2_title' | t }}: {{ 'sections.footer.pillar_2_text' | t }}
+                    {%- endif -%}
+                  </span>
+                </div>
+              </div>
+
+            {%- when 'buy_buttons' -%}
+              <div class="vq-pdp__buy" data-vq-pdp-buy {{ block.shopify_attributes }}>
+                {%- form 'product', product, id: product_form_id, class: 'vq-pdp__form', novalidate: 'novalidate', data-vq-product-form: '' -%}
+                  <input type="hidden" name="id" value="{{ current_variant.id }}" data-vq-variant-input>
+
+                  {%- if product.selling_plan_groups.size > 0 -%}
+                    <div class="vq-selling-plans">
+                      <label for="SellingPlan-{{ section.id }}" class="vq-variant-group__label">
+                        {{ 'products.product.purchase_options' | t }}
+                      </label>
+                      <select id="SellingPlan-{{ section.id }}" name="selling_plan" class="vq-select">
+                        {%- unless product.requires_selling_plan -%}
+                          <option value="">{{ 'products.product.one_time_purchase' | t }}</option>
+                        {%- endunless -%}
+                        {%- for group in product.selling_plan_groups -%}
+                          {%- for plan in group.selling_plans -%}
+                            <option value="{{ plan.id }}">{{ plan.name | escape }}</option>
+                          {%- endfor -%}
+                        {%- endfor -%}
+                      </select>
+                    </div>
+                  {%- endif -%}
+
+                  {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+                    {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+                  {%- endif -%}
+
+                  <p class="vq-pdp__error" role="alert" data-vq-pdp-error></p>
+
+                  <div class="vq-pdp__buttons">
+                    <button
+                      type="submit"
+                      name="add"
+                      class="vq-btn vq-btn--primary vq-btn--full"
+                      data-vq-pdp-submit
+                      {% unless current_variant.available %}disabled{% endunless %}
+                    >
+                      <span data-vq-pdp-submit-text>
+                        {%- if current_variant.available -%}
+                          {{ 'products.product.add_to_cart' | t }}
+                        {%- else -%}
+                          {{ 'products.product.sold_out' | t }}
+                        {%- endif -%}
+                      </span>
+                    </button>
+
+                    {%- if block.settings.show_dynamic_checkout and product.gift_card? == false -%}
+                      <div class="vq-pdp__dynamic-checkout">
+                        {{ form | payment_button }}
+                      </div>
+                    {%- endif -%}
+
+                    {%- if settings.poise_try_me_enabled -%}
+                      {%- unless product.gift_card? -%}
+                        <button
+                          type="button"
+                          class="vq-btn vq-btn--secondary vq-btn--full vq-pdp__try-me-btn"
+                          data-vq-try-me
+                          data-product-handle="{{ product.handle | escape }}"
+                          data-product-title="{{ product.title | escape }}"
+                          data-product-type="{{ product.type | escape }}"
+                          data-product-tags="{{ product.tags | join: ' ' | escape }}"
+                          data-product-image="{% if current_variant.featured_media %}{{ current_variant.featured_media.preview_image | image_url: width: 1200 }}{% elsif product.featured_media %}{{ product.featured_media.preview_image | image_url: width: 1200 }}{% endif %}"
+                          aria-haspopup="dialog"
+                          aria-controls="tm-modal"
+                          aria-expanded="false"
+                        >
+                          {%- render 'icon', name: 'try-on', size: 17 -%}
+                          <span>{{ 'products.product.try_me' | t }}</span>
+                        </button>
+                      {%- endunless -%}
+                    {%- endif -%}
+                  </div>
+                {%- endform -%}
+              </div>
+
+            {%- when 'pickup_availability' -%}
+              <pickup-availability
+                class="vq-pickup-host"
+                data-base-url="{{ routes.root_url }}"
+                data-variant-id="{{ current_variant.id }}"
+                data-has-only-default-variant="{{ product.has_only_default_variant }}"
+                {{ block.shopify_attributes }}
+              ></pickup-availability>
+
+            {%- when 'description' -%}
+              {%- if product.description != blank -%}
+                <div class="vq-pdp__description vq-rte" {{ block.shopify_attributes }}>
+                  {{ product.description }}
+                </div>
+              {%- endif -%}
+
+            {%- when 'complementary' -%}
+              <product-recommendations
+                class="vq-complementary"
+                data-vq-complementary
+                data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ block.settings.products_to_show }}&intent=complementary"
+                {{ block.shopify_attributes }}
+              >
+                {%- if recommendations.performed and recommendations.products_count > 0 -%}
+                  <div class="vq-complementary__inner">
+                    <h2 class="vq-complementary__heading">
+                      {%- if block.settings.heading != blank -%}
+                        {{ block.settings.heading | escape }}
+                      {%- else -%}
+                        {{ 'products.product.complementary_heading' | t }}
+                      {%- endif -%}
+                    </h2>
+                    <ul class="vq-complementary__list" role="list">
+                      {%- for comp in recommendations.products -%}
+                        {%- assign comp_var = comp.selected_or_first_available_variant -%}
+                        <li class="vq-complementary__item">
+                          <a href="{{ comp.url }}" class="vq-complementary__thumb" tabindex="-1" aria-hidden="true">
+                            {%- if comp.featured_media -%}
+                              {{ comp.featured_media | image_url: width: 160 | image_tag: width: 64, height: 80, loading: 'lazy', alt: comp.title | escape }}
+                            {%- endif -%}
+                          </a>
+                          <div class="vq-complementary__meta">
+                            <a href="{{ comp.url }}" class="vq-complementary__title">{{ comp.title | escape }}</a>
+                            <span class="vq-complementary__price">{{ comp.price | money }}</span>
+                          </div>
+                          {%- if comp.available -%}
+                            {%- if comp.has_only_default_variant -%}
+                              <button
+                                type="button"
+                                class="vq-complementary__btn"
+                                data-vq-quick-add="{{ comp_var.id }}"
+                                aria-label="{{ 'products.product.add_to_cart_with_title' | t: title: comp.title }}"
+                              >
+                                {%- render 'icon', name: 'plus', size: 15 -%}
+                              </button>
+                            {%- else -%}
+                              <a href="{{ comp.url }}" class="vq-complementary__btn" aria-label="{{ 'products.product.choose_options' | t }}">
+                                {%- render 'icon', name: 'arrow-right', size: 15 -%}
+                              </a>
+                            {%- endif -%}
+                          {%- endif -%}
+                        </li>
+                      {%- endfor -%}
+                    </ul>
+                  </div>
+                {%- endif -%}
+              </product-recommendations>
+
+            {%- when 'collapsible_tab' -%}
+              <details class="vq-accordion" {{ block.shopify_attributes }}>
+                <summary class="vq-accordion__summary">
+                  <span>{{ block.settings.heading | escape }}</span>
+                  {%- render 'icon', name: 'chevron-down', size: 14 -%}
+                </summary>
+                <div class="vq-accordion__body vq-rte">
+                  {{ block.settings.content }}
+                  {%- if block.settings.page != blank -%}
+                    {{ block.settings.page.content }}
+                  {%- endif -%}
+                </div>
+              </details>
+
+            {%- when 'share' -%}
+              <div class="vq-pdp__share" {{ block.shopify_attributes }}>
+                <button
+                  type="button"
+                  class="vq-share-btn"
+                  data-vq-share
+                  data-share-title="{{ product.title | escape }}"
+                  data-share-url="{{ request.origin | append: product.url }}"
+                  data-copied-label="{{ 'general.share.copied' | t | escape }}"
+                >
+                  {%- render 'icon', name: 'share', size: 15 -%}
+                  <span data-vq-share-label>{{ 'general.share.share_label' | t }}</span>
+                </button>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if section.settings.enable_zoom and image_media.size > 0 -%}
+        <dialog class="vq-zoom-dialog" data-vq-zoom-dialog aria-label="{{ 'products.product.media.gallery_viewer' | t }}">
+          <div class="vq-zoom-dialog__bar">
+            <span class="vq-zoom-dialog__counter" data-vq-zoom-counter>01 / {{ image_media.size | prepend: '0' | slice: -2, 2 }}</span>
+            <button type="button" class="vq-icon-btn" data-vq-zoom-close aria-label="{{ 'accessibility.close' | t }}">
+              {%- render 'icon', name: 'close', size: 22 -%}
+            </button>
+          </div>
+          <div class="vq-zoom-dialog__stage">
+            {%- if image_media.size > 1 -%}
+              <button type="button" class="vq-zoom-dialog__nav vq-zoom-dialog__nav--prev" data-vq-zoom-prev aria-label="{{ 'general.pagination.previous' | t }}">&larr;</button>
+            {%- endif -%}
+            <img class="vq-zoom-dialog__img" data-vq-zoom-img alt="{{ product.title | escape }}" width="1600" height="2000">
+            {%- if image_media.size > 1 -%}
+              <button type="button" class="vq-zoom-dialog__nav vq-zoom-dialog__nav--next" data-vq-zoom-next aria-label="{{ 'general.pagination.next' | t }}">&rarr;</button>
+            {%- endif -%}
+          </div>
+        </dialog>
+      {%- endif -%}
+
+      {%- assign sg_block = section.blocks | where: 'type', 'size_guide' | first -%}
+      {%- if sg_block -%}
+        <dialog class="vq-size-dialog" data-vq-size-dialog aria-labelledby="SizeGuideTitle-{{ section.id }}">
+          <div class="vq-size-dialog__panel">
+            <div class="vq-size-dialog__head">
+              <h2 id="SizeGuideTitle-{{ section.id }}" class="vq-size-dialog__title">{{ 'products.product.size_guide.title' | t }}</h2>
+              <button type="button" class="vq-icon-btn" data-vq-size-close aria-label="{{ 'accessibility.close' | t }}">
+                {%- render 'icon', name: 'close', size: 20 -%}
+              </button>
+            </div>
+            {%- if sg_block.settings.page != blank -%}
+              <div class="vq-rte">{{ sg_block.settings.page.content }}</div>
+            {%- else -%}
+              <div class="vq-size-dialog__units" role="group" aria-label="{{ 'products.product.size_guide.units' | t }}">
+                <button type="button" class="vq-size-unit is-active" data-vq-unit="cm" aria-pressed="true">CM</button>
+                <button type="button" class="vq-size-unit" data-vq-unit="in" aria-pressed="false">IN</button>
+              </div>
+              <h3 class="vq-size-dialog__sub">{{ 'products.product.size_guide.apparel' | t }}</h3>
+              <div class="vq-table-wrap">
+                <table class="vq-size-table">
+                  <thead>
+                    <tr>
+                      <th>{{ 'products.product.size' | t }}</th>
+                      <th>{{ 'products.product.size_guide.chest' | t }}</th>
+                      <th>{{ 'products.product.size_guide.shoulder' | t }}</th>
+                      <th>{{ 'products.product.size_guide.length' | t }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>S</td><td data-cm="114" data-in="44.9">114</td><td data-cm="54" data-in="21.3">54</td><td data-cm="68" data-in="26.8">68</td></tr>
+                    <tr><td>M</td><td data-cm="120" data-in="47.2">120</td><td data-cm="56" data-in="22.0">56</td><td data-cm="71" data-in="28.0">71</td></tr>
+                    <tr><td>L</td><td data-cm="126" data-in="49.6">126</td><td data-cm="58" data-in="22.8">58</td><td data-cm="74" data-in="29.1">74</td></tr>
+                    <tr><td>XL</td><td data-cm="132" data-in="52.0">132</td><td data-cm="60" data-in="23.6">60</td><td data-cm="76" data-in="29.9">76</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3 class="vq-size-dialog__sub">{{ 'products.product.size_guide.footwear' | t }}</h3>
+              <div class="vq-table-wrap">
+                <table class="vq-size-table">
+                  <thead>
+                    <tr><th>EU</th><th>US</th><th>UK</th><th>{{ 'products.product.size_guide.foot_length' | t }}</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>40</td><td>7</td><td>6</td><td data-cm="25.0" data-in="9.8">25.0</td></tr>
+                    <tr><td>41</td><td>8</td><td>7</td><td data-cm="25.8" data-in="10.2">25.8</td></tr>
+                    <tr><td>42</td><td>9</td><td>8</td><td data-cm="26.5" data-in="10.4">26.5</td></tr>
+                    <tr><td>43</td><td>10</td><td>9</td><td data-cm="27.3" data-in="10.7">27.3</td></tr>
+                    <tr><td>44</td><td>11</td><td>10</td><td data-cm="28.0" data-in="11.0">28.0</td></tr>
+                    <tr><td>45</td><td>12</td><td>11</td><td data-cm="28.8" data-in="11.3">28.8</td></tr>
+                    <tr><td>46</td><td>13</td><td>12</td><td data-cm="29.5" data-in="11.6">29.5</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <h3 class="vq-size-dialog__sub">{{ 'products.product.size_guide.accessories' | t }}</h3>
+              <div class="vq-table-wrap">
+                <table class="vq-size-table">
+                  <thead>
+                    <tr>
+                      <th>{{ 'products.product.size' | t }}</th>
+                      <th>{{ 'products.product.size_guide.belt_waist' | t }}</th>
+                      <th>{{ 'products.product.size_guide.bag_width' | t }}</th>
+                      <th>{{ 'products.product.size_guide.strap_drop' | t }}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>S / 80</td><td data-cm="75 - 83" data-in="29.5 - 32.7">75 - 83</td><td data-cm="22" data-in="8.7">22</td><td data-cm="48" data-in="18.9">48</td></tr>
+                    <tr><td>M / 90</td><td data-cm="84 - 92" data-in="33.1 - 36.2">84 - 92</td><td data-cm="28" data-in="11.0">28</td><td data-cm="52" data-in="20.5">52</td></tr>
+                    <tr><td>L / 100</td><td data-cm="93 - 102" data-in="36.6 - 40.2">93 - 102</td><td data-cm="36" data-in="14.2">36</td><td data-cm="56" data-in="22.0">56</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            {%- endif -%}
+          </div>
+        </dialog>
+      {%- endif -%}
+
+      {%- if section.settings.enable_sticky_bar -%}
+        <div class="vq-sticky-bar color-{{ section.settings.color_scheme }}" data-vq-sticky-bar hidden>
+          <div class="vq-sticky-bar__meta">
+            <span class="vq-sticky-bar__title">{{ product.title | escape }}</span>
+            <span class="vq-sticky-bar__price" data-vq-sticky-price>{{ current_variant.price | money }}</span>
+          </div>
+          <button
+            type="button"
+            class="vq-btn vq-btn--primary vq-btn--sm"
+            data-vq-sticky-add
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            <span data-vq-sticky-text>
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </span>
+          </button>
+        </div>
+      {%- endif -%}
+
+      <script type="application/json" data-vq-variants-json>
+        [
+          {%- for v in product.variants -%}
+            {
+              "id": {{ v.id }},
+              "title": {{ v.title | json }},
+              "available": {{ v.available | json }},
+              "inventory_quantity": {{ v.inventory_quantity | default: 0 }},
+              "inventory_managed": {% if v.inventory_management != blank %}true{% else %}false{% endif %},
+              "sku": {{ v.sku | json }},
+              "options": {{ v.options | json }},
+              "media_id": {{ v.featured_media.id | default: null | json }},
+              "price": {{ v.price }},
+              "compare_at_price": {{ v.compare_at_price | default: null | json }},
+              "price_formatted": {%- if settings.currency_code_enabled -%}{{ v.price | money_with_currency | json }}{%- else -%}{{ v.price | money | json }}{%- endif -%},
+              "compare_formatted": {%- if v.compare_at_price > v.price -%}{%- if settings.currency_code_enabled -%}{{ v.compare_at_price | money_with_currency | json }}{%- else -%}{{ v.compare_at_price | money | json }}{%- endif -%}{%- else -%}null{%- endif -%}
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      </script>
+    </product-form-controller>
+  </div>
+
+  {%- render 'seo-product-schema', product: product -%}
+</section>
+
+<script src="{{ 'section-product.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "tag": "div",
+  "class": "section-main-product",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "default": true,
+      "label": "t:sections.main_product.settings.enable_zoom.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sticky_bar",
+      "default": true,
+      "label": "t:sections.main_product.settings.enable_sticky_bar.label"
+    }
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "vendor", "name": "t:sections.main_product.blocks.vendor.name", "limit": 1 },
+    { "type": "title", "name": "t:sections.main_product.blocks.title.name", "limit": 1 },
+    { "type": "price", "name": "t:sections.main_product.blocks.price.name", "limit": 1 },
+    { "type": "sku", "name": "t:sections.main_product.blocks.sku.name", "limit": 1 },
+    { "type": "variant_picker", "name": "t:sections.main_product.blocks.variant_picker.name", "limit": 1 },
+    {
+      "type": "size_guide",
+      "name": "t:sections.main_product.blocks.size_guide.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.main_product.blocks.size_guide.settings.label.label"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main_product.blocks.size_guide.settings.page.label"
+        }
+      ]
+    },
+    { "type": "quantity_selector", "name": "t:sections.main_product.blocks.quantity_selector.name", "limit": 1 },
+    {
+      "type": "inventory_status",
+      "name": "t:sections.main_product.blocks.inventory_status.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "range",
+          "id": "threshold",
+          "min": 2,
+          "max": 25,
+          "step": 1,
+          "default": 10,
+          "label": "t:sections.main_product.blocks.inventory_status.settings.threshold.label"
+        }
+      ]
+    },
+    {
+      "type": "atelier_commitments",
+      "name": "t:sections.main_product.blocks.atelier_commitments.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "item_1",
+          "label": "t:sections.main_product.blocks.atelier_commitments.settings.item_1.label"
+        },
+        {
+          "type": "text",
+          "id": "item_2",
+          "label": "t:sections.main_product.blocks.atelier_commitments.settings.item_2.label"
+        },
+        {
+          "type": "text",
+          "id": "item_3",
+          "label": "t:sections.main_product.blocks.atelier_commitments.settings.item_3.label"
+        }
+      ]
+    },
+    {
+      "type": "buy_buttons",
+      "name": "t:sections.main_product.blocks.buy_buttons.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "show_dynamic_checkout",
+          "default": true,
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.show_dynamic_checkout.label"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_gift_card_recipient",
+          "default": true,
+          "label": "t:sections.main_product.blocks.buy_buttons.settings.show_gift_card_recipient.label"
+        }
+      ]
+    },
+    { "type": "pickup_availability", "name": "t:sections.main_product.blocks.pickup_availability.name", "limit": 1 },
+    { "type": "description", "name": "t:sections.main_product.blocks.description.name", "limit": 1 },
+    {
+      "type": "complementary",
+      "name": "t:sections.main_product.blocks.complementary.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.main_product.blocks.complementary.settings.heading.label"
+        },
+        {
+          "type": "range",
+          "id": "products_to_show",
+          "min": 1,
+          "max": 6,
+          "step": 1,
+          "default": 3,
+          "label": "t:sections.main_product.blocks.complementary.settings.products_to_show.label"
+        }
+      ]
+    },
+    {
+      "type": "collapsible_tab",
+      "name": "t:sections.main_product.blocks.collapsible_tab.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "default": "Care & Materials",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.heading.label"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.content.label"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.main_product.blocks.collapsible_tab.settings.page.label"
+        }
+      ]
+    },
+    { "type": "share", "name": "t:sections.main_product.blocks.share.name", "limit": 1 }
+  ]
+}
+{% endschema %}

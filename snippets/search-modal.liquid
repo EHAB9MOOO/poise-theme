@@ -1,0 +1,93 @@
+{% comment %}
+Elastic Gooey Search Bar adapted for POISE OS 2.0 predictive search
+(two-layer SVG gooey backdrop + crisp sharp input layer for RTL/LTR legibility).
+{% endcomment %}
+<div
+  id="vq-search-modal"
+  class="vq-search-modal"
+  role="dialog"
+  aria-modal="true"
+  aria-label="{{ 'general.search.search' | t }}"
+  hidden
+>
+  <svg class="vq-gooey-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <filter id="vq-gooey" x="-30%" y="-80%" width="160%" height="260%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+        <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -10" result="goo" />
+        <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+      </filter>
+    </defs>
+  </svg>
+  <div class="vq-search-modal__backdrop" data-vq-drawer-close></div>
+  <div class="vq-search-modal__panel color-scheme-2">
+    <predictive-search class="vq-predictive-search" data-loading-text="{{ 'accessibility.loading' | t }}">
+      <form
+        action="{{ routes.search_url }}"
+        method="get"
+        role="search"
+        class="vq-search-form"
+      >
+        <div class="vq-elastic-search" data-vq-elastic-search>
+          <div class="vq-elastic-search__goo" aria-hidden="true">
+            <span class="vq-elastic-search__pill"></span>
+            <span class="vq-elastic-search__drop"></span>
+          </div>
+
+          <div class="vq-elastic-search__bar">
+            <label for="Search-In-Modal" class="vq-sr-only">
+              {{ 'general.search.search' | t }}
+            </label>
+            <span class="vq-elastic-search__icon" aria-hidden="true">
+              {%- render 'icon', name: 'search', size: 19 -%}
+            </span>
+            <input
+              id="Search-In-Modal"
+              class="vq-search-form__input vq-elastic-search__input"
+              type="search"
+              name="q"
+              value="{{ search.terms | escape }}"
+              placeholder="{{ 'general.search.placeholder' | t }}"
+              role="combobox"
+              aria-expanded="false"
+              aria-owns="predictive-search-results"
+              aria-controls="predictive-search-results"
+              aria-haspopup="listbox"
+              aria-autocomplete="list"
+              autocorrect="off"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+            >
+            <input name="options[prefix]" type="hidden" value="last">
+            <button
+              type="reset"
+              class="vq-search-form__reset vq-elastic-search__reset"
+              aria-label="{{ 'general.search.reset' | t }}"
+              hidden
+            >
+              {{ 'general.search.reset' | t }}
+            </button>
+            <button
+              type="button"
+              class="vq-elastic-search__close"
+              data-vq-drawer-close
+              aria-label="{{ 'accessibility.close' | t }}"
+            >
+              {%- render 'icon', name: 'close', size: 18 -%}
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="predictive-search-results"
+          class="vq-predictive-search__results"
+          tabindex="-1"
+          data-predictive-search
+          hidden
+        ></div>
+        <span class="vq-sr-only" role="status" aria-hidden="true" data-predictive-search-status></span>
+      </form>
+    </predictive-search>
+  </div>
+</div>

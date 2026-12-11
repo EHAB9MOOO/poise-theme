@@ -1,0 +1,109 @@
+{%- comment -%}
+  Rich Schema.org Product + Multi-Variant Offers + MerchantReturnPolicy for SEO, Google Shopping, AEO & GEO.
+{%- endcomment -%}
+{%- liquid
+  assign org_id = request.origin | append: '/#organization'
+  assign prod_url = request.origin | append: product.url
+  assign prod_id = prod_url | append: '#product'
+  assign active_v = product.selected_or_first_available_variant
+  assign ret_days = settings.seo_return_days | default: 30
+  assign clean_desc = product.description | strip_html | strip | truncate: 5000
+  if clean_desc == blank
+    assign clean_desc = product.title
+  endif
+
+  assign detected_color = blank
+  assign detected_material = blank
+  assign color_keys = 'color,colour,اللون,couleur,colore,farbe' | split: ','
+  assign mat_keys = 'material,fabric,خامة,القماش,matiere,materiale,stoff' | split: ','
+  for opt in product.options_with_values
+    assign opt_lc = opt.name | downcase | strip
+    if color_keys contains opt_lc and detected_color == blank
+      assign detected_color = opt.values | join: ', '
+    elsif mat_keys contains opt_lc and detected_material == blank
+      assign detected_material = opt.values | join: ', '
+    endif
+  endfor
+
+  assign gtin_prop = blank
+  assign gtin_val = active_v.barcode | strip
+  if gtin_val != blank
+    assign gtin_digits = gtin_val | remove: ' ' | remove: '-'
+    assign gtin_len = gtin_digits | size
+    if gtin_len == 8
+      assign gtin_prop = 'gtin8'
+    elsif gtin_len == 12
+      assign gtin_prop = 'gtin12'
+    elsif gtin_len == 13
+      assign gtin_prop = 'gtin13'
+    elsif gtin_len == 14
+      assign gtin_prop = 'gtin14'
+    endif
+  endif
+-%}
+{%- capture resolved_brand -%}{%- render 'brand-vendor', vendor: product.vendor -%}{%- endcapture -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": {{ prod_id | json }},
+  "name": {{ product.title | json }},
+  "url": {{ prod_url | json }},
+  "description": {{ clean_desc | json }},
+  "brand": {
+    "@type": "Brand",
+    "name": {{ resolved_brand | strip | json }}
+  }
+  {%- if product.type != blank -%},
+  "category": {{ product.type | json }}
+  {%- endif -%}
+  {%- if active_v.sku != blank -%},
+  "sku": {{ active_v.sku | json }},
+  "mpn": {{ active_v.sku | json }}
+  {%- endif -%}
+  {%- if gtin_prop != blank -%},
+  {{ gtin_prop | json }}: {{ gtin_digits | json }}
+  {%- endif -%}
+  {%- if detected_color != blank -%},
+  "color": {{ detected_color | json }}
+  {%- endif -%}
+  {%- if detected_material != blank -%},
+  "material": {{ detected_material | json }}
+  {%- endif -%}
+  {%- if product.media.size > 0 -%},
+  "image": [
+    {%- for m in product.media limit: 8 -%}
+      {{ m.preview_image | image_url: width: 1400 | prepend: 'https:' | json }}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+  {%- endif -%},
+  "offers": [
+    {%- for v in product.variants -%}
+      {
+        "@type": "Offer",
+        "url": {{ prod_url | append: '?variant=' | append: v.id | json }},
+        "priceCurrency": {{ cart.currency.iso_code | json }},
+        "price": {{ v.price | divided_by: 100.0 | json }},
+        "itemCondition": "https://schema.org/NewCondition",
+        "availability": "https://schema.org/{% if v.available %}InStock{% else %}OutOfStock{% endif %}",
+        "seller": { "@id": {{ org_id | json }} }
+        {%- if v.sku != blank -%},
+        "sku": {{ v.sku | json }}
+        {%- endif -%}
+        {%- if v.title != 'Default Title' -%},
+        "name": {{ v.title | json }}
+        {%- endif -%}
+        {%- if ret_days > 0 -%},
+        "hasMerchantReturnPolicy": {
+          "@type": "MerchantReturnPolicy",
+          "applicableCountry": {{ localization.country.iso_code | default: shop.address.country_code | default: 'US' | json }},
+          "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+          "merchantReturnDays": {{ ret_days | json }},
+          "returnMethod": "https://schema.org/ReturnByMail"
+        }
+        {%- endif -%}
+      }{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>

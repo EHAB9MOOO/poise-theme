@@ -1,0 +1,160 @@
+{%- liquid
+  assign body_font_bold = settings.type_body_font | font_modify: 'weight', 'bold'
+  assign body_font_medium = settings.type_body_font | font_modify: 'weight', '500'
+  assign body_font_italic = settings.type_body_font | font_modify: 'style', 'italic'
+  assign heading_font_italic = settings.type_header_font | font_modify: 'style', 'italic'
+-%}
+
+{%- style -%}
+  {{ settings.type_body_font | font_face: font_display: 'swap' }}
+  {%- if body_font_medium -%}
+    {{ body_font_medium | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if body_font_bold -%}
+    {{ body_font_bold | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- if body_font_italic -%}
+    {{ body_font_italic | font_face: font_display: 'swap' }}
+  {%- endif -%}
+  {%- unless settings.type_header_font == blank or settings.type_header_font.family contains 'Playfair' -%}
+    {{ settings.type_header_font | font_face: font_display: 'swap' }}
+    {%- if heading_font_italic -%}
+      {{ heading_font_italic | font_face: font_display: 'swap' }}
+    {%- endif -%}
+  {%- endunless -%}
+
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'cormorant-garamond-400-latin.woff2' | asset_url }}") format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("{{ 'cormorant-garamond-500-latin.woff2' | asset_url }}") format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Cormorant Garamond';
+    font-style: italic;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'cormorant-garamond-400i-latin.woff2' | asset_url }}") format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Vidaloka';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'vidaloka-400-latin.woff2' | asset_url }}") format('woff2');
+  }
+
+  @font-face {
+    font-family: 'Amiri';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'amiri-400-arabic.woff2' | asset_url }}") format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  }
+
+  @font-face {
+    font-family: 'Amiri';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url("{{ 'amiri-700-arabic.woff2' | asset_url }}") format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("{{ 'ibm-plex-sans-arabic-400-arabic.woff2' | asset_url }}") format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("{{ 'ibm-plex-sans-arabic-500-arabic.woff2' | asset_url }}") format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  }
+
+  @font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("{{ 'ibm-plex-sans-arabic-600-arabic.woff2' | asset_url }}") format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0898-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+  }
+
+  {%- for scheme in settings.color_schemes -%}
+    {%- assign scheme_classes = scheme_classes | append: ', .color-' | append: scheme.id -%}
+    {%- if forloop.index == 1 -%}
+      :root,
+    {%- endif -%}
+    .color-{{ scheme.id }} {
+      --color-background: {{ scheme.settings.background }};
+      --color-background-rgb: {{ scheme.settings.background.red }}, {{ scheme.settings.background.green }}, {{ scheme.settings.background.blue }};
+      {%- if scheme.settings.background_gradient != empty -%}
+        --gradient-background: {{ scheme.settings.background_gradient }};
+      {%- else -%}
+        --gradient-background: {{ scheme.settings.background }};
+      {%- endif -%}
+      --color-foreground: {{ scheme.settings.text }};
+      --color-foreground-rgb: {{ scheme.settings.text.red }}, {{ scheme.settings.text.green }}, {{ scheme.settings.text.blue }};
+      --color-muted: {{ scheme.settings.text_muted }};
+      --color-button: {{ scheme.settings.button }};
+      --color-button-label: {{ scheme.settings.button_label }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-border: {{ scheme.settings.border }};
+    }
+  {%- endfor -%}
+
+  :root {
+    --font-body-family: {{ settings.type_body_font.family }}, 'IBM Plex Sans Arabic', {{ settings.type_body_font.fallback_families }};
+    --font-body-style: {{ settings.type_body_font.style }};
+    --font-body-weight: {{ settings.type_body_font.weight }};
+    --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+
+    {%- if settings.type_header_font == blank or settings.type_header_font.family contains 'Playfair' -%}
+      --font-heading-family: 'Cormorant Garamond', 'Amiri', {{ settings.type_header_font.family | default: 'Georgia' }}, {{ settings.type_header_font.fallback_families | default: 'serif' }};
+    {%- else -%}
+      --font-heading-family: {{ settings.type_header_font.family }}, 'Amiri', {{ settings.type_header_font.fallback_families }};
+    {%- endif -%}
+    --font-heading-style: {{ settings.type_header_font.style }};
+    --font-heading-weight: {{ settings.type_header_font.weight }};
+    --font-heading-scale: {{ settings.heading_scale | divided_by: 100.0 }};
+    --font-wordmark-family: 'Vidaloka', var(--font-heading-family);
+
+    --page-width: {{ settings.page_width }}px;
+    --section-spacing: {{ settings.spacing_sections }}px;
+    --header-height: 68px;
+
+    --vq-ease-atelier: cubic-bezier(0.22, 1, 0.36, 1);
+    --vq-ease-settle: cubic-bezier(0.19, 1, 0.22, 1);
+    --vq-ease-rebound: cubic-bezier(0.34, 1.42, 0.64, 1);
+    --vq-dur-fast: 200ms;
+    --vq-dur-panel: 460ms;
+    --vq-dur-stage: 680ms;
+    --vq-stagger-step: 55ms;
+  }
+
+  [dir="rtl"],
+  [lang^="ar"] {
+    --font-body-family: 'IBM Plex Sans Arabic', {{ settings.type_body_font.family }}, system-ui, sans-serif;
+    --font-heading-family: 'Amiri', 'Cormorant Garamond', {{ settings.type_header_font.family }}, Georgia, serif;
+  }
+{%- endstyle -%}

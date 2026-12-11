@@ -1,0 +1,835 @@
+capsule-rail-classic {
+  display: block;
+  position: relative;
+}
+
+capsule-rail-classic .rail-demo {
+  height: max(580px, min(760px, calc(100svh - var(--header-height, 68px))));
+  min-height: 580px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-background, #f5f0e8);
+  color: var(--color-foreground, #171717);
+}
+
+capsule-rail-classic .rail-kicker {
+  text-align: center;
+  margin: 0;
+  padding: 28px 18px 0;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-muted, #57534e);
+}
+
+capsule-rail-classic .rail-stage {
+  flex: 1;
+  min-height: 320px;
+  position: relative;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  direction: ltr;
+}
+
+capsule-rail-classic .rail-stage.is-dragging {
+  cursor: grabbing;
+}
+
+capsule-rail-classic .rail-stage:focus-visible {
+  outline: 2px solid var(--color-foreground, #171717);
+  outline-offset: -4px;
+}
+
+capsule-rail-classic .rail-line {
+  position: absolute;
+  left: 0;
+  top: 44px;
+  width: 100%;
+  height: 12px;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 8px;
+  background: linear-gradient(
+    to bottom,
+    #fdfbf7 0%,
+    #f1e5d6 18%,
+    #ffffff 31%,
+    #ccb8a3 58%,
+    #867161 86%,
+    #a89382 100%
+  );
+  box-shadow:
+    0 5px 10px rgba(38, 24, 22, 0.19),
+    0 1px 0 rgba(255, 255, 255, 0.82) inset;
+}
+
+capsule-rail-classic .rail-items {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+capsule-rail-classic .rail-item {
+  width: clamp(160px, 15vw, 225px);
+  height: 350px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+  backface-visibility: hidden;
+  contain: layout style;
+  pointer-events: none;
+  z-index: 1;
+}
+
+capsule-rail-classic .rail-item.is-open {
+  z-index: 8;
+}
+
+capsule-rail-classic .swing {
+  height: 100%;
+  width: 100%;
+  transform-origin: 50% 14px;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+capsule-rail-classic .piece {
+  position: relative;
+  width: 62%;
+  height: 100%;
+  margin: 0 auto;
+  pointer-events: auto;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: block;
+  perspective: 800px;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+capsule-rail-classic .piece:focus-visible {
+  outline: 2px solid var(--color-foreground, #151413);
+  outline-offset: 3px;
+}
+
+capsule-rail-classic .garment {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: auto;
+  height: calc(100% - 6px);
+  max-width: none;
+  object-fit: contain;
+  object-position: center top;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  backface-visibility: hidden;
+  clip-path: inset(10.8% 0 0);
+  transform-origin: 50% 6%;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.38s ease;
+}
+
+capsule-rail-classic .side {
+  opacity: 1;
+  clip-path: inset(8.6% 0 0);
+  transform: translate3d(-50%, 0, 0) rotateY(0deg) scale(1);
+}
+
+capsule-rail-classic .front {
+  top: 0;
+  opacity: 0;
+  clip-path: inset(10.8% 0 0);
+  transform: translate3d(-50%, 0, 0) rotateY(-58deg) scale(0.76);
+}
+
+capsule-rail-classic .rail-item.is-open .side {
+  opacity: 0;
+  transform: translate3d(-50%, 0, 0) rotateY(58deg) scale(0.76);
+}
+
+capsule-rail-classic .rail-item.is-open .front {
+  opacity: 1;
+  transform: translate3d(-50%, 0, 0) rotateY(0) scale(1);
+}
+
+capsule-rail-classic .piece::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 0;
+  width: 32px;
+  height: 52px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  background: var(--rail-hook-url) center / 100% 100% no-repeat;
+}
+
+capsule-rail-classic .rail-item.is-flying .piece::after {
+  opacity: 0;
+}
+
+capsule-rail-classic .tee-piece .front {
+  top: 2px;
+  clip-path: inset(10.4% 0 0);
+}
+
+capsule-rail-classic .tee-piece .side {
+  transform: translate3d(-50%, 0, 0) scaleX(1.16);
+}
+
+capsule-rail-classic .rail-item.is-open .tee-piece .side {
+  transform: translate3d(-50%, 0, 0) rotateY(58deg) scale(0.76) scaleX(1.16);
+}
+
+capsule-rail-classic .rail-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 32px;
+  padding: 0 5% 34px;
+}
+
+capsule-rail-classic .caption-intro {
+  max-width: 290px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--color-muted, #57534e);
+}
+
+capsule-rail-classic .caption-intro p {
+  margin: 0;
+}
+
+capsule-rail-classic .caption-intro p:empty {
+  display: none;
+}
+
+capsule-rail-classic .controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+capsule-rail-classic .controls button {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 1px solid rgba(42, 36, 42, 0.4);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--color-foreground, #171717);
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+}
+
+capsule-rail-classic .controls button:hover {
+  background: rgba(255, 255, 255, 0.55);
+  border-color: var(--color-foreground, #171717);
+}
+
+capsule-rail-classic .controls button:active {
+  transform: scale(0.93);
+}
+
+capsule-rail-classic .controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+capsule-rail-classic .caption-title {
+  text-align: end;
+  max-width: 290px;
+}
+
+capsule-rail-classic .caption-title h1,
+capsule-rail-classic .caption-title h2 {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-size: clamp(1.25rem, 1.75vw, 1.55rem);
+  letter-spacing: 0.01em;
+  font-weight: 400;
+  line-height: 1.18;
+  margin: 0 0 8px;
+  color: var(--color-foreground, #171717);
+}
+
+capsule-rail-classic .caption-title p {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--color-muted, #57534e);
+}
+
+capsule-rail-classic .rail-progress {
+  height: 1px;
+  width: 150px;
+  background: rgba(38, 32, 38, 0.28);
+  margin-top: 13px;
+  position: relative;
+  overflow: hidden;
+  direction: ltr;
+}
+
+capsule-rail-classic .rail-progress span {
+  display: block;
+  width: 25%;
+  height: 100%;
+  background: var(--color-foreground, #171717);
+  will-change: transform;
+}
+
+capsule-rail-classic .selection-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 12px;
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid var(--color-foreground, #171717);
+  background: transparent;
+  padding: 4px 2px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-foreground, #171717);
+  cursor: pointer;
+}
+
+capsule-rail-classic .selection-cta[hidden] {
+  display: none;
+}
+
+capsule-rail-classic .selection-cta:focus-visible {
+  outline: 2px solid var(--color-foreground, #171717);
+  outline-offset: 3px;
+}
+
+capsule-rail-classic dialog.rail-detail {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100dvh;
+  background: #f8f7f4;
+  color: #171717;
+  overflow-y: auto;
+}
+
+capsule-rail-classic dialog.rail-detail::backdrop {
+  background: transparent;
+}
+
+capsule-rail-classic .detail-close {
+  position: absolute;
+  z-index: 3;
+  top: 24px;
+  inset-inline-end: 32px;
+  border: 0;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+capsule-rail-classic .detail-close span {
+  font-size: 22px;
+  line-height: 1;
+}
+
+capsule-rail-classic .detail-grid {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+  align-items: center;
+  gap: 4vw;
+  padding: 70px 9vw 60px 7vw;
+}
+
+capsule-rail-classic .detail-image {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: min(72vh, 700px);
+}
+
+capsule-rail-classic .detail-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.06));
+}
+
+capsule-rail-classic .detail-info {
+  width: min(100%, 380px);
+  padding: 20px 0;
+}
+
+capsule-rail-classic .detail-kicker {
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #57534e;
+  margin: 0 0 12px;
+}
+
+capsule-rail-classic .detail-info h2 {
+  font-family: var(--font-heading-family, Georgia, serif);
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 0 0 8px;
+}
+
+capsule-rail-classic .detail-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 24px;
+}
+
+capsule-rail-classic .detail-price {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+capsule-rail-classic .detail-compare {
+  font-size: 14px;
+  color: #57534e;
+}
+
+capsule-rail-classic .view-tabs {
+  display: flex;
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+capsule-rail-classic .view-tabs button {
+  background: none;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  color: #57534e;
+  padding: 6px 0 8px;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+capsule-rail-classic .view-tabs button[aria-selected="true"] {
+  color: #171717;
+  border-color: #171717;
+}
+
+capsule-rail-classic .size-label {
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #57534e;
+  margin: 0 0 10px;
+}
+
+capsule-rail-classic .size-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+capsule-rail-classic .size-row button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid #c7c2ba;
+  border-radius: 50px;
+  background: transparent;
+  color: #171717;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+capsule-rail-classic .size-row button[aria-pressed="true"] {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+capsule-rail-classic .size-row button:disabled {
+  opacity: 0.4;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+capsule-rail-classic .add-to-bag-btn {
+  height: 50px;
+  width: 100%;
+  border: 0;
+  border-radius: 50px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+capsule-rail-classic .add-to-bag-btn:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+capsule-rail-classic .add-to-bag-btn:disabled {
+  background: #9c968e;
+  cursor: not-allowed;
+}
+
+capsule-rail-classic .detail-error {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: #b82b14;
+}
+
+capsule-rail-classic .detail-error:empty {
+  display: none;
+}
+
+capsule-rail-classic .detail-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  border-top: 1px solid #ddd9d2;
+  padding-top: 18px;
+  margin-top: 22px;
+  color: #57534e;
+  font-size: 12px;
+}
+
+capsule-rail-classic .detail-product-link {
+  color: #171717;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 500;
+}
+
+capsule-rail-classic .rail-item.is-flying .garment {
+  opacity: 0 !important;
+  transition: none !important;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-image img {
+  opacity: 0;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info {
+  pointer-events: none;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > * {
+  animation: railc-detail-arrive 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: 0.64s;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > :nth-child(2) {
+  animation-delay: 0.68s;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > :nth-child(3) {
+  animation-delay: 0.72s;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > :nth-child(4),
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > :nth-child(5) {
+  animation-delay: 0.76s;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > :nth-child(6) {
+  animation-delay: 0.8s;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-info > :nth-child(n+7) {
+  animation-delay: 0.84s;
+}
+
+capsule-rail-classic dialog.rail-detail.is-entering .detail-close {
+  animation: railc-detail-arrive 0.4s 0.64s ease both;
+}
+
+capsule-rail-classic dialog.rail-detail.is-leaving .detail-image img {
+  opacity: 0;
+}
+
+capsule-rail-classic dialog.rail-detail.is-leaving .detail-info,
+capsule-rail-classic dialog.rail-detail.is-leaving .detail-close {
+  pointer-events: none;
+}
+
+@keyframes railc-detail-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+capsule-rail-classic .flight-garment {
+  position: fixed;
+  z-index: 8;
+  pointer-events: none;
+  transform-origin: 50% 45%;
+  filter: drop-shadow(0 14px 16px rgba(35, 28, 32, 0.12));
+  will-change: transform, left, top, width, height;
+}
+
+capsule-rail-classic .flight-garment img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+capsule-rail-classic .rail-placeholder-stage {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+  padding: 64px 5% 24px;
+  align-items: center;
+}
+
+capsule-rail-classic .rail-placeholder-card {
+  aspect-ratio: 3 / 4;
+  background: rgba(23, 23, 23, 0.04);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+@media (max-width: 749px) {
+  capsule-rail-classic .rail-demo {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: 24px;
+  }
+
+  capsule-rail-classic .rail-kicker {
+    text-align: start;
+    padding: 18px 20px 6px;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+  }
+
+  capsule-rail-classic .kicker-extra {
+    display: none;
+  }
+
+  capsule-rail-classic .rail-stage {
+    flex: 0 0 326px;
+    min-height: 310px;
+    max-height: 340px;
+  }
+
+  capsule-rail-classic .rail-line {
+    top: 34px;
+    height: 10px;
+  }
+
+  capsule-rail-classic .rail-item {
+    width: 148px;
+    height: 256px;
+  }
+
+  capsule-rail-classic .swing {
+    transform-origin: 50% 11.5px;
+  }
+
+  capsule-rail-classic .garment {
+    top: 8px;
+    height: calc(100% - 8px);
+  }
+
+  capsule-rail-classic .front {
+    top: 3px;
+  }
+
+  capsule-rail-classic .piece::after {
+    top: 0;
+    width: 26px;
+    height: 42.25px;
+  }
+
+  capsule-rail-classic .rail-caption {
+    padding: 12px 20px 8px;
+    gap: 16px;
+    align-items: flex-end;
+  }
+
+  capsule-rail-classic .caption-intro {
+    max-width: 195px;
+    font-size: 13px;
+  }
+
+  capsule-rail-classic .controls {
+    margin-top: 12px;
+  }
+
+  capsule-rail-classic .caption-title {
+    max-width: 165px;
+  }
+
+  capsule-rail-classic .caption-title h1,
+  capsule-rail-classic .caption-title h2 {
+    font-size: 20px;
+    line-height: 1.15;
+  }
+
+  capsule-rail-classic .caption-title p {
+    font-size: 12px;
+  }
+
+  capsule-rail-classic .rail-progress {
+    width: 110px;
+    margin-top: 10px;
+  }
+
+  capsule-rail-classic .detail-close {
+    top: 10px;
+    inset-inline-end: 12px;
+  }
+
+  capsule-rail-classic .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 66px 24px 32px;
+    align-content: start;
+  }
+
+  capsule-rail-classic .detail-image {
+    height: min(45vh, 385px);
+  }
+
+  capsule-rail-classic .detail-info {
+    width: 100%;
+    max-width: 440px;
+    margin: auto;
+    padding: 10px 0;
+  }
+
+  capsule-rail-classic .detail-info h2 {
+    font-size: 22px;
+  }
+
+  capsule-rail-classic .detail-price-wrap {
+    margin-bottom: 16px;
+  }
+
+  capsule-rail-classic .view-tabs {
+    margin-bottom: 16px;
+  }
+
+  capsule-rail-classic .detail-meta {
+    margin-top: 18px;
+  }
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .rail-line {
+  background: linear-gradient(to bottom, #6f6860 0%, #4e4943 40%, #34302c 76%, #24211e 100%);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 255, 255, 0.16) inset;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .controls button {
+  border-color: rgba(247, 245, 240, 0.34);
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .controls button:hover {
+  background: rgba(247, 245, 240, 0.12);
+  border-color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .rail-progress {
+  background: rgba(247, 245, 240, 0.22);
+}
+
+html[data-color-mode="dark"] capsule-rail-classic dialog.rail-detail {
+  background: #171614;
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .detail-close,
+html[data-color-mode="dark"] capsule-rail-classic .detail-product-link,
+html[data-color-mode="dark"] capsule-rail-classic .view-tabs button[aria-selected="true"] {
+  color: #f7f5f0;
+  border-color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .detail-kicker,
+html[data-color-mode="dark"] capsule-rail-classic .detail-compare,
+html[data-color-mode="dark"] capsule-rail-classic .view-tabs button,
+html[data-color-mode="dark"] capsule-rail-classic .size-label,
+html[data-color-mode="dark"] capsule-rail-classic .detail-meta {
+  color: #aca69e;
+  border-top-color: #2f2c28;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .size-row button {
+  border-color: #5c5750;
+  color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .size-row button[aria-pressed="true"],
+html[data-color-mode="dark"] capsule-rail-classic .add-to-bag-btn {
+  background: #f7f5f0;
+  color: #11100f;
+  border-color: #f7f5f0;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .add-to-bag-btn:disabled {
+  background: #4b4742;
+  color: #aca69e;
+}
+
+html[data-color-mode="dark"] capsule-rail-classic .detail-error {
+  color: #e08274;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  capsule-rail-classic .garment,
+  capsule-rail-classic dialog.rail-detail *,
+  capsule-rail-classic dialog.rail-detail.is-entering .detail-info > *,
+  capsule-rail-classic dialog.rail-detail.is-entering .detail-close {
+    transition: none !important;
+    animation: none !important;
+  }
+}

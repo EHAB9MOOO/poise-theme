@@ -1,0 +1,135 @@
+{{ 'section-pages.css' | asset_url | stylesheet_tag }}
+
+<article class="vq-section color-{{ section.settings.color_scheme }}">
+  <div class="vq-container vq-page-narrow">
+    {%- render 'breadcrumbs' -%}
+    <header class="vq-article__header">
+      <p class="vq-article-card__meta">
+        <span>{{ article.author | escape }}</span>
+        <span aria-hidden="true">&middot;</span>
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{ article.published_at | time_tag: format: 'date' }}
+        </time>
+      </p>
+      <h1 class="vq-page-title">{{ article.title | escape }}</h1>
+    </header>
+
+    {%- if article.image -%}
+      <figure class="vq-article__hero">
+        {{
+          article.image
+          | image_url: width: 1400
+          | image_tag:
+            widths: '600, 960, 1400',
+            sizes: '(min-width: 900px) 840px, 100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            alt: article.image.alt | default: article.title | escape
+        }}
+      </figure>
+    {%- endif -%}
+
+    <div class="vq-rte vq-article__content">
+      {{ article.content }}
+    </div>
+
+    <div class="vq-article__back">
+      <a href="{{ blog.url }}" class="vq-link-underline">
+        {{ 'blogs.article.back_to_blog' | t: title: blog.title }}
+      </a>
+    </div>
+
+    {%- if blog.comments_enabled? -%}
+      <section class="vq-comments" aria-labelledby="CommentsHeading">
+        <h2 id="CommentsHeading">{{ 'blogs.article.comments' | t: count: article.comments_count }}</h2>
+        {%- paginate article.comments by 10 -%}
+          {%- for comment in article.comments -%}
+            <div class="vq-comment">
+              <p class="vq-comment__meta">{{ comment.author | escape }} &middot; {{ comment.created_at | time_tag: format: 'date' }}</p>
+              <div class="vq-rte">{{ comment.content }}</div>
+            </div>
+          {%- endfor -%}
+          {%- if paginate.pages > 1 -%}
+            {%- render 'pagination', paginate: paginate -%}
+          {%- endif -%}
+        {%- endpaginate -%}
+
+        {%- form 'new_comment', article, class: 'vq-contact-form' -%}
+          <h3>{{ 'blogs.article.comment_form_title' | t }}</h3>
+          {%- if form.errors -%}
+            <div class="vq-form-status vq-form-status--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- elsif form.posted_successfully? -%}
+            <div class="vq-form-status vq-form-status--success" role="status">
+              {%- if blog.moderated? -%}
+                {{ 'blogs.article.success_moderated' | t }}
+              {%- else -%}
+                {{ 'blogs.article.success' | t }}
+              {%- endif -%}
+            </div>
+          {%- endif -%}
+
+          <div class="vq-contact-form__row">
+            <div class="vq-field">
+              <label for="CommentForm-author">{{ 'blogs.article.name' | t }}</label>
+              <input id="CommentForm-author" type="text" name="comment[author]" required class="vq-input" value="{{ form.author }}">
+            </div>
+            <div class="vq-field">
+              <label for="CommentForm-email">{{ 'blogs.article.email' | t }}</label>
+              <input id="CommentForm-email" type="email" name="comment[email]" required class="vq-input" value="{{ form.email }}">
+            </div>
+          </div>
+
+          <div class="vq-field">
+            <label for="CommentForm-body">{{ 'blogs.article.message' | t }}</label>
+            <textarea id="CommentForm-body" rows="4" name="comment[body]" required class="vq-textarea">{{ form.body }}</textarea>
+          </div>
+
+          <button type="submit" class="vq-btn vq-btn--primary">{{ 'blogs.article.post' | t }}</button>
+        {%- endform -%}
+      </section>
+    {%- endif -%}
+  </div>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": {{ request.origin | append: article.url | json }}
+      },
+      "headline": {{ article.title | json }},
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "author": {
+        "@type": "Person",
+        "name": {{ article.author | json }}
+      },
+      "publisher": {
+        "@id": {{ request.origin | append: '/#organization' | json }}
+      }
+      {%- if article.image -%},
+      "image": [
+        {{ article.image | image_url: width: 1400 | prepend: 'https:' | json }}
+      ]
+      {%- endif -%}
+      {%- if article.excerpt_or_content != blank -%},
+      "description": {{ article.excerpt_or_content | strip_html | strip | truncate: 320 | json }}
+      {%- endif -%}
+    }
+  </script>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.all.color_scheme.label",
+      "default": "scheme-1"
+    }
+  ]
+}
+{% endschema %}
